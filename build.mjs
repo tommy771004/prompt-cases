@@ -1,5 +1,5 @@
 // 產生整個網站：node build.mjs
-// 只需要改 data/works.json 和放縮圖到 thumbs/，其他內容都由這支程式產生到 dist/。不需要安裝任何套件。
+// 只需要改 data/works.json 和放縮圖到 thumbs/，首頁、主題頁、sitemap 都由這支程式產生到 dist/。不需要安裝任何套件。
 import {readFileSync,writeFileSync,existsSync,mkdirSync,rmSync,cpSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +11,7 @@ const stop=list=>{console.error(`\n資料有 ${list.length} 個問題，網站�
 // ---------- 讀資料 ----------
 let data;
 try{data=JSON.parse(readFileSync(at('data/works.json'),'utf8'))}catch(e){stop(['data/works.json 不是正確的 JSON，常見原因是少了逗號或引號：'+e.message])}
-const {site={},models={},organizations=[],works=[]}=data;
+const {site={},models={},categories={},organizations=[],works=[]}=data;
 
 // ---------- 檢查 ----------
 const bad=[],note=[],seen={id:new Map,url:new Map,prompt:new Map};
@@ -28,6 +28,7 @@ else works.forEach((w,i)=>{
   if(text(w.author)&&!/^@\w+$/.test(w.author))no('author 要寫成 @帳號');
   if(w.maker!==undefined&&!/^@\w+$/.test(w.maker))no('maker 要寫成 @帳號');
   if(text(w.model)&&!models[w.model])no(`模型「${w.model}」不在 models 清單，請先加進去`);
+  if(text(w.category)&&!categories[w.category])no(`分類「${w.category}」不在 categories 清單，請先加進去`);
   if(text(w.url)){
     if(!/^https:\/\/x\.com\/\w+\/status\/\d{15,20}$/.test(w.url))no('url 要是 https://x.com/帳號/status/編號，後面不要有其他東西');
     else{const d=posted(w);if(d<new Date('2010-11-05')||d>new Date(Date.now()+864e5))no('從連結算出來的貼文日期不合理，請檢查編號')}
@@ -39,6 +40,21 @@ else works.forEach((w,i)=>{
   if(thumb(w.id)&&w.no_thumb)no('寫了 no_thumb 卻有縮圖，請留一個');
   for(const k of ['id','url','prompt'])if(text(w[k])){const v=w[k].trim().toLowerCase(),b=seen[k].get(v);if(b)no(`${{id:'id',url:'X 連結',prompt:'提示詞'}[k]} 和「${b}」重複`);else seen[k].set(v,w.title||w.id)}
 });
+// 主題頁：模型或分類有寫 topic 才會有自己的一頁
+const topics=[];
+for(const [kind,field,all] of [['模型','model',models],['分類','category',categories]])for(const [key,v] of Object.entries(all)){
+  const t=v?.topic,no=m=>bad.push(`${kind}「${key}」：${m}`),own=works.filter(w=>w[field]===key);
+  if(kind==='模型'&&!text(v?.name))no('缺少正式名稱 name');
+  if(!t){if(own.length)note.push(`${kind}「${key}」沒有寫 topic，所以只有篩選，沒有自己的主題頁`);continue}
+  for(const [k,n] of Object.entries({slug:'網址 slug',h1:'標題 h1',lead:'開頭 lead',intro:'說明 intro'}))if(!text(t[k]))no(`topic 缺少 ${n}`);
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug??'')||t.slug==='thumbs')no('topic.slug 只能用小寫英文、數字和連字號，也不能叫 thumbs');
+  if(topics.some(x=>x.slug===t.slug))no(`topic.slug「${t.slug}」和其他主題重複`);
+  if(!Array.isArray(t.points)||t.points.length<3||!t.points.every(p=>p?.length===2&&p.every(text)))no('topic.points 至少要 3 點，每點寫成 ["重點","說明"]');
+  if(!Array.isArray(t.start)||!t.start.length||!t.start.every(p=>p?.length===2&&p.every(text)))no('topic.start 要寫成 ["作品 id","為什麼先看"]');
+  else for(const [id] of t.start)if(!own.some(w=>w.id===id))no(`topic.start 裡的「${id}」不是這個主題的作品`);
+  for(const m of JSON.stringify([t.lead,t.intro,t.points,t.start]).matchAll(/\[\[([\w-]+)\]\]/g))if(!works.some(w=>w.id===m[1]))no(`說明裡的 [[${m[1]}]] 找不到這件作品`);
+  if(own.length)topics.push({...t,kind,field,key,label:kind==='模型'?v.name:key});else note.push(`${kind}「${key}」還沒有作品，先不產生主題頁`);
+}
 if(bad.length)stop(bad);
 for(const f of readdirSync(at('thumbs')))if(!works.some(w=>thumb(w.id)===f))note.push(`thumbs/${f} 沒有對應的作品，不會放上網站`);
 
@@ -56,14 +72,25 @@ const size=f=>{  // 從檔頭讀圖片寬高
 };
 const taipei=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const slash=iso=>iso.split('-').map(Number).join('/');
-const count=(k,v)=>works.filter(w=>w[k]===v).length;
+const count=(k,v,from=works)=>from.filter(w=>w[k]===v).length;
 // 最後更新日＝資料、版型、縮圖或程式最後一次 commit 的日期（台灣時間）；沒有 git 紀錄時用今天
 const updated=process.env.UPDATED||(()=>{try{return execFileSync('git',['log','-1','--format=%cd','--date=format-local:%Y-%m-%d','--','data','src','thumbs','build.mjs'],{cwd:root,env:{...process.env,TZ:'Asia/Taipei'},stdio:['ignore','pipe','ignore']}).toString().trim()}catch{return ''}})()||taipei(new Date);
+
+// 主題頁的更新日：往回看 data/works.json 的紀錄，找出這一頁的內容上次真的有變的那天
+let past;
+const history=()=>past??=(()=>{try{return execFileSync('git',['log','--format=%H %cd','--date=format-local:%Y-%m-%d','--','data/works.json'],{cwd:root,env:{...process.env,TZ:'Asia/Taipei'},stdio:['ignore','pipe','ignore']}).toString().trim().split('\n').filter(Boolean).map(l=>{const [hash,day]=l.split(' ');let d;return {day,get data(){return d??=JSON.parse(execFileSync('git',['show',`${hash}:./data/works.json`],{cwd:root,maxBuffer:1e9,stdio:['ignore','pipe','ignore']}))}}})}catch{return []}})();
+const changed=t=>{
+  if(process.env.UPDATED||!history().length)return updated;
+  const pack=d=>JSON.stringify([(t.kind==='模型'?d.models:d.categories)?.[t.key],d.works?.filter(w=>w[t.field]===t.key)]),now=pack(data);
+  let day=taipei(new Date);
+  for(const h of history()){try{if(pack(h.data)!==now)break}catch{break}day=h.day}
+  return day;
+};
 
 // ---------- 整理 ----------
 const list=works.map(w=>({...w,date:posted(w),img:thumb(w.id)})).sort((a,b)=>b.date-a.date);
 for(const w of list){w.iso=taipei(w.date);w.day=`<time datetime="${w.iso}">${slash(w.iso)}</time>`;w.label=w.model+(w.variant?' '+w.variant:'')}
-const cats=[...new Set(works.map(w=>w.category))],used=Object.keys(models).filter(m=>count('model',m));
+const cats=Object.keys(categories).filter(c=>count('category',c)),used=Object.keys(models).filter(m=>count('model',m));
 const BADGE={rewritten:'作者公開，改寫版',derived:'推導，非作者原文'};
 const n=list.length,nr=count('prompt_source','rewritten'),nd=n-nr,off=works.filter(w=>w.no_thumb);
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join('、')+' 和 '+a.at(-1);
@@ -72,37 +99,36 @@ const desc=`${n} 件用 ${modelNames} 做的作品，每件附 X 原貼文連結
 
 // ---------- 卡片、列表、篩選 ----------
 const PLAY='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
-const card=(w,i)=>{
+const card=base=>(w,i)=>{
   const k=w.id,t=e(w.title),a=e(w.author),u=e(w.url),who=a+(w.maker?`，${w.maker} 製作`:'');
   let pic='<span class="nopic">這件不放縮圖</span>';
-  if(w.img){const [x,y]=size(at('thumbs',w.img));pic=`<img src="thumbs/${w.img}" width="${x}" height="${y}" alt="${t} 的影片畫面，作者 ${a}"${i<3?'':' loading=lazy'} decoding="async">`}
+  if(w.img){const [x,y]=size(at('thumbs',w.img));pic=`<img src="${base}thumbs/${w.img}" width="${x}" height="${y}" alt="${t} 的影片畫面，作者 ${a}"${i<3?'':' loading=lazy'} decoding="async">`}
   return `<article class="case" id="${k}" style="--n:c-${k}" data-m="${e(w.model)}" data-c="${e(w.category)}" data-s="${w.prompt_source}" data-t="${w.date.getTime()}">
 <a class="thumb" href="${u}" target="_blank" rel="noopener">${pic}<span class="play">${PLAY}在 X 看影片</span></a>
 <div class="main">
 <p class="meta"><span>${e(w.label)}</span><span>${e(w.category)}</span>${w.day}</p>
 <h2><a class="open" href="#${k}" data-open="${k}" aria-haspopup="dialog">${t}</a></h2>
-<b class="badge ${w.prompt_source}">${BADGE[w.prompt_source]}</b>
 <pre id="p-${k}">${e(w.prompt)}</pre>
-<div class="foot"><p class="by" title="${who}"><a href="${u}" target="_blank" rel="noopener">${a}</a>${who.slice(a.length)}</p><button class="btn copy" type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製</span></button></div>
+<div class="foot"><b class="badge ${w.prompt_source}">${BADGE[w.prompt_source]}</b><p class="by" title="${who}"><a href="${u}" target="_blank" rel="noopener">${a}</a>${who.slice(a.length)}</p><button class="btn copy" type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製</span></button></div>
 </div>
 </article>`;
 };
-const row=w=>{
+const row=base=>w=>{
   const k=w.id,t=e(w.title);
   const orig=w.prompt_source==='rewritten'?` <a href="${e(w.prompt_url)}" target="_blank" rel="noopener">${w.prompt_url.includes('github.com')?'在 GitHub ':''}讀作者原文</a>`:'';
-  const pic=w.img?`<img src="thumbs/${w.img}" width="80" height="45" alt="" loading="lazy" decoding="async">`:'<span class="nopic" aria-hidden="true"></span>';
+  const pic=w.img?`<img src="${base}thumbs/${w.img}" width="80" height="45" alt="" loading="lazy" decoding="async">`:'<span class="nopic" aria-hidden="true"></span>';
   return `<tr class="row" role="row" data-id="${k}" data-m="${e(w.model)}" data-c="${e(w.category)}" data-s="${w.prompt_source}">`+
     `<th role="rowheader" scope="row" class="c-title"><a href="#${k}" data-open="${k}" aria-haspopup="dialog">${pic}${t}</a></th>`+
     `<td role="cell" class="c-date">${w.day}</td><td role="cell" class="c-model">${e(w.label)}</td><td role="cell" class="c-cat">${e(w.category)}</td>`+
-    `<td role="cell" class="c-by"><a title="${e(w.author)}" href="${e(w.url)}" target="_blank" rel="noopener">${e(w.author)}</a></td><td role="cell" class="c-how">${e(w.process)}</td>`+
-    `<td role="cell" class="c-src">${BADGE[w.prompt_source]}${orig}</td>`+
+    `<td role="cell" class="c-how">${e(w.process)}</td><td role="cell" class="c-src"><span>${BADGE[w.prompt_source]}</span>${orig}</td>`+
+    `<td role="cell" class="c-by"><a title="${e(w.author)}" href="${e(w.url)}" target="_blank" rel="noopener">${e(w.author)}</a></td>`+
     `<td role="cell" class="do"><button type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製</span></button>`+
     `<button type="button" data-open="${k}" aria-label="看全文：${t} 的提示詞">看全文</button></td></tr>`;
 };
 const FIELD={m:'model',c:'category',s:'prompt_source'};
-const group=(label,key,opts)=>`<div class="group" role="group" aria-label="${label}"><span>${label}</span><div>`+[['','全部'],...opts].map(([v,t])=>
-  `<button type="button" data-k="${key}" data-v="${e(v)}" aria-pressed="${!v}">${e(t)}<i>${v?count(FIELD[key],v):n}</i></button>`).join('')+'</div></div>';
-const filters=group('分類','c',cats.map(c=>[c,c]))+group('模型','m',used.map(m=>[m,m]))+group('提示詞','s',[['rewritten','作者公開'],['derived','推導']].filter(([v])=>count('prompt_source',v)));
+const filters=(own,skip)=>[['分類','c',cats.map(c=>[c,c])],['模型','m',used.map(m=>[m,m])],['提示詞','s',[['rewritten','作者公開'],['derived','推導']]]].filter(([,k])=>FIELD[k]!==skip).map(([label,key,opts])=>
+  `<div class="group" role="group" aria-label="${label}"><span>${label}</span><div>`+[['','全部'],...opts.filter(([v])=>count(FIELD[key],v,own))].map(([v,t])=>
+  `<button type="button" data-k="${key}" data-v="${e(v)}" aria-pressed="${!v}">${e(t)}<i>${v?count(FIELD[key],v,own):own.length}</i></button>`).join('')+'</div></div>').join('');
 
 // ---------- 常見問題：頁面和結構化資料用同一份 ----------
 const faq=[
@@ -117,24 +143,50 @@ const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','�
 
 // ---------- 結構化資料 ----------
 const person=a=>({'@type':organizations.includes(a)?'Organization':'Person',name:a});
-const ld={'@context':'https://schema.org','@graph':[
-  {'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:used.map(m=>({'@type':'Thing',name:models[m].name})),
-   mainEntity:{'@type':'ItemList',numberOfItems:n,itemListElement:list.map((w,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:w.title,genre:w.category,url:w.url,
-     subjectOf:{'@type':'SocialMediaPosting',url:w.url,datePublished:w.iso,author:person(w.author)},
-     creator:w.maker?{'@type':'Person',name:w.maker}:{...person(w.author),url:'https://x.com/'+w.author.slice(1)}}}))}},
-  {'@type':'FAQPage',inLanguage:'zh-Hant-TW',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+const itemList=own=>({'@type':'ItemList',numberOfItems:own.length,itemListElement:own.map((w,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:w.title,genre:w.category,url:w.url,
+  subjectOf:{'@type':'SocialMediaPosting',url:w.url,datePublished:w.iso,author:person(w.author)},
+  creator:w.maker?{'@type':'Person',name:w.maker}:{...person(w.author),url:'https://x.com/'+w.author.slice(1)}}}))});
+const ldjson=graph=>JSON.stringify({'@context':'https://schema.org','@graph':graph},null,1).replace(/</g,'\\u003c');
+
+// ---------- 頁面 ----------
+const fillIn=(s,put)=>s.replace(/\{\{([A-Z0-9_]+)\}\}/g,(all,k)=>k in put?put[k]:stop([`版型裡的 ${all} 沒有對應的內容`]));
+const tpl=f=>readFileSync(at('src',f),'utf8'),shell=tpl('template.html'),homeAbout=tpl('home.html'),topicAbout=tpl('topic.html');
+const longDate=d=>{const [y,m,x]=d.split('-').map(Number);return `${y} 年 ${m} 月 ${x} 日`};
+const nav=(base,here)=>topics.length?'<nav class="topics" aria-label="主題"><h2>依主題看</h2>'+['模型','分類'].map(k=>topics.some(t=>t.kind===k)?`<div><span>${k}</span>${topics.filter(t=>t.kind===k).map(t=>`<a href="${base}${t.slug}/"${t===here?' aria-current="page"':''}>${e(t.label)}</a>`).join('')}</div>`:'').join('')+'</nav>':'';
+const render=({base='',url,own,skip,here,date,graph,...rest})=>fillIn(shell,{TITLE:e(site.title),HOME:site.url,URL:url,LD:ldjson(graph),FILTERS:filters(own,skip),CARDS:own.map(card(base)).join('\n'),ROWS:own.map(row(base)).join('\n'),
+  N:own.length,TOPICS:nav(base,here),UPDATED:date,UPDATED_TW:longDate(date),CRUMB:'',LEAD:'',...rest});
+const pages=[];
+
+// 首頁
+pages.push({path:'',date:updated,html:render({url:site.url,own:list,date:updated,H1:e(site.title),PAGETITLE:e(site.search_title||site.title),DESC:e(desc),
+  ABOUT:fillIn(homeAbout,{N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
+  graph:[{'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:used.map(m=>({'@type':'Thing',name:models[m].name})),mainEntity:itemList(list)},
+    {'@type':'FAQPage',inLanguage:'zh-Hant-TW',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]})});
+
+// 主題頁
+for(const t of topics){
+  const own=list.filter(w=>w[t.field]===t.key),url=`${site.url}${t.slug}/`,date=changed(t),m=own.length,r=count('prompt_source','rewritten',own);
+  const plain=s=>s.replaceAll('{n}',m),name=id=>works.find(w=>w.id===id).title;
+  const link=id=>`<a href="${own.some(w=>w.id===id)?'':'../'}#${id}">${e(name(id))}</a>`,rich=s=>e(plain(s)).replace(/\[\[([\w-]+)\]\]/g,(x,id)=>link(id));
+  const spread=t.kind==='模型'?'分類有'+cats.filter(c=>count('category',c,own)).map(c=>`${c} ${count('category',c,own)} 件`).join('、'):'使用的模型有 '+used.filter(k=>count('model',k,own)).map(k=>`${models[k].name}（${count('model',k,own)} 件）`).join('、');
+  const about=t.start.map(([id])=>name(id)),say=`${plain(t.lead)}例如${about.map(x=>`「${x}」`).join('')}，都附 X 原貼文連結。`;
+  pages.push({path:t.slug+'/',date,html:render({base:'../',url,own,skip:t.field,here:t,date,H1:e(t.h1),PAGETITLE:e(`${t.h1}：${m} 件作品和做法`),DESC:e(say),
+    CRUMB:`<nav class="crumb" aria-label="目前位置"><a href="../">${e(site.title)}</a><i aria-hidden="true">/</i><span aria-current="page">${e(t.label)}</span></nav>`,LEAD:`<p class="lead">${e(plain(t.lead))}</p>`,
+    ABOUT:fillIn(topicAbout,{BASE:'../',N:m,INTRO:rich(t.intro),SPREAD:e(spread),SOURCES:r?`其中 ${r} 件的提示詞由作者公開後改寫${m>r?`，${m-r} 件是推導的`:''}。`:'提示詞都是推導的。',
+      POINTS:t.points.map(([a,b])=>`<li><b>${e(a)}：</b>${rich(b)}</li>`).join('\n'),START:t.start.map(([id,why])=>`<li>${link(id)}：${rich(why)}</li>`).join('\n')}),
+    graph:[{'@type':'CollectionPage',url,name:t.h1,description:say,inLanguage:'zh-Hant-TW',dateModified:date,isPartOf:{'@type':'CollectionPage',url:site.url,name:site.title},about:{'@type':'Thing',name:t.label},mainEntity:itemList(own)},
+      {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:site.title,item:site.url},{'@type':'ListItem',position:2,name:t.label,item:url}]}]})});
+}
 
 // ---------- 寫出 ----------
-const put={TITLE:e(site.title),URL:site.url,DESC:e(desc),LD:JSON.stringify(ld,null,1).replace(/</g,'\\u003c'),FILTERS:filters,CARDS:list.map(card).join('\n'),ROWS:list.map(row).join('\n'),
-  N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join(''),
-  UPDATED:updated,UPDATED_TW:updated.split('-').map(Number).join('|').replace('|',' 年 ').replace('|',' 月 ')+' 日'};
-const page=readFileSync(at('src/template.html'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(all,k)=>k in put?put[k]:stop([`版型裡的 ${all} 沒有對應的內容`]));
 const out=at('dist');rmSync(out,{recursive:true,force:true});mkdirSync(join(out,'thumbs'),{recursive:true});
-writeFileSync(join(out,'index.html'),page);
+for(const p of pages){mkdirSync(join(out,p.path),{recursive:true});writeFileSync(join(out,p.path,'index.html'),p.html)}
 writeFileSync(join(out,'.nojekyll'),'');
-writeFileSync(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}</loc><lastmod>${updated}</lastmod></url></urlset>\n`);
+cpSync(at('src/og.png'),join(out,'og.png'));
+writeFileSync(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p=>`<url><loc>${site.url}${p.path}</loc><lastmod>${p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out,'llms.txt'),`# ${site.title}\n\n> ${desc}\n\n提示詞分成兩種：作者公開後改寫的 ${nr} 件，從影片和貼文推導的 ${nd} 件。都還沒有實際跑過。最後更新：${updated}。\n\n`+
+  (topics.length?'## 主題頁\n\n'+topics.map(t=>`- [${t.h1}](${site.url}${t.slug}/): ${t.lead.replaceAll('{n}',count(t.field,t.key))}`).join('\n')+'\n\n':'')+
   cats.map(c=>`## ${c}\n\n`+list.filter(w=>w.category===c).map(w=>`- [${w.title}](${site.url}#${w.id}): ${w.label}，${w.author}，${w.iso}，${BADGE[w.prompt_source]}。${w.process}`).join('\n')).join('\n\n')+'\n');
 for(const w of list)if(w.img)cpSync(at('thumbs',w.img),join(out,'thumbs',w.img));
 for(const x of note)console.warn('提醒：'+x);
-console.log(`完成：${n} 件作品（${modelLine}），最後更新 ${updated}，輸出在 dist/`);
+console.log(`完成：${n} 件作品（${modelLine}），${topics.length} 個主題頁，最後更新 ${updated}，輸出在 dist/`);
