@@ -47,6 +47,7 @@ h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;le
 .filters{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
 .group{display:flex;align-items:center}
 .group>span{flex:none;color:var(--soft);font-size:14px;margin-right:10px}
+@media(min-width:641px){.group>span{align-self:flex-start;line-height:40px}}
 .group>div{display:flex;flex-wrap:wrap;gap:4px}
 .group button{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:15px;white-space:nowrap;transition:background-color .18s,color .18s}
 @media(min-width:1081px){.group>div:has(>:nth-child(10)){gap:2px}.group>div:has(>:nth-child(10)) button{padding:0 10px}}
@@ -154,6 +155,7 @@ html[data-vt=open] #v-img{view-transition-name:shot}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media(hover:hover){.case:hover{transform:translateY(-3px)}.thumb:hover img{transform:scale(1.035)}}
 @media(pointer:coarse){.switch.theme button{width:44px;min-height:44px}.group button,.case .btn{min-height:44px}}
+@media(pointer:coarse) and (min-width:641px){.group>span{line-height:44px}}
 @media(max-width:1080px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 thead{display:none}
