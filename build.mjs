@@ -17,6 +17,7 @@ const {site={},models={},categories={},organizations=[],works=[]}=data;
 const bad=[],note=[],seen={id:new Map,url:new Map,prompt:new Map};
 const EXT=['webp','jpg','png'],thumb=id=>EXT.map(x=>`${id}.${x}`).find(f=>existsSync(at('thumbs',f)));
 const text=v=>typeof v==='string'&&v.trim()!=='';
+const guide=w=>!!categories[w.category]?.guide;  // 教學類：只放文字整理，不放縮圖
 // X 和 Threads 的貼文編號裡都有發布時間，所以不用另外填日期
 const POST={X:/^https:\/\/x\.com\/\w+\/(?:status|article)\/(\d{15,20})$/,Threads:/^https:\/\/www\.threads\.com\/@[\w.]+\/post\/([\w-]{11})$/};
 const siteOf=w=>Object.keys(POST).find(k=>POST[k].test(w.url??''));
@@ -42,9 +43,15 @@ else works.forEach((w,i)=>{
   if(!['rewritten','derived'].includes(w.prompt_source))no('prompt_source 要填 rewritten（作者公開，改寫版）或 derived（推導）');
   if(w.prompt_source==='rewritten'&&!/^https:\/\/\S+$/.test(w.prompt_url??''))no('作者公開的提示詞要附原文連結 prompt_url');
   if(text(w.prompt)&&w.prompt.trim().length<60)no('提示詞太短，看起來不完整');
-  if(text(w.id)&&w.media!=='text'&&!thumb(w.id)&&!text(w.no_thumb))no(`找不到縮圖 thumbs/${w.id}.webp（也可以用 jpg、png）；真的不放圖就填 no_thumb 寫原因`);
+  if(guide(w)){
+    for(const [k,n] of [['teaches','教什麼 teaches'],['process','關於貼文 process'],['note','來源註記 note']])if(!text(w[k]))no(`教學缺少 ${n}`);
+    for(const [k,n] of [['steps','步驟 steps'],['tools','工具 tools']])if(!Array.isArray(w[k])||!w[k].length||!w[k].every(text))no(`教學的 ${n} 要寫成清單`);
+    if(!categories[w.category].groups?.includes(w.group))no(`主題 group「${w.group??''}」不在這個分類的 groups 清單`);
+    if(thumb(w.id)||w.no_thumb||w.cover)no('教學不放縮圖，請拿掉縮圖、no_thumb 和 cover');
+  }
+  if(text(w.id)&&!guide(w)&&w.media!=='text'&&!thumb(w.id)&&!text(w.no_thumb))no(`找不到縮圖 thumbs/${w.id}.webp（也可以用 jpg、png）；真的不放圖就填 no_thumb 寫原因`);
   if(!['video','image','text',undefined].includes(w.media))no('media 只能填 video、image 或 text，不填就是 video');
-  if(w.media==='text'&&!text(w.cover))no('純文字貼文沒有縮圖，請在 cover 寫一句顯示在縮圖位置的介紹');
+  if(w.media==='text'&&!guide(w)&&!text(w.cover))no('純文字貼文沒有縮圖，請在 cover 寫一句顯示在縮圖位置的介紹');
   if(w.media==='text'&&w.no_thumb)no('純文字貼文不用填 no_thumb');
   if(thumb(w.id)&&w.no_thumb)no('寫了 no_thumb 卻有縮圖，請留一個');
   for(const k of ['id','url','prompt'])if(text(w[k])){const v=w[k].trim().toLowerCase(),b=seen[k].get(v);if(b)no(`${{id:'id',url:'貼文連結',prompt:'提示詞'}[k]} 和「${b}」重複`);else seen[k].set(v,w.title||w.id)}
@@ -98,15 +105,19 @@ const changed=t=>{
 
 // ---------- 整理 ----------
 const list=works.map(w=>({...w,date:posted(w),site:siteOf(w),still:['image','text'].includes(w.media),img:thumb(w.id)})).sort((a,b)=>b.date-a.date);
+// 教學自成一區，排在作品後面，依主題分組，每組裡面照日期
+const rank=w=>guide(w)?1+categories[w.category].groups.indexOf(w.group):0;
+list.sort((a,b)=>rank(a)-rank(b));
 for(const w of list){w.iso=taipei(w.date);w.day=`<time datetime="${w.iso}">${slash(w.iso)}</time>`;w.label=w.model+(w.variant?' '+w.variant:'');w.process||='貼文沒有說明'}
 const cats=Object.keys(categories).filter(c=>count('category',c)),used=Object.keys(models).filter(m=>count('model',m));
 const BADGE={rewritten:'作者公開，改寫版',derived:'推導，非作者原文'};
 const n=list.length,nr=count('prompt_source','rewritten'),nd=n-nr,off=works.filter(w=>w.no_thumb);
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join('、')+' 和 '+a.at(-1);
-const modelNames=and(used.map(m=>models[m].name)),modelLine=used.map(m=>`${models[m].name}（${count('model',m)} 件）`).join('、'),catLine=cats.map(c=>`${c} ${count('category',c)} 件`).join('、');
-const sites=and(Object.keys(POST).filter(s=>list.some(w=>w.site===s))),stills=list.some(w=>w.media==='image'),texts=list.filter(w=>w.media==='text').length;
-const lead=used.filter(m=>count('model',m)>7).map(m=>models[m].name);
-const desc=`${n} 件 AI 案例，分類有${and(cats).replace(" 和 ","和")}，用到 ${lead.join('、')} 等 ${used.length} 種 AI。每件附原貼文連結和可以複製的繁體中文提示詞。`;
+const named=used.filter(m=>!models[m].generic);  // generic：沒寫版本或同時用好幾種工具，不算一種 AI
+const modelNames=and(named.map(m=>models[m].name)),modelLine=used.map(m=>`${models[m].name}（${count('model',m)} 件）`).join('、'),catLine=cats.map(c=>`${c} ${count('category',c)} 件`).join('、');
+const sites=and(Object.keys(POST).filter(s=>list.some(w=>w.site===s))),stills=list.some(w=>w.media==='image'&&!guide(w)),texts=list.filter(w=>w.media==='text'&&!guide(w)).length,guides=list.filter(guide);
+const lead=named.filter(m=>count('model',m)>7).map(m=>models[m].name);
+const desc=`${n} 件 AI 案例，分類有${and(cats).replace(/ 和 (?=[^A-Z])/,"和")}，用到 ${lead.join('、')} 等 ${named.length} 種 AI。每件附原貼文連結和可以複製的繁體中文提示詞。`;
 
 // ---------- 卡片、列表、篩選 ----------
 const PLAY='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
@@ -124,18 +135,49 @@ const card=base=>(w,i)=>{
 </div>
 </article>`;
 };
+// 教學卡片：前三行是教什麼和步驟，全部內容放在 more，打開時才顯示
+const gist=w=>`<p class="gist"><b>${e(w.teaches)}</b>步驟：${w.steps.map((s,i)=>`${i+1}. ${e(s)}`).join('；')}。</p>`;
+const lesson=w=>{
+  const k=w.id,t=e(w.title),a=e(w.author),u=e(w.url);
+  return `<article class="case guide" id="${k}" style="--n:c-${k}" data-m="${e(w.model)}" data-c="${e(w.category)}" data-s="${w.prompt_source}" data-t="${w.date.getTime()}">
+<div class="main">
+<p class="meta"><span>${e(w.label)}</span><span>${e(w.group)}</span>${w.day}</p>
+<h4><a class="open" href="#${k}" data-open="${k}" aria-haspopup="dialog">${t}</a></h4>
+${gist(w)}
+<dl class="more"><dt>教什麼</dt><dd>${e(w.teaches)}</dd><dt>步驟</dt><dd><ol>${w.steps.map(s=>`<li>${e(s)}</li>`).join('')}</ol></dd><dt>工具</dt><dd>${e(w.tools.join('、'))}</dd><dt>來源註記</dt><dd>${e(w.note)}。</dd><dt>關於貼文</dt><dd>${e(w.process)}</dd></dl>
+<pre id="p-${k}">${e(w.prompt)}</pre>
+<div class="foot"><b class="badge ${w.prompt_source}">${BADGE[w.prompt_source]}</b><p class="by" title="${a}"><a href="${u}" target="_blank" rel="noopener">${a}</a></p><button class="btn copy" type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製提示詞</span></button></div>
+</div>
+</article>`;
+};
 const row=base=>w=>{
   const k=w.id,t=e(w.title);
   const orig=w.prompt_source==='rewritten'?` <a href="${e(w.prompt_url)}" target="_blank" rel="noopener">${w.prompt_url.includes('github.com')?'在 GitHub ':''}讀作者原文</a>`:'';
-  const pic=w.img?`<img src="${base}thumbs/${w.img}" width="80" height="45" alt="" loading="lazy" decoding="async">`:'<span class="nopic" aria-hidden="true"></span>';
+  const pic=w.img?`<img src="${base}thumbs/${w.img}" width="80" height="45" alt="" loading="lazy" decoding="async">`:guide(w)?'':'<span class="nopic" aria-hidden="true"></span>';
   return `<tr class="row" role="row" data-id="${k}" data-m="${e(w.model)}" data-c="${e(w.category)}" data-s="${w.prompt_source}">`+
     `<th role="rowheader" scope="row" class="c-title"><a href="#${k}" data-open="${k}" aria-haspopup="dialog">${pic}${t}</a></th>`+
     `<td role="cell" class="c-date">${w.day}</td><td role="cell" class="c-model">${e(w.label)}</td><td role="cell" class="c-cat">${e(w.category)}</td>`+
-    `<td role="cell" class="c-how">${e(w.process)}</td><td role="cell" class="c-src"><span>${BADGE[w.prompt_source]}</span>${orig}</td>`+
+    `<td role="cell" class="c-how">${guide(w)?gist(w):e(w.process)}</td><td role="cell" class="c-src"><span>${BADGE[w.prompt_source]}</span>${orig}</td>`+
     `<td role="cell" class="c-by"><a title="${e(w.author)}" href="${e(w.url)}" target="_blank" rel="noopener">${e(w.author)}</a></td>`+
     `<td role="cell" class="do"><button type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製</span></button>`+
     `<button type="button" data-open="${k}" aria-label="看全文：${t} 的提示詞">看全文</button></td></tr>`;
 };
+// 作品一格一格排在前面，教學依主題分組放在後面；網格和列表都照這個順序
+const packs=own=>{const m=new Map;for(const w of own.filter(guide)){const k=w.category+'|'+w.group;m.has(k)?m.get(k).push(w):m.set(k,[w])}return [...m.values()]};
+const cards=(base,own,here)=>{
+  const main=own.filter(w=>!guide(w)),g=packs(own),i=w=>categories[w.category].groups.indexOf(w.group)+1;
+  return (main.length?`<div class="grid" data-pack>\n${main.map(card(base)).join('\n')}\n</div>\n`:'')+(g.length?`<section class="guides" data-pack aria-labelledby="g-0">
+<h2 id="g-0"${here?.key===g[0][0].category?' class="sr"':''}>${e(g[0][0].category)}</h2>
+${g.length>3?`<nav class="jump" aria-label="教學主題">${g.map(([w])=>`<a href="#g-${i(w)}">${e(w.group)}</a>`).join('')}</nav>\n`:''}${g.map(ws=>`<section data-pack aria-labelledby="g-${i(ws[0])}">
+<h3 id="g-${i(ws[0])}">${e(ws[0].group)}<i>${ws.length}</i></h3>
+<div class="grid">
+${ws.map(lesson).join('\n')}
+</div>
+</section>`).join('\n')}
+</section>`:'');
+};
+const rows=(base,own)=>{const main=own.filter(w=>!guide(w));return (main.length?`<tbody role="rowgroup" data-pack>\n${main.map(row(base)).join('\n')}\n</tbody>`:'')+
+  packs(own).map(ws=>`<tbody role="rowgroup" data-pack>\n<tr class="sec" role="row"><th role="rowheader" scope="rowgroup" colspan="8">${e(ws[0].category)}：${e(ws[0].group)}</th></tr>\n${ws.map(row(base)).join('\n')}\n</tbody>`).join('')};
 const FIELD={m:'model',c:'category',s:'prompt_source'};
 const filters=(own,skip)=>[['分類','c',cats.map(c=>[c,c])],['AI 工具','m',used.map(m=>[m,m])],['提示詞','s',[['rewritten','作者公開'],['derived','推導']]]].filter(([,k])=>FIELD[k]!==skip).map(([label,key,opts])=>
   {
@@ -153,13 +195,14 @@ const faq=[
   ['直接貼上就能得到一樣的結果嗎？','不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。'],
   ['哪個 AI 做得比較好？','這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較。'],
   ['作品日期是什麼日期？','是作者發布那則貼文的日期，換算成台灣時間，不是開始製作或使用的日期。'],
+  ...(guides.length?[[`「${guides[0].category}」和其他分類有什麼不同？`,`這一類收的是教做法的貼文，共 ${guides.length} 件，依主題分組，整理出教什麼、步驟、工具和提示詞。只有文字，不放縮圖。其他分類收的是作品和應用案例。`]]:[]),
   ['影片在哪裡看？',`點縮圖或作者名稱，會開啟作者在 ${sites} 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面${stills?'，沒有影片的則用貼文裡的圖片':''}${texts?`。有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹`:''}`+(off.length?`。另外有 ${off.length} 件的畫面含有作者本人、他人的圖片或商標、看不清楚，或是沒有合適的畫面，所以不放縮圖。`:'。')],
 ];
 const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','和')+'的畫面含有作者本人、他人的圖片或商標、看不清楚，或是沒有合適的畫面，所以不放縮圖。':'';
 
 // ---------- 結構化資料 ----------
 const person=a=>({'@type':organizations.includes(a)?'Organization':'Person',name:a});
-const itemList=own=>({'@type':'ItemList',numberOfItems:own.length,itemListElement:own.map((w,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:w.title,genre:w.category,url:w.url,
+const itemList=own=>({'@type':'ItemList',numberOfItems:own.length,itemListElement:own.map((w,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:w.title,genre:w.category,url:w.url,...(guide(w)?{abstract:w.teaches}:{}),
   subjectOf:{'@type':'SocialMediaPosting',url:w.url,datePublished:w.iso,author:person(w.author)},
   creator:w.maker?{'@type':'Person',name:w.maker}:{...person(w.author),url:w.site==='X'?'https://x.com/'+w.author.slice(1):'https://www.threads.com/'+w.author}}}))});
 const ldjson=graph=>JSON.stringify({'@context':'https://schema.org','@graph':graph},null,1).replace(/</g,'\\u003c');
@@ -169,14 +212,14 @@ const fillIn=(s,put)=>s.replace(/\{\{([A-Z0-9_]+)\}\}/g,(all,k)=>k in put?put[k]
 const tpl=f=>readFileSync(at('src',f),'utf8'),shell=tpl('template.html'),homeAbout=tpl('home.html'),topicAbout=tpl('topic.html');
 const longDate=d=>{const [y,m,x]=d.split('-').map(Number);return `${y} 年 ${m} 月 ${x} 日`};
 const nav=(base,here)=>topics.length?'<nav class="topics" aria-label="主題"><h2>依主題看</h2>'+['模型','分類'].map(k=>topics.some(t=>t.kind===k)?`<div><span>${k==='模型'?'AI 工具':k}</span>${topics.filter(t=>t.kind===k).map(t=>`<a href="${base}${t.slug}/"${t===here?' aria-current="page"':''}>${e(t.label)}</a>`).join('')}</div>`:'').join('')+'</nav>':'';
-const render=({base='',url,own,skip,here,date,graph,...rest})=>fillIn(shell,{TITLE:e(site.title),HOME:site.url,URL:url,LD:ldjson(graph),FILTERS:filters(own,skip),CARDS:own.map(card(base)).join('\n'),ROWS:own.map(row(base)).join('\n'),
+const render=({base='',url,own,skip,here,date,graph,...rest})=>fillIn(shell,{TITLE:e(site.title),HOME:site.url,URL:url,LD:ldjson(graph),FILTERS:filters(own,skip),CARDS:cards(base,own,here),ROWS:rows(base,own),
   N:own.length,TOPICS:nav(base,here),UPDATED:date,UPDATED_TW:longDate(date),CRUMB:'',LEAD:'',INK:'',...rest});
 const pages=[];
 
 // 首頁
 pages.push({path:'',date:updated,html:render({INK:tpl('ink.html'),url:site.url,own:list,date:updated,H1:e(site.title),PAGETITLE:e(site.search_title||site.title),DESC:e(desc),
-  ABOUT:fillIn(homeAbout,{N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
-  graph:[{'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:used.map(m=>({'@type':'Thing',name:models[m].name})),mainEntity:itemList(list)},
+  ABOUT:fillIn(homeAbout,{N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),GUIDES:guides.length?`<li>「${e(guides[0].category)}」的步驟是重點整理，不是全文。有些長文只讀了一部分，會寫在來源註記。</li>`:'',SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
+  graph:[{'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:named.map(m=>({'@type':'Thing',name:models[m].name})),mainEntity:itemList(list)},
     {'@type':'FAQPage',inLanguage:'zh-Hant-TW',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]})});
 
 // 主題頁
@@ -203,7 +246,7 @@ cpSync(at('src/ink'),join(out,'ink'),{recursive:true});  // 首頁的水墨背�
 writeFileSync(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p=>`<url><loc>${site.url}${p.path}</loc><lastmod>${p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out,'llms.txt'),`# ${site.title}\n\n> ${desc}\n\n提示詞分成兩種：作者公開後改寫的 ${nr} 件，從影片和貼文推導的 ${nd} 件。都還沒有實際跑過。最後更新：${updated}。\n\n`+
   (topics.length?'## 主題頁\n\n'+topics.map(t=>`- [${t.h1}](${site.url}${t.slug}/): ${t.lead.replaceAll('{n}',count(t.field,t.key))}`).join('\n')+'\n\n':'')+
-  cats.map(c=>`## ${c}\n\n`+list.filter(w=>w.category===c).map(w=>`- [${w.title}](${site.url}#${w.id}): ${w.label}，${w.author}，${w.iso}，${BADGE[w.prompt_source]}。${w.process}`).join('\n')).join('\n\n')+'\n');
+  cats.map(c=>`## ${c}\n\n`+list.filter(w=>w.category===c).map(w=>`- [${w.title}](${site.url}#${w.id}): ${w.label}，${w.author}，${w.iso}，${BADGE[w.prompt_source]}。${guide(w)?`${w.group}。${w.teaches}`:w.process}`).join('\n')).join('\n\n')+'\n');
 for(const w of list)if(w.img)cpSync(at('thumbs',w.img),join(out,'thumbs',w.img));
 for(const x of note)console.warn('提醒：'+x);
 console.log(`完成：${n} 件作品（${modelLine}），${topics.length} 個主題頁，最後更新 ${updated}，輸出在 dist/`);
