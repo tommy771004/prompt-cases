@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://tommy771004.github.io/prompt-cases/">
 <meta property="og:url" content="https://tommy771004.github.io/prompt-cases/">
 <meta name="google-site-verification" content="6KE8Qp5p0dXMp1etepmmhRmw7fG_SRwVuBampfeCL5M">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1b19'/%3E%3Cpath d='m9 10 6 6-6 6M17 22h7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#0f0f0f);--card:light-dark(#fff,#191918);--ink:light-dark(#151514,#f2f2f0);--soft:light-dark(#5f5f5b,#a8a8a3);--line:light-dark(#e3e3df,#2d2d2b);--panel:light-dark(#f1f1ee,#242422);--hot:light-dark(#c8321a,#ff7a61);--ease:cubic-bezier(.2,.8,.2,1);--sans:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
@@ -1899,7 +1900,7 @@ for(const a of $('[data-open]'))a.addEventListener('click',e=>{if(e.metaKey||e.c
 id('v-prev').addEventListener('click',()=>step(-1));id('v-next').addEventListener('click',()=>step(1));id('v-close').addEventListener('click',close);
 box.addEventListener('cancel',e=>{e.preventDefault();close()});
 box.addEventListener('click',e=>{if(e.target===box)close()});
-box.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();step(n)}});
+document.addEventListener('keydown',e=>{if(!box.open||e.altKey||e.ctrlKey||e.metaKey)return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();step(n)}});
 box.addEventListener('close',()=>{
   mark('');const i=items.find(x=>x.id===cur),a=(works.dataset.view==='grid'?i.card:i.row).querySelector('[data-open]');
   if(document.activeElement?.dataset?.open!==cur)a.focus();
