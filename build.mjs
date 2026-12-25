@@ -112,7 +112,7 @@ const desc=`${n} 件 AI 案例，分類有${and(cats).replace(" 和 ","和")}，
 const PLAY='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
 const card=base=>(w,i)=>{
   const k=w.id,t=e(w.title),a=e(w.author),u=e(w.url),who=a+(w.maker?`，${w.maker} 製作`:'');
-  let pic=w.cover?`<span class="nopic say"><span>${e(w.cover)}</span></span>`:'<span class="nopic">這件不放縮圖</span>';
+  let pic=w.cover?`<span class="nopic say"><span>${w.cover.split(/(?<=[，、])/).map(x=>`<i>${e(x)}</i>`).join('')}</span></span>`:'<span class="nopic">這件不放縮圖</span>';
   if(w.img){const [x,y]=size(at('thumbs',w.img));pic=`<img src="${base}thumbs/${w.img}" width="${x}" height="${y}" alt="${t} 的${w.still?'貼文圖片':'影片畫面'}，作者 ${a}"${i<3?'':' loading=lazy'} decoding="async">`}
   return `<article class="case" id="${k}" style="--n:c-${k}" data-m="${e(w.model)}" data-c="${e(w.category)}" data-s="${w.prompt_source}" data-t="${w.date.getTime()}">
 <a class="thumb" href="${u}" target="_blank" rel="noopener">${pic}<span class="play">${w.still?'':PLAY}在 ${w.site} 看${w.still?'貼文':'影片'}</span></a>
