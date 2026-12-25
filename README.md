@@ -42,7 +42,7 @@
 
 文字裡寫 `[[作品 id]]` 會變成那件作品的連結。沒有寫 `topic` 就不會產生主題頁。首頁的搜尋標題在 `site.search_title`，分享圖是 `src/og.png`。
 
-首頁的水墨背景在 `src/ink.html`，四張圖在 `src/ink/`。顏色和濃度都在 `src/ink.html` 開頭的樣式和 `DEEP` 裡改；不想要時，把 `build.mjs` 裡的 `INK:tpl('ink.html')` 改成 `INK:''`。
+首頁的水墨背景在 `src/ink.html`，四張圖在 `src/ink/`。換景是用 WebGL 畫的水波，顏色、濃度和水波時間在 `COLOR`、`DEEP` 和 `TIME` 裡改；不想要時，把 `build.mjs` 裡的 `INK:tpl('ink.html')` 改成 `INK:''`。
 
 ## 在自己的電腦先看
 
