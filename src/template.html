@@ -56,6 +56,7 @@ h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;le
 .group button.zero:not([aria-pressed=true]){color:var(--soft)}
 .group button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .group button[aria-pressed=true] i{color:inherit}
+.drop{display:none}
 .bar{position:sticky;top:0;z-index:5;margin-top:20px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 .count{flex:1;margin:0;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -179,12 +180,28 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 }
 @media(max-width:640px){
 .head{gap:20px}.tools{flex:1 0 100%;gap:10px}
-.filters{gap:8px;margin-top:20px}.group{width:100%}.group>span{width:58px;margin:0}
-.group>div{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:3px 16px 3px 3px}
-.group button{padding:0 12px}
+.filters{flex-wrap:nowrap;gap:8px;margin-top:16px}.group{flex:1 1 0}.group:nth-child(3){flex:0 0 82px}.group>span,.group>div{display:none}
+.drop{position:relative;display:block;width:100%;padding:7px 9px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.d-name{display:block;padding-right:14px;color:var(--soft);font-size:12px;line-height:18px}
+.d-now{display:block;font-size:14px;line-height:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drop::after{content:"";position:absolute;right:11px;top:12px;width:6px;height:6px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.drop select{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;font-size:16px;cursor:pointer}
+.drop:focus-within{outline:3px solid var(--hot);outline-offset:1px}
+.drop.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.drop.on .d-name{color:inherit}.drop.on::after{border-color:currentColor}
 .row{gap:0 10px}.row .c-src{font-size:13px}.row .c-src a,.row .do [data-open]{display:none}.row .do button:last-child,.row .do [data-copy]{padding:0 4px}
 #now{display:none}.bar .wrap{gap:4px}.sort{padding:0 8px}.switch button{padding:0 13px;gap:6px}
-.grid{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.case{position:relative;display:grid;grid-template:auto 1fr auto auto/112px minmax(0,1fr);column-gap:12px;padding:12px;border-radius:16px}
+.main{display:contents}
+.case .thumb{z-index:1;grid-area:1/1/3/2;align-self:start;border-radius:8px}
+.case .meta{grid-area:1/2;gap:0 10px;font-size:13px;line-height:1.5}.case .meta time{margin-left:0}
+.case h2{grid-area:2/2;margin-top:2px;font-size:17px}
+.case pre{grid-area:3/1/4/3;margin-top:8px}
+.case .foot{grid-area:4/1/5/3;padding-top:6px}
+.case .open::after{border-radius:16px}
+.case .nopic{padding:0}.case .nopic.say{padding:0 6px;font-size:12px;line-height:1.4}
+.case .play{right:5px;bottom:5px;justify-content:center;width:24px;height:24px;padding:0;gap:0;font-size:0}
+.case .play:not(:has(svg)),.case .nopic+.play{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.case:hover,.thumb:hover img{transform:none}}
@@ -249,6 +266,7 @@ mq.addEventListener?.('change',syncTheme);syncTheme()}
 {
 const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),root=document.documentElement;
 const works=id('works'),box=id('view'),pick={m:'',c:'',s:''};
+const drops=$('.drop select').map(s=>({s,k:s.dataset.k,o:[...s.options].map((el,n)=>({el,name:$(`.group button[data-k=${s.dataset.k}]`)[n].firstChild.textContent}))}));
 const items=$('.case').map(card=>{
   const row=works.querySelector(`.row[data-id="${card.id}"]`);
   return {id:card.id,card,row,d:card.dataset,t:+card.dataset.t,prompt:id('p-'+card.id).textContent,text:[...['.meta','h2','.by','pre'].map(s=>card.querySelector(s).textContent),row.querySelector('.c-how').textContent].join(' ').toLowerCase()};
@@ -273,11 +291,18 @@ const apply=()=>{
     const {k,v}=b.dataset,c=items.filter(i=>fits(i,k)&&(!v||i.d[k]===v)).length;
     b.setAttribute('aria-pressed',pick[k]===v);b.classList.toggle('zero',!c);b.querySelector('i').textContent=c;
   }
+  // 手機的下拉選單跟著按鈕走，數字也一起更新
+  for(const {s,k,o} of drops){
+    const bs=$(`.group button[data-k=${k}]`);
+    o.forEach((x,n)=>{x.el.textContent=`${x.name}（${bs[n].querySelector('i').textContent}）`});
+    s.value=pick[k];s.parentNode.classList.toggle('on',!!pick[k]);s.parentNode.querySelector('.d-now').textContent=o[s.selectedIndex].name;
+  }
   const on=$('.group button[aria-pressed=true]').filter(b=>b.dataset.v).map(b=>b.firstChild.textContent);
   id('n').textContent=n;id('now').textContent=on.length?'：'+on.join('，'):'';
   id('none').hidden=n>0;works.querySelector('.v-list').hidden=!n;
 };
 for(const b of $('.group button'))b.addEventListener('click',()=>{pick[b.dataset.k]=b.dataset.v;move('list',apply)});
+for(const {s,k} of drops)s.addEventListener('change',()=>{pick[k]=s.value;move('list',apply)});
 id('q').addEventListener('input',e=>{words=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);apply()});
 id('reset').addEventListener('click',()=>{pick.m=pick.c=pick.s='';words=[];id('q').value='';move('list',apply)});
 // 日期排序，網格和列表一起換

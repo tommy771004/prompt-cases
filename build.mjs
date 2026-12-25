@@ -138,8 +138,13 @@ const row=base=>w=>{
 };
 const FIELD={m:'model',c:'category',s:'prompt_source'};
 const filters=(own,skip)=>[['分類','c',cats.map(c=>[c,c])],['AI 工具','m',used.map(m=>[m,m])],['提示詞','s',[['rewritten','作者公開'],['derived','推導']]]].filter(([,k])=>FIELD[k]!==skip).map(([label,key,opts])=>
-  `<div class="group" role="group" aria-label="${label}"><span>${label}</span><div>`+[['','全部'],...opts.filter(([v])=>count(FIELD[key],v,own))].map(([v,t])=>
-  `<button type="button" data-k="${key}" data-v="${e(v)}" aria-pressed="${!v}">${e(t)}<i>${v?count(FIELD[key],v,own):own.length}</i></button>`).join('')+'</div></div>').join('');
+  {
+  const all=[['','全部'],...opts.filter(([v])=>count(FIELD[key],v,own))].map(([v,t])=>[e(v),e(t),v?count(FIELD[key],v,own):own.length]);
+  // 按鈕給電腦用，下拉選單給手機用，兩個共用同一份篩選
+  return `<div class="group" role="group" aria-label="${label}"><span>${label}</span><div>`+all.map(([v,t,c])=>
+    `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${!v}">${t}<i>${c}</i></button>`).join('')+'</div>'+
+    `<label class="drop"><span class="d-name">${label}</span><b class="d-now" aria-hidden="true">全部</b><select data-k="${key}" autocomplete="off">${all.map(([v,t,c])=>`<option value="${v}">${t}（${c}）</option>`).join('')}</select></label></div>`;
+}).join('');
 
 // ---------- 常見問題：頁面和結構化資料用同一份 ----------
 const faq=[
