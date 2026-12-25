@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://tommy771004.github.io/prompt-cases/">
 <meta name="google-site-verification" content="6KE8Qp5p0dXMp1etepmmhRmw7fG_SRwVuBampfeCL5M">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1b19'/%3E%3Cpath d='m9 10 6 6-6 6M17 22h7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js')</script>
+<script>{const r=document.documentElement;r.classList.add('js');try{const t=localStorage.getItem('case-theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#0f0f0f);--card:light-dark(#fff,#191918);--ink:light-dark(#151514,#f2f2f0);--soft:light-dark(#5f5f5b,#a8a8a3);--line:light-dark(#e3e3df,#2d2d2b);--panel:light-dark(#f1f1ee,#242422);--hot:light-dark(#c8321a,#ff7a61);--ease:cubic-bezier(.2,.8,.2,1);--sans:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srg
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 svg{flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-top:clamp(36px,6vw,80px)}
+.top{display:flex;justify-content:flex-end;padding-top:20px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-top:clamp(16px,2.4vw,32px)}
 h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
 .find{position:relative;display:block;flex:0 1 320px}
 .find svg{position:absolute;left:16px;top:15px;color:var(--soft);pointer-events:none}
@@ -57,6 +58,7 @@ h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;le
 .switch button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:light-dark(#3a3935,#d6d3cc);font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
 .switch button:hover{color:var(--ink)}
 .switch button[aria-pressed=true]{background:light-dark(#1b1b19,#f3f1eb);color:light-dark(#fff,#1b1b19)}
+.switch.theme button{justify-content:center;width:40px;padding:0}
 main{padding-top:28px}
 .js [data-view=grid] .v-list,.js [data-view=list] .v-grid{display:none}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -125,14 +127,14 @@ footer p{margin:0 0 12px;max-width:44em}footer h3+p{margin-bottom:0}
 footer ul{margin:0;padding-left:1.2em}footer li{margin-bottom:8px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-bottom:52px}
 .end{margin:28px 0 0;color:var(--soft);font-size:14px}
-html:not(.js) :is(.find,.filters,.bar,.copy,.do,thead th:last-child),[hidden]{display:none!important}
+html:not(.js) :is(.top,.find,.filters,.bar,.copy,.do,thead th:last-child),[hidden]{display:none!important}
 html[data-vt=list] .case.near{view-transition-name:var(--n)}
 html[data-vt=list] .bar{view-transition-name:bar}
 html[data-vt=open] #v-img{view-transition-name:shot}
 ::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media(hover:hover){.case:hover{transform:translateY(-3px)}.thumb:hover img{transform:scale(1.035)}}
-@media(pointer:coarse){.group button,.case .btn{min-height:44px}}
+@media(pointer:coarse){.switch.theme button{width:44px;min-height:44px}.group button,.case .btn{min-height:44px}}
 @media(max-width:1080px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 thead{display:none}
@@ -1796,6 +1798,16 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <body>
 <header>
 <div class="wrap">
+<div class="top"><div class="switch theme" role="group" aria-label="配色">
+<button type="button" data-theme-set="light" aria-pressed="false" aria-label="淺色" title="淺色"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.6v1.2M8 13.2v1.2M1.6 8h1.2M13.2 8h1.2M3.5 3.5l.8.8M11.7 11.7l.8.8M12.5 3.5l-.8.8M4.3 11.7l-.8.8"/></svg></button>
+<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="深色" title="深色"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 9.9A5.9 5.9 0 0 1 6.1 2.6a5.9 5.9 0 1 0 7.3 7.3z"/></svg></button>
+</div></div>
+<script>
+// 沒選過時跟著系統，選過就記住；這段放在按鈕旁邊，畫面一出來就標對
+{const r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+window.syncTheme=()=>{const t=r.dataset.theme||(mq.matches?'dark':'light');for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',b.dataset.themeSet===t)};
+mq.addEventListener?.('change',syncTheme);syncTheme()}
+</script>
 <div class="head">
 <h1>AI Prompt 提示詞案例庫</h1>
 <label class="find"><span class="sr">搜尋作品</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.6 3.6"/></svg><input id="q" type="search" placeholder="搜尋作品、作者或提示詞" autocomplete="off" enterkeyhint="search"></label>
@@ -3875,9 +3887,11 @@ const order=()=>{
 };
 for(const b of [id('sort'),id('sort2')])b.addEventListener('click',()=>{old=!old;move('list',order)});
 // 網格和列表是同一批作品的兩種顯示方式，篩選共用
-const show=v=>{works.dataset.view=v;for(const b of $('.switch button'))b.setAttribute('aria-pressed',b.dataset.view===v)};
-for(const b of $('.switch button'))b.addEventListener('click',()=>{move('view',()=>show(b.dataset.view));try{localStorage.setItem('case-view',b.dataset.view)}catch{}});
+const show=v=>{works.dataset.view=v;for(const b of $('.switch [data-view]'))b.setAttribute('aria-pressed',b.dataset.view===v)};
+for(const b of $('.switch [data-view]'))b.addEventListener('click',()=>{move('view',()=>show(b.dataset.view));try{localStorage.setItem('case-view',b.dataset.view)}catch{}});
 try{if(localStorage.getItem('case-view')==='list')show('list')}catch{}
+// 淺色和深色
+for(const b of $('[data-theme-set]'))b.addEventListener('click',()=>{const t=b.dataset.themeSet;try{localStorage.setItem('case-theme',t)}catch{}move('theme',()=>{root.dataset.theme=t;syncTheme()})});
 // 複製
 const copy=async t=>{
   try{await navigator.clipboard.writeText(t);return true}catch{}
