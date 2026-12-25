@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra 6.3 與 Opus 5.6 提示詞案例</title>
+<meta name="description" content="28 件用 GPT-6.3 Astra 和 Claude Opus 5.6 做的作品，每件附縮圖、X 原貼文連結和可以複製的繁體中文提示詞。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Astra 6.3 與 Opus 5.6 提示詞案例">
+<meta property="og:description" content="28 件用 GPT-6.3 Astra 和 Claude Opus 5.6 做的作品，每件附縮圖、X 原貼文連結和可以複製的繁體中文提示詞。">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tommy771004.github.io/prompt-cases/">
+<meta property="og:url" content="https://tommy771004.github.io/prompt-cases/">
+<meta name="google-site-verification" content="6KE8Qp5p0dXMp1etepmmhRmw7fG_SRwVuBampfeCL5M">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#0f0f0f);--card:light-dark(#fff,#191918);--ink:light-dark(#151514,#f2f2f0);--soft:light-dark(#5f5f5b,#a8a8a3);--line:light-dark(#e3e3df,#2d2d2b);--panel:light-dark(#f1f1ee,#242422);--hot:light-dark(#c8321a,#ff7a61);--ease:cubic-bezier(.2,.8,.2,1);--sans:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:color .15s}a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-top:clamp(36px,6vw,80px)}
+h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
+.find{position:relative;display:block;flex:0 1 320px}
+.find svg{position:absolute;left:16px;top:15px;color:var(--soft);pointer-events:none}
+.find input{display:block;width:100%;height:46px;padding:0 16px 0 42px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:16px;transition:border-color .15s}
+.find input:hover{border-color:var(--soft)}
+.find input::placeholder{color:var(--soft);opacity:1}
+.filters{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
+.group{display:flex;align-items:center}
+.group>span{flex:none;color:var(--soft);font-size:14px;margin-right:10px}
+.group>div{display:flex;flex-wrap:wrap;gap:4px}
+.group button{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:15px;white-space:nowrap;transition:background-color .18s,color .18s}
+.group button i{font-style:normal;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;transition:color .18s}
+.group button:hover{background:light-dark(#e9e9e5,#262624)}
+.group button.zero:not([aria-pressed=true]){color:var(--soft)}
+.group button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.group button[aria-pressed=true] i{color:inherit}
+.bar{position:sticky;top:0;z-index:5;margin-top:20px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.count{flex:1;margin:0;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.sort{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:15px;white-space:nowrap}
+.sort:hover{background:light-dark(#e9e9e5,#262624)}
+.sort svg{transition:transform .3s var(--ease)}.sort.old svg{transform:rotate(180deg)}
+.switch{display:flex;flex:none;padding:3px;border-radius:999px;background:light-dark(#e3e0d9,#2d2b28)}
+.switch button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:light-dark(#3a3935,#d6d3cc);font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed=true]{background:light-dark(#1b1b19,#f3f1eb);color:light-dark(#fff,#1b1b19)}
+main{padding-top:28px}
+.js [data-view=grid] .v-list,.js [data-view=list] .v-grid{display:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.case{display:flex;flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .2s}
+.case:hover,.case:focus-within{border-color:light-dark(#cfcfc9,#454542);box-shadow:0 18px 40px -20px light-dark(#0000004d,#000)}
+.thumb{position:relative;display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:#111}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform .6s var(--ease)}
+.play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:#111111d1;color:#fff;font-size:13px;line-height:30px;transition:background-color .2s}
+.thumb:hover .play,.thumb:focus-visible .play{background:light-dark(#c8321a,#c8321a)}
+.main{position:relative;display:flex;flex:1;flex-direction:column;padding:14px 8px 4px}
+.meta{display:flex;flex-wrap:wrap;gap:0 12px;margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
+.meta time{margin-left:auto;font-variant-numeric:tabular-nums}
+.case h2{margin:6px 0 0;font-size:20px;line-height:1.35;font-weight:700}
+.case h2 a{text-decoration:none}
+.case .open::after{content:"";position:absolute;inset:0;border-radius:10px}
+.case .open:focus-visible{outline:0}.case .open:focus-visible::after{outline:3px solid var(--hot)}
+.main:hover .open{color:var(--hot)}
+.by{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.by a,.case .copy{position:relative;z-index:1}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.8 var(--sans)}
+.case pre{margin-top:10px;font-size:15px;line-height:1.65;color:var(--soft)}
+.js .case pre{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;white-space:normal}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px}
+.badge{font-size:13px;font-weight:500;color:var(--soft)}
+.badge.rewritten{color:var(--hot);font-weight:650}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:hover,.btn.big{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.big:hover{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#151514)}
+.btn:active{transform:scale(.97)}
+.none{padding:56px 0;text-align:center}.none p{margin:0 0 16px}
+.v-list{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+th,td{text-align:left;vertical-align:middle;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+tr>:first-child{padding-left:16px}
+tbody tr:last-child>*{border-bottom:0}
+thead th{font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+thead button{padding:6px 0;border:0;background:none;color:var(--ink)}thead button:hover{color:var(--hot)}
+.row{transition:background-color .15s}.row:hover,.row:focus-within{background:light-dark(#fafaf8,#1f1f1e)}
+.c-title a{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none}
+.c-title img{flex:none;width:80px;height:45px;object-fit:cover;border-radius:6px;background:#111}
+.c-date,.c-model,.c-cat{white-space:nowrap;font-variant-numeric:tabular-nums}
+.do{white-space:nowrap}
+.do button{min-height:44px;padding:0 10px;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.do button:first-child{padding-left:0}.do button:hover{color:var(--hot)}
+dialog{width:min(1120px,calc(100vw - 48px));max-width:none;height:min(760px,calc(100dvh - 48px));max-height:none;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px #0009}
+dialog::backdrop{background:light-dark(#15151499,#000000b3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,5fr) minmax(0,6fr);height:100%}
+.v-side{grid-area:1/1/3/2;overflow:auto;padding:16px 24px 24px 16px;border-right:1px solid var(--line)}
+.v-side h2{margin:20px 0 14px;padding-left:8px;font-size:28px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+.v-side dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0;padding-left:8px;font-size:15px}
+.v-side dt{color:var(--soft)}.v-side dd{margin:0}
+.v-top{grid-area:1/2;display:flex;align-items:center;gap:4px;padding:12px 12px 12px 28px;border-bottom:1px solid var(--line)}
+.v-top p{flex:1;margin:0;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;transition:background-color .15s}.ico:hover{background:var(--panel)}
+.v-text{grid-area:2/2;display:flex;flex-direction:column}
+.v-text pre{flex:1;overflow:auto;padding:22px 28px;overscroll-behavior:contain}
+.v-text pre:focus-visible{outline-offset:-3px}
+.v-act{display:flex;flex-wrap:wrap;gap:10px;padding:14px 28px;border-top:1px solid var(--line)}.v-act .btn{min-height:46px;padding:0 22px}
+footer{margin-top:96px;border-top:1px solid var(--line);background:var(--card);font-size:15px}
+footer>div{padding-block:56px 72px}
+footer h2{margin:0 0 10px;font-size:22px;line-height:1.35}
+footer h3{margin:18px 0 0;font-size:16px}
+footer p{margin:0 0 12px;max-width:44em}footer h3+p{margin-bottom:0}
+footer ul{margin:0;padding-left:1.2em}footer li{margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-bottom:52px}
+.end{margin:28px 0 0;color:var(--soft);font-size:14px}
+html:not(.js) :is(.find,.filters,.bar,.copy,.do,thead th:last-child),[hidden]{display:none!important}
+html[data-vt=list] .case{view-transition-name:var(--n)}
+html[data-vt=list] .bar{view-transition-name:bar}
+html[data-vt=open] #v-img{view-transition-name:shot}
+::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(hover:hover){.case:hover{transform:translateY(-3px)}.thumb:hover img{transform:scale(1.035)}}
+@media(pointer:coarse){.group button,.case .btn{min-height:44px}}
+@media(max-width:1080px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+thead{display:none}
+table,tbody{display:block}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding:14px 16px 6px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row>*,tr>:first-child{display:block;padding:0;border:0}
+.row .c-title{flex:0 0 100%;margin-bottom:8px}
+.row .c-date,.row .c-model,.row .c-cat,.row .c-src,.row .c-how{color:var(--soft);font-size:14px}
+.row .c-by a{display:inline-block;padding:4px 0}
+.row .c-src,.row .c-how,.row .do{flex:0 0 100%}
+}
+@media(max-width:820px){
+dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
+.sheet{display:flex;flex-direction:column;overflow:auto}
+.v-top{order:-1;position:sticky;top:0;z-index:2;flex:none;padding:6px 8px 6px 20px;background:var(--card)}
+.v-side{flex:none;overflow:visible;padding:16px 16px 4px;border:0}.v-side h2{padding-left:4px;font-size:24px}.v-side dl{padding-left:4px}
+.v-text{flex:1 0 auto;margin-top:16px;border-top:1px solid var(--line)}.v-text pre{overflow:visible;padding:18px 20px}
+.v-act{position:sticky;bottom:0;padding:12px 16px;background:var(--card)}.v-act .btn{flex:1}
+}
+@media(max-width:640px){
+.head{gap:20px}.find{flex:1 0 100%}
+.filters{gap:8px;margin-top:20px}.group{width:100%}.group>span{width:46px;margin:0}
+.group>div{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:3px 16px 3px 3px}
+.group button{padding:0 12px}
+#now{display:none}.bar .wrap{gap:4px}.sort{padding:0 8px}.switch button{padding:0 13px;gap:6px}
+.grid{grid-template-columns:minmax(0,1fr)}
+.cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.case:hover,.thumb:hover img{transform:none}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "url": "https://tommy771004.github.io/prompt-cases/",
+   "name": "Astra 6.3 與 Opus 5.6 提示詞案例",
+   "description": "28 件用 GPT-6.3 Astra 和 Claude Opus 5.6 做的作品，每件附縮圖、X 原貼文連結和可以複製的繁體中文提示詞。",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-25",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "GPT-6.3 Astra"
+    },
+    {
+     "@type": "Thing",
+     "name": "Claude Opus 5.6"
+    }
+   ],
+   "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 28,
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "20KB 鵜鶘騎單車",
+       "genre": "影片與動畫",
+       "url": "https://x.com/goodside/status/2135412442935279620",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/goodside/status/2135412442935279620",
+        "datePublished": "2026-12-23",
+        "author": {
+         "@type": "Person",
+         "name": "@goodside"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@goodside",
+        "url": "https://x.com/goodside"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "松鼠眼中的世界",
+       "genre": "影片與動畫",
+       "url": "https://x.com/DanielZambrini/status/2135352552531108343",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/DanielZambrini/status/2135352552531108343",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@DanielZambrini"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@DanielZambrini",
+        "url": "https://x.com/DanielZambrini"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "What the water gives back",
+       "genre": "遊戲",
+       "url": "https://x.com/kevin_t_ngo/status/2135235385257271552",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kevin_t_ngo/status/2135235385257271552",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@kevin_t_ngo"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kevin_t_ngo",
+        "url": "https://x.com/kevin_t_ngo"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Dwell Time",
+       "genre": "影片與動畫",
+       "url": "https://x.com/emollick/status/2135215799455383837",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/emollick/status/2135215799455383837",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@emollick"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@emollick",
+        "url": "https://x.com/emollick"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "HARROW",
+       "genre": "遊戲",
+       "url": "https://x.com/TokenGremlin/status/2135207447035854885",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/TokenGremlin/status/2135207447035854885",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@TokenGremlin"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@TokenGremlin",
+        "url": "https://x.com/TokenGremlin"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Bike Around NYC",
+       "genre": "遊戲",
+       "url": "https://x.com/anmoltukrel/status/2135147978532737435",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/anmoltukrel/status/2135147978532737435",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@anmoltukrel"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@anmoltukrel",
+        "url": "https://x.com/anmoltukrel"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "機械錶拆解",
+       "genre": "教學與解說",
+       "url": "https://x.com/claudeai/status/2135145210166251836",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/claudeai/status/2135145210166251836",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Organization",
+         "name": "@claudeai"
+        }
+       },
+       "creator": {
+        "@type": "Organization",
+        "name": "@claudeai",
+        "url": "https://x.com/claudeai"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "一家麵包店，五種網站",
+       "genre": "網站與工具",
+       "url": "https://x.com/claudeai/status/2135145207641317587",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/claudeai/status/2135145207641317587",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Organization",
+         "name": "@claudeai"
+        }
+       },
+       "creator": {
+        "@type": "Organization",
+        "name": "@claudeai",
+        "url": "https://x.com/claudeai"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "白板草圖變 App",
+       "genre": "網站與工具",
+       "url": "https://x.com/claudeai/status/2135145202864337094",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/claudeai/status/2135145202864337094",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Organization",
+         "name": "@claudeai"
+        }
+       },
+       "creator": {
+        "@type": "Organization",
+        "name": "@claudeai",
+        "url": "https://x.com/claudeai"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "26 個字母學走路",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/claudeai/status/2135145195868155910",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/claudeai/status/2135145195868155910",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Organization",
+         "name": "@claudeai"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@TylerNishida"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "巨浪衝浪（未命名）",
+       "genre": "遊戲",
+       "url": "https://x.com/Leo_Elory/status/2135137966590984366",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/Leo_Elory/status/2135137966590984366",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@Leo_Elory"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@Leo_Elory",
+        "url": "https://x.com/Leo_Elory"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "HANAMI GP",
+       "genre": "遊戲",
+       "url": "https://x.com/N1njaCodex/status/2135129312168735103",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/N1njaCodex/status/2135129312168735103",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@N1njaCodex"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@N1njaCodex",
+        "url": "https://x.com/N1njaCodex"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "HALFLIGHT",
+       "genre": "遊戲",
+       "url": "https://x.com/JasonMichalas/status/2135128261785006178",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/JasonMichalas/status/2135128261785006178",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@JasonMichalas"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@JasonMichalas",
+        "url": "https://x.com/JasonMichalas"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Dusk sim",
+       "genre": "遊戲",
+       "url": "https://x.com/vib3coded/status/2135111568174055601",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/vib3coded/status/2135111568174055601",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@vib3coded"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@vib3coded",
+        "url": "https://x.com/vib3coded"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "BLACKOUT DISTRICT",
+       "genre": "遊戲",
+       "url": "https://x.com/dummerspast39/status/2135111025188065743",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/dummerspast39/status/2135111025188065743",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@dummerspast39"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@dummerspast39",
+        "url": "https://x.com/dummerspast39"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "SHUTO EDENFALL",
+       "genre": "遊戲",
+       "url": "https://x.com/TokenGremlin/status/2132062028676112460",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/TokenGremlin/status/2132062028676112460",
+        "datePublished": "2026-12-13",
+        "author": {
+         "@type": "Person",
+         "name": "@TokenGremlin"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@TokenGremlin",
+        "url": "https://x.com/TokenGremlin"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Afterlight",
+       "genre": "遊戲",
+       "url": "https://x.com/Dimillian/status/2131676819099361417",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/Dimillian/status/2131676819099361417",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@Dimillian"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@Dimillian",
+        "url": "https://x.com/Dimillian"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "夕陽林道行車",
+       "genre": "影片與動畫",
+       "url": "https://x.com/dkundel/status/2131537806073684464",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/dkundel/status/2131537806073684464",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@dkundel"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@dkundel",
+        "url": "https://x.com/dkundel"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "清明上河圖世界",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/Khazix0918/status/2131535183144996911",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/Khazix0918/status/2131535183144996911",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@Khazix0918"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@Khazix0918",
+        "url": "https://x.com/Khazix0918"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "GILT TIDE",
+       "genre": "遊戲",
+       "url": "https://x.com/kimmonismus/status/2131522912675156443",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kimmonismus/status/2131522912675156443",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@kimmonismus"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kimmonismus",
+        "url": "https://x.com/kimmonismus"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 21,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Little Wing 吉他課",
+       "genre": "教學與解說",
+       "url": "https://x.com/gakonst/status/2131513729556815971",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/gakonst/status/2131513729556815971",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@gakonst"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@gakonst",
+        "url": "https://x.com/gakonst"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 22,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "海洋模擬器",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/pter/status/2131511624758669562",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/pter/status/2131511624758669562",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@pter"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@pter",
+        "url": "https://x.com/pter"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 23,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Pip 的海底短片",
+       "genre": "影片與動畫",
+       "url": "https://x.com/Kisalay_/status/2131504247506411712",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/Kisalay_/status/2131504247506411712",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@Kisalay_"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@Kisalay_",
+        "url": "https://x.com/Kisalay_"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "TreeGen Studio",
+       "genre": "網站與工具",
+       "url": "https://x.com/SamGCoder/status/2131500954109489213",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/SamGCoder/status/2131500954109489213",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@SamGCoder"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@SamGCoder",
+        "url": "https://x.com/SamGCoder"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 25,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Paris Métro",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/Dimillian/status/2131480908460957867",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/Dimillian/status/2131480908460957867",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@Dimillian"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@Dimillian",
+        "url": "https://x.com/Dimillian"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 26,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Aftershock",
+       "genre": "遊戲",
+       "url": "https://x.com/mattshumer_/status/2131474253505573013",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/mattshumer_/status/2131474253505573013",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@mattshumer_"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@mattshumer_",
+        "url": "https://x.com/mattshumer_"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 27,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "進球戰術拆解",
+       "genre": "教學與解說",
+       "url": "https://x.com/TheMoustafa_/status/2131471102853722370",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/TheMoustafa_/status/2131471102853722370",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@TheMoustafa_"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@TheMoustafa_",
+        "url": "https://x.com/TheMoustafa_"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 28,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Linea GT",
+       "genre": "遊戲",
+       "url": "https://x.com/skirano/status/2131468244158726622",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/skirano/status/2131468244158726622",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@skirano"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@skirano",
+        "url": "https://x.com/skirano"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "zh-Hant-TW",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "這一頁收了什麼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "收了 28 件在 X 上附影片的 AI 作品，GPT-6.3 Astra 13 件，Claude Opus 5.6 15 件。分類有遊戲 13 件、影片與動畫 5 件、3D 場景與模擬 4 件、網站與工具 3 件、教學與解說 3 件。每件都有縮圖、原貼文連結和一份可以複製的提示詞。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "這些提示詞是作者的原文嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不是。有 7 件的作者公開了提示詞（HANAMI GP、HALFLIGHT、Dusk sim、SHUTO EDENFALL、夕陽林道行車、Little Wing 吉他課、Paris Métro），這裡放的是照原結構改寫的版本，並附上原文連結。其餘 21 件是從影片和貼文推導的。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "直接貼上就能做出一樣的作品嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Astra 6.3 和 Opus 5.6 哪個做得比較好？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較兩個模型。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "作品日期是什麼日期？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "是作者在 X 發布那則貼文的日期，換算成台灣時間，不是作品開始製作的日期。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "影片在哪裡看？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="head">
+<h1>Astra 6.3 與 Opus 5.6 提示詞案例</h1>
+<label class="find"><span class="sr">搜尋作品</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.6 3.6"/></svg><input id="q" type="search" placeholder="搜尋作品、作者或提示詞" autocomplete="off" enterkeyhint="search"></label>
+</div>
+<div class="filters"><div class="group" role="group" aria-label="分類"><span>分類</span><div><button type="button" data-k="c" data-v="" aria-pressed="true">全部<i>28</i></button><button type="button" data-k="c" data-v="遊戲" aria-pressed="false">遊戲<i>13</i></button><button type="button" data-k="c" data-v="影片與動畫" aria-pressed="false">影片與動畫<i>5</i></button><button type="button" data-k="c" data-v="3D 場景與模擬" aria-pressed="false">3D 場景與模擬<i>4</i></button><button type="button" data-k="c" data-v="網站與工具" aria-pressed="false">網站與工具<i>3</i></button><button type="button" data-k="c" data-v="教學與解說" aria-pressed="false">教學與解說<i>3</i></button></div></div><div class="group" role="group" aria-label="模型"><span>模型</span><div><button type="button" data-k="m" data-v="" aria-pressed="true">全部<i>28</i></button><button type="button" data-k="m" data-v="Astra 6.3" aria-pressed="false">Astra 6.3<i>13</i></button><button type="button" data-k="m" data-v="Opus 5.6" aria-pressed="false">Opus 5.6<i>15</i></button></div></div><div class="group" role="group" aria-label="提示詞"><span>提示詞</span><div><button type="button" data-k="s" data-v="" aria-pressed="true">全部<i>28</i></button><button type="button" data-k="s" data-v="rewritten" aria-pressed="false">作者公開<i>7</i></button><button type="button" data-k="s" data-v="derived" aria-pressed="false">推導<i>21</i></button></div></div></div>
+</div>
+</header>
+<div class="bar"><div class="wrap">
+<p class="count" role="status"><b id="n">28</b> 件作品<span id="now"></span></p>
+<button class="sort" id="sort" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.8 9.4 8 13.5l4.2-4.1"/></svg><span>新到舊</span><span class="sr">，按一下改變日期順序</span></button>
+<div class="switch" role="group" aria-label="顯示方式">
+<button type="button" data-view="grid" aria-pressed="true" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="1.8" y="9.3" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="9.3" width="4.9" height="4.9" rx=".8"/></svg>網格</button>
+<button type="button" data-view="list" aria-pressed="false" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 3.2h13M1.5 8h13M1.5 12.8h13"/></svg>列表</button>
+</div>
+</div></div>
+<main id="works" class="wrap" data-view="grid">
+<div class="v-grid grid">
+<article class="case" id="pelican-20k" style="--n:c-pelican-20k" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived" data-t="1797956975097">
+<a class="thumb" href="https://x.com/goodside/status/2135412442935279620" target="_blank" rel="noopener"><img src="thumbs/pelican-20k.webp" width="544" height="306" alt="20KB 鵜鶘騎單車 的影片畫面，作者 @goodside" decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>影片與動畫</span><time datetime="2026-12-23">2026/12/23</time></p>
+<h2><a class="open" href="#pelican-20k" data-open="pelican-20k" aria-haspopup="dialog">20KB 鵜鶘騎單車</a></h2>
+<p class="by"><a href="https://x.com/goodside/status/2135412442935279620" target="_blank" rel="noopener">@goodside</a></p>
+<pre id="p-pelican-20k">做一支 demoscene 風格的動畫：主題是「〔騎單車的鵜鶘〕」，整個執行檔不能超過 20 KB，長度約 80 秒。
+
+規則
+- 用 C++ 和 GLSL，必要時用組合語言。畫面全部由片段著色器即時算出。
+- 不能附帶任何圖片、模型、字型或音檔。所有形狀都是數學公式。
+- 可以使用作業系統內建的圖形和音效介面。
+
+段落：同一個主角、同一個騎車動作，畫風一路升級
+1. 兒童塗鴉：白底、粗線、歪歪的太陽。
+2. 平面插畫：乾淨色塊和視差背景。
+3. 80 年代霓虹：格線地面、大夕陽、發光線框。
+4. 寫實 3D：羽毛、金屬反光、柔和陰影。
+5. 太空：騎進星空，最後繞著黑洞。黑洞要沿著彎曲的光線路徑計算，看得到背後星空被扭曲成環。
+每次轉場都跟著踩踏節奏，不要用淡入淡出。
+
+聲音：用小型合成器即時產生音樂，每段換一種音色，節拍和畫面同步。
+
+壓縮策略：共用同一個主角距離函式，縮短著色器變數名稱，使用現成的執行檔壓縮工具。
+交付：原始碼、執行檔、每段的截圖、一份檔案大小明細。另外做一個可以把每格存成圖片的離線模式，讓慢的電腦也能輸出 60 FPS 影片。
+
+工作方式：先不管大小把五段做完，截圖確認好看，再開始縮。每次縮小後比對截圖，畫面不能變差。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="pelican-20k" aria-label="複製 20KB 鵜鶘騎單車 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="squirrel-pov" style="--n:c-squirrel-pov" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived" data-t="1797942696112">
+<a class="thumb" href="https://x.com/DanielZambrini/status/2135352552531108343" target="_blank" rel="noopener"><img src="thumbs/squirrel-pov.webp" width="544" height="306" alt="松鼠眼中的世界 的影片畫面，作者 @DanielZambrini" decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>影片與動畫</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#squirrel-pov" data-open="squirrel-pov" aria-haspopup="dialog">松鼠眼中的世界</a></h2>
+<p class="by"><a href="https://x.com/DanielZambrini/status/2135352552531108343" target="_blank" rel="noopener">@DanielZambrini</a></p>
+<pre id="p-squirrel-pov">做一部 30 秒的寫實短片：「從松鼠的眼睛看世界」。全部用 Python 控制 Blender 產生，用 Cycles 光線追蹤算圖。
+不使用 AI 影片生成、下載的 3D 素材、照片或錄音。
+
+分鏡
+1. 0 到 5 秒：黑畫面，眼皮慢慢張開，從樹洞裡往外看，焦點從模糊變清楚。
+2. 5 到 9 秒：探頭出洞，頭快速左右轉，像真的松鼠一樣一頓一頓。
+3. 9 到 20 秒：沿著長滿青苔的樹枝往前衝，兩隻前爪交替出現在畫面下方。
+4. 20 到 25 秒：停在樹枝末端，看著下面的森林，呼吸讓畫面微微起伏。
+5. 25 到 30 秒：跳出去，在空中結束。
+
+第一人稱的感覺：模擬眼睛，不是模擬攝影機。要有眨眼、對焦延遲、周邊視野模糊，以及跟著腳步的小幅震動。
+
+森林：每片葉子有葉脈，樹皮有裂縫，青苔是真的立體細絲，地上有蘑菇和落葉。距離鏡頭越近，細節越多。
+松鼠前爪：有骨架、爪子和一根一根的毛。抓住樹枝時，手指要貼著表面。
+光線：早晨斜光穿過薄霧，有光束和漂浮的灰塵。
+後製：自己寫降噪、動態模糊、景深和淡淡的底片顆粒。
+聲音：鳥叫、腳步、樹葉摩擦、呼吸聲全部用數學合成，並和畫面同步。
+
+工作方式：把程式拆成小腳本，例如樹木、青苔、前爪、鏡頭、聲音各自獨立。每個分鏡先算 3 張低解析度圖，自己挑出最不像真的地方並修正，最後才算完整影片。過程中保留進度，算圖中斷時可以接續。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="squirrel-pov" aria-label="複製 松鼠眼中的世界 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="what-the-water-gives-back" style="--n:c-what-the-water-gives-back" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797914761257">
+<a class="thumb" href="https://x.com/kevin_t_ngo/status/2135235385257271552" target="_blank" rel="noopener"><img src="thumbs/what-the-water-gives-back.webp" width="544" height="306" alt="What the water gives back 的影片畫面，作者 @kevin_t_ngo" decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#what-the-water-gives-back" data-open="what-the-water-gives-back" aria-haspopup="dialog">What the water gives back</a></h2>
+<p class="by"><a href="https://x.com/kevin_t_ngo/status/2135235385257271552" target="_blank" rel="noopener">@kevin_t_ngo</a></p>
+<pre id="p-what-the-water-gives-back">做一款瀏覽器裡的 3D 划船漫遊短篇，全長約 8 分鐘。沒有戰鬥、沒有失敗，靠畫面和轉場讓人想一直往前划。
+
+核心循環：划船前進 → 看到遠方的巨大地標 → 靠近時世界開始變化 → 穿過它，進入下一個世界。
+
+主角：一位划船的人，肩上坐著一隻有小角的夥伴。夥伴會看向有趣的東西，用動作代替文字提示。
+操作：W 前划、S 後划、A 和 D 轉向，按住 Space 讓鏡頭抬高看風景。支援觸控。
+
+八個世界，每個都用一種材質當主題
+1. 青花瓷：巨大的瓷瓶流出瀑布，裂縫用金漆修補，岸邊開滿花。
+2. 月夜：大月亮裡面藏著一座發光的小鎮，船隊從夜空航過。
+3. 紙：摺紙山脈和會飛的紙鳥。
+4. 玻璃：透明的鯨魚從船底游過。
+5. 織品：布做的海浪，看得見針腳。
+6. 茶：漂著茶葉的琥珀色湖面，蒸氣形成雲。
+7. 墨：水墨山水，划過的地方暈開。
+8. 回到起點：同一個碼頭，但前面七個世界的東西都漂在水上。
+
+畫面：水是全片主角，要有清楚的倒影、船尾波紋和隨世界改變的顏色。美術像手繪插畫，不要寫實。每個世界最多 5 個主色。
+轉場：不要黑畫面。讓上一個世界的材質沿著水面慢慢變成下一個。
+角色：用 Blender Python 腳本建模和綁定骨架，划槳要和水花對得上。
+聲音：划槳聲、水聲，每個世界加入一種新樂器。
+技術：Three.js，下一個世界在背景先載入，一般筆電 60 FPS。
+
+順序：先完成世界 1、世界 2 和中間的轉場，截圖檢查構圖。確認好看之後，才做其他六個。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="what-the-water-gives-back" aria-label="複製 What the water gives back 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="dwell-time" style="--n:c-dwell-time" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived" data-t="1797910091638">
+<a class="thumb" href="https://x.com/emollick/status/2135215799455383837" target="_blank" rel="noopener"><img src="thumbs/dwell-time.webp" width="427" height="240" alt="Dwell Time 的影片畫面，作者 @emollick" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>影片與動畫</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#dwell-time" data-open="dwell-time" aria-haspopup="dialog">Dwell Time</a></h2>
+<p class="by"><a href="https://x.com/emollick/status/2135215799455383837" target="_blank" rel="noopener">@emollick</a></p>
+<pre id="p-dwell-time">我要做一組三支的硬科幻短片，畫面全部用程式碼產生，不使用 AI 影片生成或下載素材。請分三階段，每階段等我看過再繼續。
+
+【第一階段：主片，約 5 分鐘】
+題材：〔兩艘船在軌道上的一場交戰〕。
+先寫劇本給我看，不要動手做畫面。劇本規則：
+- 物理要正確：真空沒有聲音、雷射看不見光束、廢熱是大問題、加速和轉向都要時間。
+- 緊張感來自「等待」和「資源快用完」，不是爆炸。
+- 只有 2 到 3 個角色，每個人都有一個具體的小物件，例如掛在艙內的摺紙鳥。
+- 避免老套的船名、金句和皆大歡喜的結局。結局要付出代價。
+- 附一張表，列出每個關鍵情節用到的物理數字和計算方式。
+我確認劇本後，再做分鏡圖、低解析度動態預覽、最終算圖。聲音只從艙內和船體傳來。
+
+【第二階段：幕後片，約 2 分鐘】
+說明這部片是怎麼用程式碼做出來的。讓主片的角色當解說員，用片中的場景示範建模、打光和鏡頭。只講真的做過的事。
+
+【第三階段：片中世界的紀錄片，約 5 分鐘】
+假裝是那個世界的電視台拍的，介紹這艘船怎麼設計和建造。用它把主片的物理原理講給一般觀眾聽，例如為什麼散熱板這麼大。
+
+共同規格：1080p、24 FPS，三支片重複使用同一批模型。每支片完成後，自己從頭看一次，列出最弱的 5 個鏡頭並重做。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="dwell-time" aria-label="複製 Dwell Time 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="harrow" style="--n:c-harrow" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797908100266">
+<a class="thumb" href="https://x.com/TokenGremlin/status/2135207447035854885" target="_blank" rel="noopener"><img src="thumbs/harrow.webp" width="544" height="306" alt="HARROW 的影片畫面，作者 @TokenGremlin" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#harrow" data-open="harrow" aria-haspopup="dialog">HARROW</a></h2>
+<p class="by"><a href="https://x.com/TokenGremlin/status/2135207447035854885" target="_blank" rel="noopener">@TokenGremlin</a></p>
+<pre id="p-harrow">做一款原創的第三人稱科幻生存恐怖遊戲，輸出成單一 HTML 檔。你有完全的自主權，請自己規劃、分工、測試到完成。
+設定：一艘停擺的行星採掘船，主角是來修船的工程師。世界、怪物、服裝都要原創，不要模仿現有作品。
+核心循環：探索昏暗艙段 → 找零件恢復電力 → 遭遇怪物 → 用工程切割器切斷肢體 → 到存檔點喘口氣。
+戰鬥：打軀幹幾乎無效，切斷腿會讓怪物改用爬的，切斷手臂會失去攻擊。右鍵瞄準、左鍵開火、Space 把切割線在水平和垂直之間旋轉。
+操作：WASD 移動、Shift 跑、E 互動、R 換彈，支援手把。
+介面：盡量放在世界裡。生命值用背上的燈條顯示，彈藥用武器上的全息數字顯示。
+內容：先完成 1 個可以從頭玩到尾的章節，有 2 種怪物和 1 個存檔點，品質達標後再擴充。
+畫面：低亮度、強對比、體積霧、接觸陰影、火花和故障閃爍的燈。黑暗中一定要看得出路線。
+聲音：環境低鳴、腳步、金屬聲、怪物叫聲和音樂全部用 Web Audio 合成。
+分工：主代理負責渲染、玩法、動畫、關卡和整合。另外平行開子代理，各自負責主角、怪物、走廊與門、大型艙室、機械、武器道具、材質、音效。每個子代理要交付檔案、預覽圖和面數。
+資產：全部用 Blender Python 腳本產生，不下載任何素材。
+技術：WebGPU，Three.js 管理場景，模型用 meshopt 壓縮。提供低、中、高、最高四段畫質。
+驗收：用無頭瀏覽器自動走完整章，確認沒有卡住、沒有錯誤訊息，並附上每個艙段的截圖。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="harrow" aria-label="複製 HARROW 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="bike-around-nyc" style="--n:c-bike-around-nyc" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797893921870">
+<a class="thumb" href="https://x.com/anmoltukrel/status/2135147978532737435" target="_blank" rel="noopener"><img src="thumbs/bike-around-nyc.webp" width="544" height="306" alt="Bike Around NYC 的影片畫面，作者 @anmoltukrel" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#bike-around-nyc" data-open="bike-around-nyc" aria-haspopup="dialog">Bike Around NYC</a></h2>
+<p class="by"><a href="https://x.com/anmoltukrel/status/2135147978532737435" target="_blank" rel="noopener">@anmoltukrel</a></p>
+<pre id="p-bike-around-nyc">用一群子代理，把〔城市或行政區〕做成可以在瀏覽器裡騎單車逛的 3D 世界。
+體驗：開場從高空看到整座城市 → 選一個公共單車站 → 鏡頭落到街上 → 牽車 → 自由騎。沒有輸贏，樂趣是認出熟悉的街角。
+操作：W 踩踏、S 煞車、A 和 D 轉向、V 切換第一人稱與跟車視角、M 地圖、E 借還車。
+資料：街道、建築輪廓和高度使用 OpenStreetMap 等開放資料，保留授權標示，並做一頁來源清單。
+兩種精細度：一般街廓用程式產生外牆、店面、招牌。另外挑 20 個地標和街角手工等級製作。
+生活感：行人會等紅燈、車流遵守號誌、路邊有盆栽、門牌、路樹、停放的單車。
+畫面：晴天午後，第一人稱時看得到車把、手和顯示時速的小螢幕。
+分工原則：每個代理只負責一件小事，例如只做路樹、只做號誌、只做某一條街、只檢查單車站。每件事都要有自己的完成標準。
+自動測試員：做一個會自己騎車的機器人，走遍所有道路和單車站，回報卡住、穿牆、掉落的座標。其他代理照清單修，修完再跑一次，直到連續兩輪零問題。
+效能小組：另外兩個代理只有一個任務，就是讓它更快。目標是 20 秒內可以開始騎，一般筆電維持 60 FPS。用分區載入、LOD、instancing 和壓縮材質。
+第一階段只做 1 平方公里，通過測試再往外擴。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="bike-around-nyc" aria-label="複製 Bike Around NYC 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="mechanical-watch" style="--n:c-mechanical-watch" data-m="Opus 5.6" data-c="教學與解說" data-s="derived" data-t="1797893261840">
+<a class="thumb" href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener"><img src="thumbs/mechanical-watch.webp" width="506" height="285" alt="機械錶拆解 的影片畫面，作者 @claudeai" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>教學與解說</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#mechanical-watch" data-open="mechanical-watch" aria-haspopup="dialog">機械錶拆解</a></h2>
+<p class="by"><a href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener">@claudeai</a></p>
+<pre id="p-mechanical-watch">做一支 50 秒的 3D 動畫，讓沒學過機械的人看懂機械錶怎麼走。另外做一個可以自己轉動、拆解的網頁版本。
+
+一定要正確：先列出動力路徑和每個齒輪的齒數、轉速，算出來的秒針必須剛好每分鐘轉一圈。動畫直接用這些數字驅動，不能各動各的。
+
+動畫結構
+1. 0 到 8 秒：極近的特寫，擺輪來回擺動，紅寶石軸承閃光。不解說，只讓人想看下去。
+2. 8 到 20 秒：鏡頭拉遠，整只錶沿著軸心展開，零件依真實順序排成一線。
+3. 20 到 42 秒：依序點亮四個部分，各用一句話說明。
+   - 發條：儲存力量。
+   - 齒輪：把力量傳出去並改變速度。
+   - 擒縱：一次只放行一格，滴答聲就是這裡來的。
+   - 擺輪和游絲：決定節奏。
+4. 42 到 50 秒：全部收回，指針開始走，回到完整的錶。
+
+畫面：工匠桌面，深綠皮墊和木紋，柔和側光。黃銅、拋光鋼、紅寶石、藍鋼各有不同質感。景深淺，但正在講的零件一定要清楚。
+文字：每次最多一個標籤，用細線指向零件。
+
+網頁版
+- 滑桿控制拆解程度，拖曳旋轉，點零件看名稱和用途。
+- 可以放慢到十分之一速度，也可以「拿掉」一個零件，看錶會發生什麼事。
+
+製作：用 Blender Python 腳本建模，影片用 Cycles 算圖，網頁用 Three.js 載入同一份模型。
+驗收：檢查齒輪有沒有真的咬合、有沒有零件互相穿過。截圖放大檢查 6 個接觸點。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="mechanical-watch" aria-label="複製 機械錶拆解 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="five-bakery-sites" style="--n:c-five-bakery-sites" data-m="Opus 5.6" data-c="網站與工具" data-s="derived" data-t="1797893261238">
+<a class="thumb" href="https://x.com/claudeai/status/2135145207641317587" target="_blank" rel="noopener"><img src="thumbs/five-bakery-sites.webp" width="554" height="312" alt="一家麵包店，五種網站 的影片畫面，作者 @claudeai" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>網站與工具</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#five-bakery-sites" data-open="five-bakery-sites" aria-haspopup="dialog">一家麵包店，五種網站</a></h2>
+<p class="by"><a href="https://x.com/claudeai/status/2135145207641317587" target="_blank" rel="noopener">@claudeai</a></p>
+<pre id="p-five-bakery-sites">幫〔Osgood 這類的社區麵包店〕設計網站。同一份內容，做出五個完全不同的版本，讓我挑選。
+
+共同內容：店名、地址、營業時間、12 項商品（名稱、價格、過敏原、出爐時間）、選日期預訂、到店付款。五個版本共用同一份資料檔。
+如果沒有真實資料，請用明顯虛構的內容，並在頁面標示。
+
+五個方向要在「怎麼點餐」上不同，不能只是換顏色和字型
+1. 紙條：像店員手寫的點單，直接在紙上圈數量。
+2. 溫度：以時間軸為主，拖動取貨時間，看那時哪些麵包剛出爐、哪些已經涼了。
+3. 托盤：照片般的麵包排在托盤上，點一個就夾走一個。
+4. 海報：一次只看一個商品，滿版大字，像街頭海報。
+5. 句子：整頁就是一句話，例如「星期六早上，我要兩個可頌」，點底線的字就能更改。
+
+每個版本都要
+- 用一句話說明適合哪種客人，以及它的缺點。
+- 能真的完成一次預訂，包含售完、超過截止時間和修改訂單。
+- 手機和桌機都好用，可以只用鍵盤操作，文字對比足夠。
+- 不要用常見的模板版型，例如大圖加三個小卡片。
+
+檢視方式：做一個總覽頁，五個版本並排顯示，上方可以切換。切換時保留購物內容。
+技術：單純的 HTML、CSS、JavaScript，不需要後端，訂單先存在瀏覽器。
+
+工作方式：先各用三句話描述五個方向，確認彼此夠不同再動手。完成後，每個版本用手機和桌機尺寸各截一張圖，自己找出最弱的一個並重做。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="five-bakery-sites" aria-label="複製 一家麵包店，五種網站 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="garden-whiteboard-app" style="--n:c-garden-whiteboard-app" data-m="Opus 5.6" data-c="網站與工具" data-s="derived" data-t="1797893260099">
+<a class="thumb" href="https://x.com/claudeai/status/2135145202864337094" target="_blank" rel="noopener"><img src="thumbs/garden-whiteboard-app.webp" width="506" height="285" alt="白板草圖變 App 的影片畫面，作者 @claudeai" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>網站與工具</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#garden-whiteboard-app" data-open="garden-whiteboard-app" aria-haspopup="dialog">白板草圖變 App</a></h2>
+<p class="by"><a href="https://x.com/claudeai/status/2135145202864337094" target="_blank" rel="noopener">@claudeai</a></p>
+<pre id="p-garden-whiteboard-app">我會附上一張白板照片，上面是〔社區菜園〕App 的手繪流程。請把它變成可以點的手機原型。
+
+第一步：先讀懂，不要急著做
+- 列出你看到的每個畫面、按鈕、箭頭和手寫註記。
+- 被劃掉的東西代表不做。紅字通常是重點或問題。
+- 看不清楚或互相矛盾的地方，列出來並說明你打算怎麼處理。
+- 白板上寫的「未解問題」，每一題給一個建議答案。
+
+第二步：做出原型
+- 照白板的畫面數量和動線做，不要自己加新功能。
+- 用真實感的內容，例如人名、日期、地塊編號，不要用假字。
+- 主要流程：看地塊 → 看這週誰澆水 → 輪到我時標記完成 → 臨時有事找人換班。
+- 補上草圖沒畫的狀況：沒人接手、下雨不用澆、鑰匙在誰那裡、第一次使用時的空白畫面。
+
+第三步：把兩邊連起來
+- 畫面左邊放白板照片，右邊放手機原型。
+- 操作手機時，白板上對應的區塊亮起來。點白板的區塊，手機也跳到那個畫面。
+- 你自己補的決定，用便利貼貼在白板旁邊，寫明原因，讓團隊可以討論。
+
+設計：清楚的大按鈕，適合在戶外單手使用，陽光下也看得清楚。
+技術：單一 HTML 檔，資料存在瀏覽器，有「重新開始」按鈕。
+驗收：把每條箭頭實際點過一遍，附上對照表：白板項目、對應畫面、完成或刻意沒做。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="garden-whiteboard-app" aria-label="複製 白板草圖變 App 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="twenty-six-letters" style="--n:c-twenty-six-letters" data-m="Opus 5.6" data-c="3D 場景與模擬" data-s="derived" data-t="1797893258431">
+<a class="thumb" href="https://x.com/claudeai/status/2135145195868155910" target="_blank" rel="noopener"><img src="thumbs/twenty-six-letters.webp" width="496" height="279" alt="26 個字母學走路 的影片畫面，作者 @claudeai" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>3D 場景與模擬</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#twenty-six-letters" data-open="twenty-six-letters" aria-haspopup="dialog">26 個字母學走路</a></h2>
+<p class="by"><a href="https://x.com/claudeai/status/2135145195868155910" target="_blank" rel="noopener">@claudeai</a>，@TylerNishida 製作</p>
+<pre id="p-twenty-six-letters">做一個 3D 物理模擬：26 個英文字母各自學會走到房間另一頭，最後一起比賽。成品是一支 45 秒影片，加上可以重播的互動版本。
+
+角色：A 到 Z，每個字母是一個有厚度的軟質立體字，顏色不同。不能加手腳，只能靠彎曲、扭轉和彈跳移動，所以每個字母都要找到自己的走法。
+房間：木地板、淺色牆、午後窗光，像安靜的美術館。鏡頭在側面，看得到起點和終點。
+
+學習方式
+- 每個字母有一組控制肌肉的參數，用演化演算法反覆嘗試。
+- 分數是 10 秒內前進的距離，跌出房間或亂飛要扣分。
+- 記錄第 1、10、100、1000 次和最後一次的動作，影片要用真實的紀錄，不能另外做假動畫。
+- 不能利用物理引擎的漏洞，例如抖動穿牆。發現就修規則並重新訓練。
+
+影片結構
+1. 出片名，A 第一次嘗試就倒下。
+2. 快速剪接不同字母的失敗，角落顯示字母和第幾次嘗試。
+3. 每個字母第一次成功走完的瞬間。
+4. 26 個字母排成一排比賽，最後公布前三名。
+
+互動版：點任何字母，可以拖拉時間軸看它從第 1 次到最後一次的進步。
+
+技術：物理和訓練用 Python，結果存成動作檔。影片用 Blender 算圖，互動版用 Three.js 播放同一份資料。
+驗收：同樣的亂數種子要得到同樣結果，並列出每個字母的最佳距離和嘗試次數。先用 I、O、W 三個字母測試，成功後再跑全部。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="twenty-six-letters" aria-label="複製 26 個字母學走路 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="giant-wave" style="--n:c-giant-wave" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797891534837">
+<a class="thumb" href="https://x.com/Leo_Elory/status/2135137966590984366" target="_blank" rel="noopener"><img src="thumbs/giant-wave.webp" width="544" height="306" alt="巨浪衝浪（未命名） 的影片畫面，作者 @Leo_Elory" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#giant-wave" data-open="giant-wave" aria-haspopup="dialog">巨浪衝浪（未命名）</a></h2>
+<p class="by"><a href="https://x.com/Leo_Elory/status/2135137966590984366" target="_blank" rel="noopener">@Leo_Elory</a></p>
+<pre id="p-giant-wave">做一款在瀏覽器執行的巨浪衝浪遊戲。不用遊戲引擎，直接用 WebGL2 或 WebGPU 和自己的數學。九成的心力放在那道浪上。
+核心循環：划水抓浪 → 起乘 → 在浪面上下切換換取速度 → 躲進浪管 → 在浪崩掉前衝出來 → 結算這道浪的分數。
+浪的模型：用參數化的浪形，沿著浪峰有「未破、捲起、浪管、崩落」四個階段，並持續往一側推進。浪高 8 到 15 公尺，每道浪略有不同。衝浪者的物理要讀同一個浪形函式，不能畫面和碰撞各算各的。
+手感：往下衝加速，往上爬減速，轉向太急會失去抓地。越靠近捲起的位置越快，也越危險。
+操作：A 和 D 控制重心與轉向、W 往前壓低、S 往後減速、Space 蹲進浪管。也支援觸控左右傾。
+畫面：薄的浪峰要透光，從深藍過渡到青綠。浪面有細紋和往上流的水線，浪唇有飛沫，板尾有尾流，崩落處有大量白沫。
+環境：午後陽光、火山島山脈、積雲、遠處沙灘。
+鏡頭：低角度跟在後方，速度越快視野越廣。進浪管時拉近，水珠短暫留在鏡頭上。
+介面：衝浪時完全不顯示，落水或騎完才出現分數、浪管時間、最高速度。
+聲音：浪的低頻轟鳴會隨距離改變，進浪管後變悶。全部即時合成。
+效能：一般筆電 60 FPS，飛沫用 GPU 粒子。
+順序：先只做一道會動的浪，從四個角度截圖，看起來像真的浪才加入衝浪者。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="giant-wave" aria-label="複製 巨浪衝浪（未命名） 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="hanami-gp" style="--n:c-hanami-gp" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten" data-t="1797889471462">
+<a class="thumb" href="https://x.com/N1njaCodex/status/2135129312168735103" target="_blank" rel="noopener"><img src="thumbs/hanami-gp.webp" width="544" height="306" alt="HANAMI GP 的影片畫面，作者 @N1njaCodex" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#hanami-gp" data-open="hanami-gp" aria-haspopup="dialog">HANAMI GP</a></h2>
+<p class="by"><a href="https://x.com/N1njaCodex/status/2135129312168735103" target="_blank" rel="noopener">@N1njaCodex</a></p>
+<pre id="p-hanami-gp">做一款完整的 3D 街機競速遊戲，單一 HTML 檔，可以離線玩。模型、貼圖、天空、標誌、音樂、音效全部用程式碼產生，Three.js 和字型直接嵌進檔案。
+
+名稱：〔遊戲名〕
+風格：會動的浮世繪木版畫，時間是黃昏。平塗色塊、粗墨線、陰影用網點、整體有紙張紋理。遠景有一顆大紅太陽、一座雪山和捲曲的雲。不要 PBR，也不要 Three.js 的預設材質。先定 7 色色盤（墨、藍、朱紅、金、米白、櫻粉、水藍），全程只用這些顏色。
+
+參賽者：6 位武士，各騎一種生物（鶴是玩家，其他例如狐狸、錦鯉、龍）。翅膀、魚身、圍巾都要用程式做動態。
+
+賽道：約 3 公里的 8 字形，穿過浮島，跑 3 圈。依序安排：有觀眾的起點直線、兩道瀑布之間的跳台、淹水的橋、可以騎上牆面的鳥居隧道、一個垂直迴圈。
+
+速度系統
+1. 加速：按住會累積熱量，約 3 秒過熱。
+2. 甩尾：在指定色塊放開，得到渦輪。
+3. 尾流：跟在對手後方累積，再切出去超車。
+4. 路面加速帶。
+5. 起跑：倒數最後 0.4 秒按下油門有獎勵。
+
+道具與障礙：追蹤煙火、護盾、黏住對手的麻糬、大浪等 5 種道具，以及燈籠炸彈、搖晃的鐘、滾動的不倒翁等 6 種障礙。
+
+手感：低角度追尾鏡頭，渦輪時視野變寬、出現速度線，翅膀拖出墨跡。最後一圈放煙火，太鼓和古箏音樂跟著車速變快。
+
+完整度：標題、倒數、HUD、暫停、設定、結算畫面都要有，支援鍵盤、手把、觸控。
+技術：畫面 60 FPS，競速邏輯固定 120 Hz。AI 對手會甩尾、會丟道具，也會失誤。
+
+工作方式：每完成一個階段就截圖，用眼睛判斷並修掉看到的問題。沒有親自跑完一整場比賽之前，不要說完成。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="hanami-gp" aria-label="複製 HANAMI GP 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="halflight" style="--n:c-halflight" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten" data-t="1797889221031">
+<a class="thumb" href="https://x.com/JasonMichalas/status/2135128261785006178" target="_blank" rel="noopener"><img src="thumbs/halflight.webp" width="466" height="262" alt="HALFLIGHT 的影片畫面，作者 @JasonMichalas" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#halflight" data-open="halflight" aria-haspopup="dialog">HALFLIGHT</a></h2>
+<p class="by"><a href="https://x.com/JasonMichalas/status/2135128261785006178" target="_blank" rel="noopener">@JasonMichalas</a></p>
+<pre id="p-halflight">用 Three.js 做一款原創的雙人劍術對決遊戲，操作要像街機一樣直接。最大特色是用滑鼠畫出劍招。
+
+場景：只做一個，並把它做到最好。兩名蒙面劍士站在淹到腳踝的水中，背後是黑色日蝕、朱紅鳥居、霧中的層層屋頂。側面視角，真正的 3D。水面要有鏡像反射，腳步會產生漣漪。三回合的光線從金色變紫色，再變紅色。
+
+角色：兩人的剪影塗黑後也要一眼分得出來。盔甲分層，圍巾會慢半拍跟上動作。出招時先動髖部，再帶肩膀，最後是劍。落地要屈膝。
+
+滑鼠劍招
+- 移動滑鼠：劍尖跟著角度走。
+- 按住左鍵畫一筆，放開出招。
+- 點一下：快斬。往上、下、右、左：挑斬、重劈、突刺、後撤斬。
+- 三角形：三連斬。圓形：旋身斬。方形：架擋後反擊。半月形：上升迴旋。Z 字：隱藏的二段技。
+- 右鍵：防禦，抓準時機再點左鍵可以反擊。
+辨識方式：重新取樣筆畫，再判斷方向、是否封閉、轉角數和弧度。畫得有點抖的三角形也要算三角形。同樣的筆畫每次結果都一樣。
+
+鍵盤：A、D 移動，W 跳（可二段跳），S 蹲，Space 衝刺。
+
+戰鬥規則：每人 200 HP，三戰兩勝，每回合 60 秒。每招都有出手、命中、收招三段，揮空會露出破綻。命中三次集滿三格，可以放一次特寫大招。
+對手 AI：會看穿重複的招式、會退、會抓跳躍，也要有反應時間和失誤，讓玩家學得會。
+
+擊倒：依照角色當下的姿勢和盔甲顏色，碎成幾百片掉在水面上。風格化，不要血。
+
+觀戰模式：做一個「看 60 秒」按鈕，用寫好的輸入時間表驅動同一套戰鬥規則，玩家隨時點一下就能接手。
+
+技術：戰鬥固定每秒 120 步，和畫面更新分開。特效物件重複使用，材質在開打前先載入。
+驗收：逐一測試每個筆畫、二段跳、防禦反擊、大招，以及擊倒後能不能乾淨地開始下一回合。
+
+先做 2 名角色和 1 個大招，打起來有趣之後再擴充角色。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="halflight" aria-label="複製 HALFLIGHT 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="dusk-sim" style="--n:c-dusk-sim" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten" data-t="1797885240964">
+<a class="thumb" href="https://x.com/vib3coded/status/2135111568174055601" target="_blank" rel="noopener"><img src="thumbs/dusk-sim.webp" width="544" height="306" alt="Dusk sim 的影片畫面，作者 @vib3coded" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#dusk-sim" data-open="dusk-sim" aria-haspopup="dialog">Dusk sim</a></h2>
+<p class="by"><a href="https://x.com/vib3coded/status/2135111568174055601" target="_blank" rel="noopener">@vib3coded</a></p>
+<pre id="p-dusk-sim">做一個「〔主題〕飛行玩具」，單一 HTML 檔，不用任何函式庫和圖片素材。世界用 WebGL2，儀表用 Canvas 2D。它要像一款打磨過的獨立遊戲，不是技術測試。
+〔主題範例：清晨的水上飛機、雪夜的熱氣球、海面上的紙飛機〕
+
+外觀
+- 內部解析度高度約 340 像素，用最近鄰放大，像素要銳利。
+- 限制色盤，色階之間用 4x4 Bayer 抖色，不要平滑漸層和反鋸齒。
+- 指定一個時刻和天氣，並寫明亮部、暗部、遠景霧氣各是什麼顏色。
+
+世界
+- 載入時用 Web Worker 產生可無縫拼接的高度圖，顯示進度條，再用片段著色器逐像素光線步進。
+- 水面有深淺分層、岸邊泡沫和太陽的閃光帶。陸地有沙灘、草地、森林、岩石、雪頂。
+- 低空有雲層，雲會在地面投下影子。
+
+主角載具
+- 原創外形，低面數、三階平塗、一像素深色外框。
+- 要有會隨動作改變的細節，例如翼尖拉煙、掠過水面的水花。
+
+鏡頭與操作
+- 俯視、追尾、座艙三種視角，用 Space 切換，約一秒平順過渡。
+- 滑鼠控制方向，按一下翻滾，按住加速。提供觸控按鈕。
+- 不會墜毀，接近地面會自動拉起。玩家還沒動之前，載具自己悠閒地飛。
+
+座艙
+- 每個儀表的數字都要是真的：速度、高度、航向、升降率、姿態。
+- 抬頭顯示的水平線必須和外面的地平線完全重合。
+
+介面與聲音
+- 只有標題卡、一行安靜的操作提示和聲音開關。聲音用 Web Audio 合成，預設關閉。
+
+品質標準
+- 內建顯示晶片也要順暢，變慢時自動降低內部解析度。
+- 完成前用無頭瀏覽器開啟，三種視角各截一張圖，看到不對的地方就修。
+- 模擬幾分鐘的隨機操作，確認沒有錯誤。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="dusk-sim" aria-label="複製 Dusk sim 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="blackout-district" style="--n:c-blackout-district" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797885111506">
+<a class="thumb" href="https://x.com/dummerspast39/status/2135111025188065743" target="_blank" rel="noopener"><img src="thumbs/blackout-district.webp" width="544" height="306" alt="BLACKOUT DISTRICT 的影片畫面，作者 @dummerspast39" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#blackout-district" data-open="blackout-district" aria-haspopup="dialog">BLACKOUT DISTRICT</a></h2>
+<p class="by"><a href="https://x.com/dummerspast39/status/2135111025188065743" target="_blank" rel="noopener">@dummerspast39</a></p>
+<pre id="p-blackout-district">做一款寫實的第一人稱射擊短關卡，單一 HTML 檔，在瀏覽器執行。派出一組子代理平行製作，目標是 3 分鐘內讓人想重玩的一關。
+場景：凌晨兩點、雷雨中的一條淹水霓虹街。兩側有拉麵店、酒吧、咖啡館、旅館，招牌混用多國文字，店名全部原創。
+關卡節奏：
+1. 安靜地走進街道，只有雨聲。
+2. 第一批士兵出現，用路障當掩體。
+3. 撞破咖啡館的窗戶，從室內繞到側面。
+4. 打爆油桶，一次清掉一群敵人。
+5. 攻擊無人機被擊落，燃燒著掉在玩家面前，關卡結束。
+操作：WASD 移動、滑鼠瞄準與開火、右鍵開鏡、Shift 衝刺、C 滑行、Q 和 E 探頭、R 換彈。
+手感：每一槍都要有後座力、槍口火光、彈殼、命中火花和對應材質的聲音。開鏡 0.2 秒內完成。
+敵人：會找掩體、會互相掩護、會從側面包抄，受擊有反應。
+畫面：積水要即時反射招牌，閃電瞬間照亮整條街，雨水打在槍身上。
+介面：幾乎沒有。彈藥用右下角的小圓圈，時間顯示在手錶上。
+資產：全部用 Blender Python 腳本產生。離鏡頭最近的步槍和手套分到最多面數。
+聲音：槍聲、雨聲、雷聲全部用程式合成。
+示範機器人：寫一個會自己玩完整關的機器人，開始畫面提供「觀看示範」按鈕。同一個機器人也拿來做回歸測試。
+效能：獨立顯示卡 1080p 60 FPS，檔案 50 MB 以內。
+驗收：讓機器人連續通關 20 次，並檢查每個節奏點的截圖。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="blackout-district" aria-label="複製 BLACKOUT DISTRICT 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="shuto-edenfall" style="--n:c-shuto-edenfall" data-m="Astra 6.3" data-c="遊戲" data-s="rewritten" data-t="1797158174090">
+<a class="thumb" href="https://x.com/TokenGremlin/status/2132062028676112460" target="_blank" rel="noopener"><img src="thumbs/shuto-edenfall.webp" width="496" height="279" alt="SHUTO EDENFALL 的影片畫面，作者 @TokenGremlin" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>遊戲</span><time datetime="2026-12-13">2026/12/13</time></p>
+<h2><a class="open" href="#shuto-edenfall" data-open="shuto-edenfall" aria-haspopup="dialog">SHUTO EDENFALL</a></h2>
+<p class="by"><a href="https://x.com/TokenGremlin/status/2132062028676112460" target="_blank" rel="noopener">@TokenGremlin</a></p>
+<pre id="p-shuto-edenfall">【第一則：先做出能玩的版本】
+用 Blender（Python 腳本）、Three.js 和 WebGPU 做一款開放世界賽車遊戲，輸出成單一 HTML 檔。
+核心循環：自由駕駛探索城市 → 開到起點觸發短程競速 → 甩尾和名次換分數。
+場景：密集的日本風都會，有店面招牌、行人、車流、高架道路。所有品牌和招牌都要原創。
+操作：WASD 駕駛、Space 甩尾、C 切換鏡頭（追尾／車內／引擎蓋）、Tab 地圖、Esc 選單。
+車輛：懸吊、重量轉移、輪胎抓地力與碰撞，物理以固定 120 Hz 更新，和畫面更新分開。
+畫面：濕柏油反射、雨滴粒子、體積雲、黃昏到夜晚的光線變化。
+介面：左下圓形小地圖、右下時速表與檔位、左上目前賽事、右上天氣。
+聲音：引擎、雨聲、輪胎聲全部用 Web Audio 即時合成。
+效能：1080p 維持 60 FPS，遠處用 LOD 和 instancing，掉幀時自動降低內部解析度。
+限制：不下載任何外部素材。每完成一個系統就實際開車測試、截圖檢查，再繼續下一個。
+
+【第二則：第一版能玩之後再送】
+做一次完整的精修。先列出目前所有暫代模型和看起來假的地方，再逐項換掉。
+把城市改成科技與自然共存的未來都會：巨大機械龍沿固定路線飛越大樓、樓間瀑布與河流、街邊櫻花與濃密植栽、自主移動的機器人。
+車內要完整建模，後照鏡能用，駕駛的手臂用 IK 跟著方向盤轉。
+加一個按 J 啟動的城市空拍導覽。
+每改一項就比對修改前後同角度的截圖，並確認幀率沒有下降。不要留下任何暫代物件。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="shuto-edenfall" aria-label="複製 SHUTO EDENFALL 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="afterlight" style="--n:c-afterlight" data-m="Astra 6.3" data-c="遊戲" data-s="derived" data-t="1797066332970">
+<a class="thumb" href="https://x.com/Dimillian/status/2131676819099361417" target="_blank" rel="noopener"><img src="thumbs/afterlight.webp" width="544" height="306" alt="Afterlight 的影片畫面，作者 @Dimillian" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>遊戲</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#afterlight" data-open="afterlight" aria-haspopup="dialog">Afterlight</a></h2>
+<p class="by"><a href="https://x.com/Dimillian/status/2131676819099361417" target="_blank" rel="noopener">@Dimillian</a></p>
+<pre id="p-afterlight">從零實作一套即時全域光照，並用一個可以走進去的場景證明它。整個體驗在瀏覽器裡執行。
+場景：一座廢棄多年的法式室內泳池，包含有拱窗和天窗的泳池大廳、二樓鑄鐵欄杆樓座、有售票亭的入口大廳、淋浴間和更衣室。
+體驗：第一人稱慢慢走動，沒有敵人。WASD 移動、滑鼠看、F 開關手電筒、G 開關反彈光，讓人直接比較差異。
+光照：太陽直射光加至少三次漫反射。反彈光要帶顏色，例如陽光打在綠磁磚上，旁邊的牆要染上淡綠色。把計算核心寫成 C++ 編譯到 WebAssembly，結果存成光照探針，執行時內插。
+材質：自己寫 GLSL 的 PBR 著色，包含磁磚釉面、濕混凝土、生鏽鐵件、剝落油漆、積水。
+空氣：光束要有體積感，灰塵只在光裡看得見。HDR 輸出、自動曝光，從暗處走到亮處時眼睛要慢慢適應。
+細節：每個角落都要有歲月痕跡，例如缺角磁磚、水漬、枯葉、褪色壁畫、破掉的彩旗。同一種磨損不要明顯重複。
+模型全部用程式碼產生，不使用外部素材。
+效能：桌機 60 FPS，手機 30 FPS，提供三段畫質。
+順序：先用一個只有彩色方塊的房間驗證光照正確，再蓋場景，最後才加細節。每一步都截圖比對反彈光開和關的差別。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="afterlight" aria-label="複製 Afterlight 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="forest-drive" style="--n:c-forest-drive" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten" data-t="1797033189682">
+<a class="thumb" href="https://x.com/dkundel/status/2131537806073684464" target="_blank" rel="noopener"><img src="thumbs/forest-drive.webp" width="554" height="312" alt="夕陽林道行車 的影片畫面，作者 @dkundel" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>影片與動畫</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#forest-drive" data-open="forest-drive" aria-haspopup="dialog">夕陽林道行車</a></h2>
+<p class="by"><a href="https://x.com/dkundel/status/2131537806073684464" target="_blank" rel="noopener">@dkundel</a></p>
+<pre id="p-forest-drive">請算出一段 40 秒的寫實短片：坐在駕駛座，開車穿過稀疏的山林。
+
+鏡頭
+- 車內駕駛視角，看得到擋風玻璃、儀表板上緣、一點方向盤和後照鏡。
+- 一鏡到底，有輕微的車身晃動和過彎側傾。
+- 變形寬銀幕鏡頭：橫向光斑、橢圓散景、邊緣略微變形。
+
+光線：夕陽很低，從左側照進來。樹幹要在路面和儀表板上投下快速掠過的影子。擋風玻璃要有灰塵和淡淡的車內倒影。
+
+風景：稀疏的針葉樹和轉黃的闊葉樹、路邊岩石、遠方有雪的山，40 秒內至少有一次開闊的景色讓人驚嘆。
+
+製作方式：用 C++ 或 Rust 從零寫一個 GPU 渲染器，不使用現成引擎，也不使用 AI 影片生成。樹木、岩石、路面都用程式產生。
+規格：3840x1608、24 FPS、有動態模糊，輸出 MP4。
+
+時間預算：〔6〕小時，請全部用在提升品質。
+1. 先用低解析度算出完整 40 秒，確認節奏和構圖。
+2. 每 5 秒抽一格，對照實拍行車畫面，列出最假的三個地方並修正。
+3. 重複第 2 步，直到剩下的時間只夠算最終版。
+4. 算完後檢查閃爍、雜點和樹葉跳動，再交件。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="forest-drive" aria-label="複製 夕陽林道行車 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="qingming-scroll" style="--n:c-qingming-scroll" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="derived" data-t="1797032564327">
+<a class="thumb" href="https://x.com/Khazix0918/status/2131535183144996911" target="_blank" rel="noopener"><img src="thumbs/qingming-scroll.webp" width="544" height="306" alt="清明上河圖世界 的影片畫面，作者 @Khazix0918" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>3D 場景與模擬</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#qingming-scroll" data-open="qingming-scroll" aria-haspopup="dialog">清明上河圖世界</a></h2>
+<p class="by"><a href="https://x.com/Khazix0918/status/2131535183144996911" target="_blank" rel="noopener">@Khazix0918</a></p>
+<pre id="p-qingming-scroll">把《清明上河圖》做成一個可以走進去的 3D 世界，呈現北宋汴京的河岸。寫實風格，不是把畫貼在平面上。
+
+範圍：先做虹橋一帶，沿河約 300 公尺，兩岸各兩排建築。
+考據：動手前先整理一份清單，列出畫中的橋、船、店鋪、攤販、牲口和服裝，並註明哪些有依據、哪些是推測。
+
+場景
+- 主角是木造拱橋，沒有橋墩，結構要交代清楚。
+- 河上有客船和貨船，其中一艘正在放下桅桿準備過橋。
+- 岸邊有茶館、酒樓、藥鋪、修車攤，屋瓦、布幔和招牌都有使用痕跡。
+- 初春天氣，柳樹剛發芽，薄霧，淡淡的陽光。
+
+人物是重點：至少 150 人，分成 20 種行業。每個人都在做事，例如拉縴、挑擔、講價、看熱鬧。不能站著不動，也不能明顯重複。
+
+體驗
+1. 開場從古畫的視角慢慢推進，畫面從絹本變成立體世界。
+2. 接著可以自由行走，也可以上船順流而下。
+3. 靠近特定地點時，角落出現原畫的對應局部和一句說明。
+
+製作：模型用 Blender Python 腳本產生，瀏覽器用 Three.js 顯示。先蓋灰模，和原畫的構圖比對，再加材質。
+聲音：水聲、人聲、木船吱嘎、遠處叫賣，隨位置變化。
+效能：桌機 60 FPS，人群用分級細節。
+驗收：從原畫挑 6 個局部，在 3D 世界的相同角度截圖並排，列出不像的地方再修一輪。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="qingming-scroll" aria-label="複製 清明上河圖世界 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="gilt-tide" style="--n:c-gilt-tide" data-m="Astra 6.3" data-c="遊戲" data-s="derived" data-t="1797029638819">
+<a class="thumb" href="https://x.com/kimmonismus/status/2131522912675156443" target="_blank" rel="noopener"><img src="thumbs/gilt-tide.webp" width="544" height="306" alt="GILT TIDE 的影片畫面，作者 @kimmonismus" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>遊戲</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#gilt-tide" data-open="gilt-tide" aria-haspopup="dialog">GILT TIDE</a></h2>
+<p class="by"><a href="https://x.com/kimmonismus/status/2131522912675156443" target="_blank" rel="noopener">@kimmonismus</a></p>
+<pre id="p-gilt-tide">用 Three.js 做一款第三人稱海濱城市動作遊戲的第一個任務，要從頭到尾都能玩完。
+任務流程：走到目標跑車旁 → 按 E 偷車 → 觸發警戒 → 甩掉巡邏車 → 把車開到車庫，顯示獎金。
+操作：步行時 WASD 移動、Shift 衝刺、Space 跳、滑鼠轉視角。開車時 WASD 駕駛、Space 手煞車、H 喇叭、E 下車。
+場景：一條約 600 公尺的海濱大道，一側是粉彩色裝飾藝術風飯店和小店，另一側是木棧道、沙灘、陽傘、救生站和碼頭招牌。店名全部原創。
+美術：乾淨的低多邊形造型配 PBR 材質，低角度夕陽、長影子、薄霧、剛下過雨的反光路面。
+模型：寫 Blender Python 腳本產生約 35 個模型（主角、3 款路人、4 款車、棕櫚樹、路燈、建築模組、海灘道具），匯出成 GLB。每個模型先算一張預覽圖檢查再放進遊戲。
+警戒系統：三格警戒值，被巡邏車看到會上升，離開視線 15 秒後下降。巡邏車會繞路攔截，不能只是直線追。
+介面：左上任務卡、右上金錢與警戒值、左下圓形小地圖、右下時速，靠近可互動物件時顯示按鍵提示。
+效能：一般筆電 60 FPS，全部模型加起來 15 MB 以內。
+驗收：寫一個自動測試把任務從頭跑到尾 10 次，確認不會卡在路緣、不會穿模、每次都能結束。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="gilt-tide" aria-label="複製 GILT TIDE 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="little-wing-lesson" style="--n:c-little-wing-lesson" data-m="Astra 6.3" data-c="教學與解說" data-s="rewritten" data-t="1797027449393">
+<a class="thumb" href="https://x.com/gakonst/status/2131513729556815971" target="_blank" rel="noopener"><img src="thumbs/little-wing-lesson.webp" width="544" height="306" alt="Little Wing 吉他課 的影片畫面，作者 @gakonst" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>教學與解說</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#little-wing-lesson" data-open="little-wing-lesson" aria-haspopup="dialog">Little Wing 吉他課</a></h2>
+<p class="by"><a href="https://x.com/gakonst/status/2131513729556815971" target="_blank" rel="noopener">@gakonst</a></p>
+<pre id="p-little-wing-lesson">我會提供一段〔曲名、演奏者、場次〕的現場演出影片，我有權使用它。請做成一支教學影片，教程度很好的〔吉他手〕照著這個版本，一個音一個音彈出來。
+
+畫面配置
+- 左邊：原始演出，在手部加上簡潔的註解，例如手指編號、推弦方向。
+- 右邊：同步的指板圖和六線譜。目前的音、按住的音、下一個音用三種樣式區分。
+- 風格像一本好看的樂譜書：米色底、少量顏色、字型清楚。不要遮住演奏者的手。
+
+內容順序
+1. 開頭：調音方式、和標準音高差多少、符號說明。
+2. 原速看一次，只顯示段落名稱。
+3. 分段教學：每段先放慢到 50%，重複兩次，再回到原速。
+4. 每段說明一個重點，例如為什麼用拇指按低音、這個裝飾音怎麼連。
+5. 最後完整原速，加上全部標示。
+
+準確度最重要
+- 同時用聲音和畫面判斷每個音。聲音決定音高和時間，畫面決定用哪一條弦、哪一格。
+- 兩者對不上，或手被擋住時，在譜上標成「推測」，不要假裝確定。
+- 完成後把譜合成成聲音，和原演出對照，列出誤差最大的 10 個地方並重新檢查。
+
+交付：教學影片、可以列印的譜、一份不確定段落清單。
+先只做前 20 秒給我確認，再做整首。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="little-wing-lesson" aria-label="複製 Little Wing 吉他課 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="ocean-simulator" style="--n:c-ocean-simulator" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="derived" data-t="1797026947570">
+<a class="thumb" href="https://x.com/pter/status/2131511624758669562" target="_blank" rel="noopener"><img src="thumbs/ocean-simulator.webp" width="544" height="306" alt="海洋模擬器 的影片畫面，作者 @pter" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>3D 場景與模擬</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#ocean-simulator" data-open="ocean-simulator" aria-haspopup="dialog">海洋模擬器</a></h2>
+<p class="by"><a href="https://x.com/pter/status/2131511624758669562" target="_blank" rel="noopener">@pter</a></p>
+<pre id="p-ocean-simulator">做一個寫實的海洋生態模擬器，在瀏覽器執行。它要在沒有人操作時也能自己運作，玩家可以隨時接手任何一隻生物。
+
+時間：現實 1 小時等於海裡 1 個月。關掉再打開時，補算離開期間發生的事，並用三句話告訴玩家。
+
+生物
+- 第一版做 30 種，從浮游生物、珊瑚、小魚到鯊魚和鯨魚，組成完整食物鏈。
+- 每一種先查資料，列出體型、游速、食物、天敵、壽命和活動時間，附上來源。
+- 每隻個體有年齡、飢餓、體力和簡單記憶，例如記得哪裡遇過危險。
+- 一生分階段：出生、成長、繁殖、衰老、死亡。外形和行為都要跟著改變。
+- 內部構造會影響行為，例如受傷的鰭讓牠游得慢。
+
+操作：預設控制一隻水母。點任何生物就能接手，用 WASD 游動、Space 做該物種的特殊動作。放開後，牠回到自己的生活。玩家做的事要有長期影響，例如吃掉太多小魚會讓珊瑚被藻類蓋住。
+
+環境：珊瑚礁、海草床、開闊水域、深海四個區域。陽光隨深度變暗變藍，有洋流、焦散光紋和漂浮微粒。
+介面：平常完全隱藏。按 Tab 顯示目前生物的狀態、族譜，以及整片海的族群曲線。
+
+技術：WebGPU。遠處的生物用族群數字計算，靠近時才變成個體，兩者切換要合理。
+驗收：快轉模擬 10 年，跑 20 次。不能有物種無故暴增或全部滅絕，附上族群曲線圖。先讓生態穩定，再加強畫面。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="ocean-simulator" aria-label="複製 海洋模擬器 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="pip-short-film" style="--n:c-pip-short-film" data-m="Astra 6.3" data-c="影片與動畫" data-s="derived" data-t="1797025188696">
+<a class="thumb" href="https://x.com/Kisalay_/status/2131504247506411712" target="_blank" rel="noopener"><img src="thumbs/pip-short-film.webp" width="544" height="306" alt="Pip 的海底短片 的影片畫面，作者 @Kisalay_" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>影片與動畫</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#pip-short-film" data-open="pip-short-film" aria-haspopup="dialog">Pip 的海底短片</a></h2>
+<p class="by"><a href="https://x.com/Kisalay_/status/2131504247506411712" target="_blank" rel="noopener">@Kisalay_</a></p>
+<pre id="p-pip-short-film">用 Blender（Python 腳本）做一部 105 秒的 3D 動畫短片，24 FPS，共 2,520 格。所有角色、場景、動作、音樂和音效都從零製作，不下載任何素材。
+
+主角：〔Pip〕，一隻小小的黃黑條紋蝴蝶魚，眼睛很大，好奇但膽小。
+一句話故事：他第一次離開家，發現世界比他想的大得多，也比他想的溫柔。
+
+分鏡
+1. 0 到 15 秒：珊瑚礁的早晨，他從小洞探頭，對鏡頭揮鰭。
+2. 15 到 35 秒：一路游過彩色珊瑚和魚群，越游越遠。
+3. 35 到 50 秒：來到開闊的深藍色水域，他變得很小，音樂只剩一個樂器。
+4. 50 到 70 秒：鯊魚的影子出現，他躲進縫隙，屏住呼吸。
+5. 70 到 80 秒：鯊魚離開，他吐出一顆小氣泡，鬆了一口氣。
+6. 80 到 95 秒：他靠著的岩石慢慢睜開一隻眼睛，原來是一隻溫和的大型生物。
+7. 95 到 105 秒：兩個一起游向光線，畫面拉遠，出片名。
+
+表演：情緒要用眼睛、眉毛、鰭和身體角度演出來，不用對白。每個動作都有預備和餘韻。
+畫面：陽光從水面斜射、水底焦散光紋、漂浮微粒、遠處變藍變淡。主角永遠是畫面裡最亮、最飽和的東西。
+聲音：原創管弦樂跟著劇情起伏，加上水聲、氣泡和鯊魚的低頻。
+
+工作順序
+1. 先畫出 7 張分鏡靜態圖，檢查只看圖能不能看懂故事。
+2. 做一版灰模動態預覽，確認節奏。
+3. 才做材質、打光和最終算圖。
+4. 看完整部片，列出穿模、眼神沒對上、動作太機械的地方，修完再輸出 1080p MP4。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="pip-short-film" aria-label="複製 Pip 的海底短片 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="treegen-studio" style="--n:c-treegen-studio" data-m="Astra 6.3" data-c="網站與工具" data-s="derived" data-t="1797024403489">
+<a class="thumb" href="https://x.com/SamGCoder/status/2131500954109489213" target="_blank" rel="noopener"><img src="thumbs/treegen-studio.webp" width="554" height="312" alt="TreeGen Studio 的影片畫面，作者 @SamGCoder" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>網站與工具</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#treegen-studio" data-open="treegen-studio" aria-haspopup="dialog">TreeGen Studio</a></h2>
+<p class="by"><a href="https://x.com/SamGCoder/status/2131500954109489213" target="_blank" rel="noopener">@SamGCoder</a></p>
+<pre id="p-treegen-studio">做一個在瀏覽器執行的樹木產生器，給 Three.js 開發者用。選樹種、調參數、匯出模型，全程不需要安裝。
+
+版面：左側樹種清單（附縮圖和搜尋），中間 3D 預覽，右側參數面板，底部是檢視工具列。介面淺色、安靜，樹才是主角。
+
+樹種：第一版 6 種（橡樹、樺樹、松樹、柳樹、楓樹、棕櫚），架構要能輕鬆加到 16 種以上。每種都要有正確的分枝方式，不能只是換葉子。
+
+參數
+- 整體：高度、年齡、亂數種子、季節。
+- 樹幹：粗細、彎曲、根部外擴。
+- 樹枝：層數、角度、下垂程度、疏密。
+- 樹葉：形狀、大小、密度、顏色變化。
+拖動滑桿時即時更新，也要能復原和重做。
+
+材質：樹皮和樹葉的 PBR 貼圖都用程式產生，不下載圖片。
+遠景版本：自動產生多層細節，最遠一層用從多個角度拍下的平面替身，替身要保留深度，光線和遮擋才會正確。
+
+匯出：GLB，可選擇是否包含各層細節和替身。匯出前顯示三角形數、貼圖大小和預估檔案大小。設定也能存成 JSON 再載入。
+檢視：線框、只看樹葉、風吹、把 500 棵種成一片樹林的壓力測試。
+
+效能：單棵樹更新在 200 毫秒內，計算放在 Web Worker，介面不能卡住。
+驗收：每個樹種用 10 個隨機種子產生並截圖，檢查有沒有斷掉的樹枝或飄在空中的葉子。把匯出的 GLB 重新載入，確認外觀一致。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="treegen-studio" aria-label="複製 TreeGen Studio 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="paris-metro" style="--n:c-paris-metro" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="rewritten" data-t="1797019624234">
+<a class="thumb" href="https://x.com/Dimillian/status/2131480908460957867" target="_blank" rel="noopener"><img src="thumbs/paris-metro.webp" width="450" height="253" alt="Paris Métro 的影片畫面，作者 @Dimillian" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>3D 場景與模擬</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#paris-metro" data-open="paris-metro" aria-haspopup="dialog">Paris Métro</a></h2>
+<p class="by"><a href="https://x.com/Dimillian/status/2131480908460957867" target="_blank" rel="noopener">@Dimillian</a></p>
+<pre id="p-paris-metro">做一個可以在瀏覽器玩的〔城市〕捷運模擬器，盡量接近 1:1。
+
+範圍：全部路線、真實的軌道走向和車站位置，每條線使用對應的車型。
+資料：路線和車站使用官方開放資料。接上即時到站資料，讓畫面上的列車跟著真實班次跑。沒有即時資料時改用時刻表，並清楚標示目前是哪一種。
+
+三種模式
+1. 地圖：全市即時路網，點任何一班車看目的地、下一站和誤差。
+2. 乘客：上車、找位子坐、看窗外、在任何一站下車。
+3. 駕駛：控制加速、煞車、車門和廣播，停車位置要準，會依準點和舒適度評分。
+
+畫面：要做到非常逼真。列車內外、月台、隧道都要有正確材質，隧道燈光要一盞一盞掃過車廂。先挑 3 個有特色的車站手工等級製作，其他車站用模組組成。
+聲音：關門提示、馬達啟動、輪軌摩擦、進站煞車都要像真的。我會附上〔參考影片或錄音〕，請分析後用合成方式重做，不要直接剪用。
+
+技術：Three.js 或 WebGPU。只載入目前位置附近的車站，切換時不能卡住。
+驗收
+- 抽 5 條線，比對站序、站距和行車時間。
+- 用自動駕駛跑完一整條線，確認每站都停得準、車門開在正確的一側。
+- 列出哪些車站是示意而不是真實樣貌，寫在說明頁。
+
+順序：先完成一條線的三種模式，全部好用之後再擴充到整個路網。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="paris-metro" aria-label="複製 Paris Métro 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="aftershock" style="--n:c-aftershock" data-m="Astra 6.3" data-c="遊戲" data-s="derived" data-t="1797018037569">
+<a class="thumb" href="https://x.com/mattshumer_/status/2131474253505573013" target="_blank" rel="noopener"><img src="thumbs/aftershock.webp" width="507" height="285" alt="Aftershock 的影片畫面，作者 @mattshumer_" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>遊戲</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#aftershock" data-open="aftershock" aria-haspopup="dialog">Aftershock</a></h2>
+<p class="by"><a href="https://x.com/mattshumer_/status/2131474253505573013" target="_blank" rel="noopener">@mattshumer_</a></p>
+<pre id="p-aftershock">做一款瀏覽器裡的第一人稱城市破壞遊戲，主題是「用拆房子的方式完成搶案」。
+核心循環：看任務目標 → 找出結構弱點 → 用工具破壞 → 趁崩塌拿走目標物 → 結算破壞噸數。
+工具：1 火箭筒、2 絞盤（勾住物體往回拉）、3 抓車並丟出去、4 鉤索、5 遙控炸藥。連按兩次 Space 用火箭跳。
+任務一：偷走大樓裡的保險箱。
+任務二：炸斷高架鐵路的橋墩，等黃金車廂經過時讓它掉下來，再用絞盤拖走。
+任務三：自由拆除，十分鐘內破壞越多分數越高。
+破壞系統：建築由樑、柱、樓板、外牆組成，各有承重關係。支撐被打斷後，上方結構要重新計算受力並連鎖倒塌，不能只播放預錄動畫。碎塊有質量，能砸壞車輛和其他建築。
+場景：四個街區的原創美式大城市，有計程車、紅綠燈、磚造公寓、玻璃帷幕大樓、高架鐵路。地面有積水反射。
+特效：爆炸火光、揚塵會擴散並慢慢沉降、玻璃碎裂、鏡頭震動。
+介面：左上任務卡（標題、一句指示、進度條），底部一行按鍵提示，B 鍵重播剛才的崩塌。
+技術：Three.js 加 Rapier 物理。靜止的碎塊要休眠並合併，同時活動的剛體上限 600。
+效能：大樓倒塌時維持 45 FPS 以上。
+驗收：自動炸掉每一根橋墩和每棟樓的底層柱子，確認都會合理倒塌，沒有懸空的碎塊。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="aftershock" aria-label="複製 Aftershock 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="messi-goal-breakdown" style="--n:c-messi-goal-breakdown" data-m="Astra 6.3" data-c="教學與解說" data-s="derived" data-t="1797017286395">
+<a class="thumb" href="https://x.com/TheMoustafa_/status/2131471102853722370" target="_blank" rel="noopener"><img src="thumbs/messi-goal-breakdown.webp" width="482" height="271" alt="進球戰術拆解 的影片畫面，作者 @TheMoustafa_" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>教學與解說</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#messi-goal-breakdown" data-open="messi-goal-breakdown" aria-haspopup="dialog">進球戰術拆解</a></h2>
+<p class="by"><a href="https://x.com/TheMoustafa_/status/2131471102853722370" target="_blank" rel="noopener">@TheMoustafa_</a></p>
+<pre id="p-messi-goal-breakdown">我會提供一段〔球賽進球〕的影片，我有權使用它。請做成一支 90 秒的戰術解說影片，說明〔防守方〕哪裡出錯。
+
+先分析，再剪片
+1. 逐格看完影片，列出時間軸：誰在什麼時候傳球、跑位、失位。
+2. 每一項都標示把握程度：清楚看到、合理推測、看不出來。看不出來的就不要講。
+3. 球衣號碼看不清楚時，用位置稱呼，不要猜名字。
+4. 把時間軸給我確認後，再開始剪輯。
+
+影片結構
+- 0 到 10 秒：原速播放完整進球。
+- 10 到 70 秒：倒回去，在 3 到 4 個關鍵時刻停住。每次只講一個重點，用圈選、箭頭、區域色塊標出來。
+- 70 到 85 秒：防守球員評分，每人一句理由。
+- 85 到 90 秒：一句總結。
+
+標示規則
+- 箭頭要跟著球場的透視，貼在草地上，不能浮在畫面上。
+- 實線代表真的發生的路線，虛線代表「應該要這樣防」。
+- 距離用球場標線換算，寫成約略數字，並說明誤差。
+
+聲音：自然的旁白，語氣像專業球評，不誇張。加上〔繁體中文〕字幕。配樂原創，音量不蓋過旁白。
+
+完成後自己檢查：把每個箭頭的起點和終點，對照原始影片前後 1 秒，方向不符就重畫。最後列出你最沒把握的三個判斷。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="messi-goal-breakdown" aria-label="複製 進球戰術拆解 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="linea-gt" style="--n:c-linea-gt" data-m="Astra 6.3" data-c="遊戲" data-s="derived" data-t="1797016604829">
+<a class="thumb" href="https://x.com/skirano/status/2131468244158726622" target="_blank" rel="noopener"><img src="thumbs/linea-gt.webp" width="544" height="306" alt="Linea GT 的影片畫面，作者 @skirano" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>遊戲</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#linea-gt" data-open="linea-gt" aria-haspopup="dialog">Linea GT</a></h2>
+<p class="by"><a href="https://x.com/skirano/status/2131468244158726622" target="_blank" rel="noopener">@skirano</a></p>
+<pre id="p-linea-gt">做一款原創的瀏覽器賽道競速遊戲，品質目標是「像一款完成的遊戲」，不是展示片段。你可以連續工作很久，請自己安排順序並持續測試。
+核心循環：選賽事 → 調車 → 比賽 → 拿獎金 → 買車、升級、塗裝。
+內容：4 台原創車（之後擴充到 8 台）、4 條賽道（山路、海岸、雪地、高速橢圓），以及計時賽、單場賽、耐久賽、執照測驗。
+駕駛：輪胎溫度與磨耗、油量、空氣力學、煞車平衡都要影響手感。鍵盤和手把都要好開，輔助可以關掉。
+對手：6 到 8 台 AI，會搶內線、會失誤、會避讓，不准用橡皮筋式加速。
+車庫：即時 3D 展示間，可換漆面、輪框、號碼和 40 種程式產生的塗裝圖樣，點縮圖立刻套用。
+畫面：金屬漆反射、可用的後照鏡、雨刷、輪胎水霧、雪地胎痕、可累積的車損刮痕。
+比賽外：電視轉播式重播，以及可調焦段、景深、快門的拍照模式。
+技術：Three.js，物理固定更新率，設定與進度存在本機。
+效能：8 台車同時在畫面上仍有 60 FPS。
+工作方式：
+1. 先做一台車、一條賽道，開起來有趣之後才擴充。
+2. 寫一個 AI 駕駛自動跑完每條賽道，記錄圈速、出界和卡住的位置，修到零卡住。
+3. 每加一個系統就更新待辦清單，並重跑全部賽道。
+4. 最後列出哪些功能完成、哪些只做了一部分，不要誇大。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="linea-gt" aria-label="複製 Linea GT 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+</div>
+<div class="v-list">
+<table role="table"><caption class="sr">全部作品對照表</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">作品</th><th role="columnheader" scope="col" id="th-date" aria-sort="descending"><button type="button" id="sort2">日期<span id="arrow" aria-hidden="true"> ↓</span></button></th><th role="columnheader" scope="col">模型</th><th role="columnheader" scope="col">分類</th><th role="columnheader" scope="col">X 貼文</th><th role="columnheader" scope="col">作者說的製作過程</th><th role="columnheader" scope="col">提示詞來源</th><th role="columnheader" scope="col">提示詞</th></tr></thead><tbody role="rowgroup">
+<tr class="row" role="row" data-id="pelican-20k" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#pelican-20k" data-open="pelican-20k" aria-haspopup="dialog"><img src="thumbs/pelican-20k.webp" width="80" height="45" alt="" loading="lazy" decoding="async">20KB 鵜鶘騎單車</a></th><td role="cell" class="c-date"><time datetime="2026-12-23">2026/12/23</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/goodside/status/2135412442935279620" target="_blank" rel="noopener">@goodside</a></td><td role="cell" class="c-how">C++、GLSL 和一些組合語言</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="pelican-20k" aria-label="複製 20KB 鵜鶘騎單車 的提示詞"><span>複製</span></button><button type="button" data-open="pelican-20k" aria-label="看全文：20KB 鵜鶘騎單車 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="squirrel-pov" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#squirrel-pov" data-open="squirrel-pov" aria-haspopup="dialog"><img src="thumbs/squirrel-pov.webp" width="80" height="45" alt="" loading="lazy" decoding="async">松鼠眼中的世界</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/DanielZambrini/status/2135352552531108343" target="_blank" rel="noopener">@DanielZambrini</a></td><td role="cell" class="c-how">1 則提示詞，10 小時 40 分</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="squirrel-pov" aria-label="複製 松鼠眼中的世界 的提示詞"><span>複製</span></button><button type="button" data-open="squirrel-pov" aria-label="看全文：松鼠眼中的世界 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="what-the-water-gives-back" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#what-the-water-gives-back" data-open="what-the-water-gives-back" aria-haspopup="dialog"><img src="thumbs/what-the-water-gives-back.webp" width="80" height="45" alt="" loading="lazy" decoding="async">What the water gives back</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/kevin_t_ngo/status/2135235385257271552" target="_blank" rel="noopener">@kevin_t_ngo</a></td><td role="cell" class="c-how">Opus 5.6 搭配 fal，角色用程式碼和 Blender 製作</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="what-the-water-gives-back" aria-label="複製 What the water gives back 的提示詞"><span>複製</span></button><button type="button" data-open="what-the-water-gives-back" aria-label="看全文：What the water gives back 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="dwell-time" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#dwell-time" data-open="dwell-time" aria-haspopup="dialog"><img src="thumbs/dwell-time.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Dwell Time</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/emollick/status/2135215799455383837" target="_blank" rel="noopener">@emollick</a></td><td role="cell" class="c-how">Opus 寫劇本，作者給了幾次關鍵意見</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="dwell-time" aria-label="複製 Dwell Time 的提示詞"><span>複製</span></button><button type="button" data-open="dwell-time" aria-label="看全文：Dwell Time 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="harrow" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#harrow" data-open="harrow" aria-haspopup="dialog"><img src="thumbs/harrow.webp" width="80" height="45" alt="" loading="lazy" decoding="async">HARROW</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/TokenGremlin/status/2135207447035854885" target="_blank" rel="noopener">@TokenGremlin</a></td><td role="cell" class="c-how">1 則提示詞，9 個子代理，5.5 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="harrow" aria-label="複製 HARROW 的提示詞"><span>複製</span></button><button type="button" data-open="harrow" aria-label="看全文：HARROW 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="bike-around-nyc" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#bike-around-nyc" data-open="bike-around-nyc" aria-haspopup="dialog"><img src="thumbs/bike-around-nyc.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Bike Around NYC</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/anmoltukrel/status/2135147978532737435" target="_blank" rel="noopener">@anmoltukrel</a></td><td role="cell" class="c-how">100 多個代理</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="bike-around-nyc" aria-label="複製 Bike Around NYC 的提示詞"><span>複製</span></button><button type="button" data-open="bike-around-nyc" aria-label="看全文：Bike Around NYC 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="mechanical-watch" data-m="Opus 5.6" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#mechanical-watch" data-open="mechanical-watch" aria-haspopup="dialog"><img src="thumbs/mechanical-watch.webp" width="80" height="45" alt="" loading="lazy" decoding="async">機械錶拆解</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener">@claudeai</a></td><td role="cell" class="c-how">官方示範</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="mechanical-watch" aria-label="複製 機械錶拆解 的提示詞"><span>複製</span></button><button type="button" data-open="mechanical-watch" aria-label="看全文：機械錶拆解 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="five-bakery-sites" data-m="Opus 5.6" data-c="網站與工具" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#five-bakery-sites" data-open="five-bakery-sites" aria-haspopup="dialog"><img src="thumbs/five-bakery-sites.webp" width="80" height="45" alt="" loading="lazy" decoding="async">一家麵包店，五種網站</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/claudeai/status/2135145207641317587" target="_blank" rel="noopener">@claudeai</a></td><td role="cell" class="c-how">官方示範，店名和資料為虛構</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="five-bakery-sites" aria-label="複製 一家麵包店，五種網站 的提示詞"><span>複製</span></button><button type="button" data-open="five-bakery-sites" aria-label="看全文：一家麵包店，五種網站 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="garden-whiteboard-app" data-m="Opus 5.6" data-c="網站與工具" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#garden-whiteboard-app" data-open="garden-whiteboard-app" aria-haspopup="dialog"><img src="thumbs/garden-whiteboard-app.webp" width="80" height="45" alt="" loading="lazy" decoding="async">白板草圖變 App</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/claudeai/status/2135145202864337094" target="_blank" rel="noopener">@claudeai</a></td><td role="cell" class="c-how">官方示範，白板圖也是模型產生的</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="garden-whiteboard-app" aria-label="複製 白板草圖變 App 的提示詞"><span>複製</span></button><button type="button" data-open="garden-whiteboard-app" aria-label="看全文：白板草圖變 App 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="twenty-six-letters" data-m="Opus 5.6" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#twenty-six-letters" data-open="twenty-six-letters" aria-haspopup="dialog"><img src="thumbs/twenty-six-letters.webp" width="80" height="45" alt="" loading="lazy" decoding="async">26 個字母學走路</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/claudeai/status/2135145195868155910" target="_blank" rel="noopener">@claudeai</a></td><td role="cell" class="c-how">由 @TylerNishida 用 Opus 5.6 製作</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="twenty-six-letters" aria-label="複製 26 個字母學走路 的提示詞"><span>複製</span></button><button type="button" data-open="twenty-six-letters" aria-label="看全文：26 個字母學走路 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="giant-wave" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#giant-wave" data-open="giant-wave" aria-haspopup="dialog"><img src="thumbs/giant-wave.webp" width="80" height="45" alt="" loading="lazy" decoding="async">巨浪衝浪（未命名）</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/Leo_Elory/status/2135137966590984366" target="_blank" rel="noopener">@Leo_Elory</a></td><td role="cell" class="c-how">1 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="giant-wave" aria-label="複製 巨浪衝浪（未命名） 的提示詞"><span>複製</span></button><button type="button" data-open="giant-wave" aria-label="看全文：巨浪衝浪（未命名） 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="hanami-gp" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#hanami-gp" data-open="hanami-gp" aria-haspopup="dialog"><img src="thumbs/hanami-gp.webp" width="80" height="45" alt="" loading="lazy" decoding="async">HANAMI GP</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/N1njaCodex/status/2135129312168735103" target="_blank" rel="noopener">@N1njaCodex</a></td><td role="cell" class="c-how">31 分鐘，9.38 美元</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/N1njaCodex/status/2135129352618549638" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="hanami-gp" aria-label="複製 HANAMI GP 的提示詞"><span>複製</span></button><button type="button" data-open="hanami-gp" aria-label="看全文：HANAMI GP 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="halflight" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#halflight" data-open="halflight" aria-haspopup="dialog"><img src="thumbs/halflight.webp" width="80" height="45" alt="" loading="lazy" decoding="async">HALFLIGHT</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/JasonMichalas/status/2135128261785006178" target="_blank" rel="noopener">@JasonMichalas</a></td><td role="cell" class="c-how">多輪迭代，12 名角色、每人 25 招</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://github.com/JasonMichalas/halflight/blob/main/PROMPT.md" target="_blank" rel="noopener">在 GitHub 讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="halflight" aria-label="複製 HALFLIGHT 的提示詞"><span>複製</span></button><button type="button" data-open="halflight" aria-label="看全文：HALFLIGHT 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="dusk-sim" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#dusk-sim" data-open="dusk-sim" aria-haspopup="dialog"><img src="thumbs/dusk-sim.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Dusk sim</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/vib3coded/status/2135111568174055601" target="_blank" rel="noopener">@vib3coded</a></td><td role="cell" class="c-how">25 分鐘，7.85 美元</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/vib3coded/status/2135111674914824481" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="dusk-sim" aria-label="複製 Dusk sim 的提示詞"><span>複製</span></button><button type="button" data-open="dusk-sim" aria-label="看全文：Dusk sim 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="blackout-district" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#blackout-district" data-open="blackout-district" aria-haspopup="dialog"><img src="thumbs/blackout-district.webp" width="80" height="45" alt="" loading="lazy" decoding="async">BLACKOUT DISTRICT</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/dummerspast39/status/2135111025188065743" target="_blank" rel="noopener">@dummerspast39</a></td><td role="cell" class="c-how">20 個子代理，44 分鐘</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="blackout-district" aria-label="複製 BLACKOUT DISTRICT 的提示詞"><span>複製</span></button><button type="button" data-open="blackout-district" aria-label="看全文：BLACKOUT DISTRICT 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="shuto-edenfall" data-m="Astra 6.3" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#shuto-edenfall" data-open="shuto-edenfall" aria-haspopup="dialog"><img src="thumbs/shuto-edenfall.webp" width="80" height="45" alt="" loading="lazy" decoding="async">SHUTO EDENFALL</a></th><td role="cell" class="c-date"><time datetime="2026-12-13">2026/12/13</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/TokenGremlin/status/2132062028676112460" target="_blank" rel="noopener">@TokenGremlin</a></td><td role="cell" class="c-how">2 則提示詞，1 小時 2 分</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/TokenGremlin/status/2132063169350615307" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="shuto-edenfall" aria-label="複製 SHUTO EDENFALL 的提示詞"><span>複製</span></button><button type="button" data-open="shuto-edenfall" aria-label="看全文：SHUTO EDENFALL 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="afterlight" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#afterlight" data-open="afterlight" aria-haspopup="dialog"><img src="thumbs/afterlight.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Afterlight</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/Dimillian/status/2131676819099361417" target="_blank" rel="noopener">@Dimillian</a></td><td role="cell" class="c-how">連續跑 3 小時，中途有引導</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="afterlight" aria-label="複製 Afterlight 的提示詞"><span>複製</span></button><button type="button" data-open="afterlight" aria-label="看全文：Afterlight 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="forest-drive" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#forest-drive" data-open="forest-drive" aria-haspopup="dialog"><img src="thumbs/forest-drive.webp" width="80" height="45" alt="" loading="lazy" decoding="async">夕陽林道行車</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/dkundel/status/2131537806073684464" target="_blank" rel="noopener">@dkundel</a></td><td role="cell" class="c-how">1 則提示詞，6 小時預算</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/dkundel/status/2131537806073684464" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="forest-drive" aria-label="複製 夕陽林道行車 的提示詞"><span>複製</span></button><button type="button" data-open="forest-drive" aria-label="看全文：夕陽林道行車 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="qingming-scroll" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#qingming-scroll" data-open="qingming-scroll" aria-haspopup="dialog"><img src="thumbs/qingming-scroll.webp" width="80" height="45" alt="" loading="lazy" decoding="async">清明上河圖世界</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/Khazix0918/status/2131535183144996911" target="_blank" rel="noopener">@Khazix0918</a></td><td role="cell" class="c-how">3 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="qingming-scroll" aria-label="複製 清明上河圖世界 的提示詞"><span>複製</span></button><button type="button" data-open="qingming-scroll" aria-label="看全文：清明上河圖世界 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="gilt-tide" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#gilt-tide" data-open="gilt-tide" aria-haspopup="dialog"><img src="thumbs/gilt-tide.webp" width="80" height="45" alt="" loading="lazy" decoding="async">GILT TIDE</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2131522912675156443" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">1 則提示詞加 1 次追問</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="gilt-tide" aria-label="複製 GILT TIDE 的提示詞"><span>複製</span></button><button type="button" data-open="gilt-tide" aria-label="看全文：GILT TIDE 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="little-wing-lesson" data-m="Astra 6.3" data-c="教學與解說" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#little-wing-lesson" data-open="little-wing-lesson" aria-haspopup="dialog"><img src="thumbs/little-wing-lesson.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Little Wing 吉他課</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/gakonst/status/2131513729556815971" target="_blank" rel="noopener">@gakonst</a></td><td role="cell" class="c-how">1 則提示詞</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/gakonst/status/2131516434417398239" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="little-wing-lesson" aria-label="複製 Little Wing 吉他課 的提示詞"><span>複製</span></button><button type="button" data-open="little-wing-lesson" aria-label="看全文：Little Wing 吉他課 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="ocean-simulator" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#ocean-simulator" data-open="ocean-simulator" aria-haspopup="dialog"><img src="thumbs/ocean-simulator.webp" width="80" height="45" alt="" loading="lazy" decoding="async">海洋模擬器</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/pter/status/2131511624758669562" target="_blank" rel="noopener">@pter</a></td><td role="cell" class="c-how">約一週</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="ocean-simulator" aria-label="複製 海洋模擬器 的提示詞"><span>複製</span></button><button type="button" data-open="ocean-simulator" aria-label="看全文：海洋模擬器 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="pip-short-film" data-m="Astra 6.3" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#pip-short-film" data-open="pip-short-film" aria-haspopup="dialog"><img src="thumbs/pip-short-film.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Pip 的海底短片</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/Kisalay_/status/2131504247506411712" target="_blank" rel="noopener">@Kisalay_</a></td><td role="cell" class="c-how">1 則提示詞，2,520 格、105 秒</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="pip-short-film" aria-label="複製 Pip 的海底短片 的提示詞"><span>複製</span></button><button type="button" data-open="pip-short-film" aria-label="看全文：Pip 的海底短片 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="treegen-studio" data-m="Astra 6.3" data-c="網站與工具" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#treegen-studio" data-open="treegen-studio" aria-haspopup="dialog"><img src="thumbs/treegen-studio.webp" width="80" height="45" alt="" loading="lazy" decoding="async">TreeGen Studio</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/SamGCoder/status/2131500954109489213" target="_blank" rel="noopener">@SamGCoder</a></td><td role="cell" class="c-how">約 40 分鐘</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="treegen-studio" aria-label="複製 TreeGen Studio 的提示詞"><span>複製</span></button><button type="button" data-open="treegen-studio" aria-label="看全文：TreeGen Studio 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="paris-metro" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#paris-metro" data-open="paris-metro" aria-haspopup="dialog"><img src="thumbs/paris-metro.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Paris Métro</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/Dimillian/status/2131480908460957867" target="_blank" rel="noopener">@Dimillian</a></td><td role="cell" class="c-how">長時間模式，幾乎一次完成</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/Dimillian/status/2131480914714931497" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="paris-metro" aria-label="複製 Paris Métro 的提示詞"><span>複製</span></button><button type="button" data-open="paris-metro" aria-label="看全文：Paris Métro 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="aftershock" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#aftershock" data-open="aftershock" aria-haspopup="dialog"><img src="thumbs/aftershock.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Aftershock</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/mattshumer_/status/2131474253505573013" target="_blank" rel="noopener">@mattshumer_</a></td><td role="cell" class="c-how">一次生成</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="aftershock" aria-label="複製 Aftershock 的提示詞"><span>複製</span></button><button type="button" data-open="aftershock" aria-label="看全文：Aftershock 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="messi-goal-breakdown" data-m="Astra 6.3" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#messi-goal-breakdown" data-open="messi-goal-breakdown" aria-haspopup="dialog"><img src="thumbs/messi-goal-breakdown.webp" width="80" height="45" alt="" loading="lazy" decoding="async">進球戰術拆解</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/TheMoustafa_/status/2131471102853722370" target="_blank" rel="noopener">@TheMoustafa_</a></td><td role="cell" class="c-how">約 30 分鐘</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="messi-goal-breakdown" aria-label="複製 進球戰術拆解 的提示詞"><span>複製</span></button><button type="button" data-open="messi-goal-breakdown" aria-label="看全文：進球戰術拆解 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="linea-gt" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#linea-gt" data-open="linea-gt" aria-haspopup="dialog"><img src="thumbs/linea-gt.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Linea GT</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/skirano/status/2131468244158726622" target="_blank" rel="noopener">@skirano</a></td><td role="cell" class="c-how">1 則提示詞，跑 24 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="linea-gt" aria-label="複製 Linea GT 的提示詞"><span>複製</span></button><button type="button" data-open="linea-gt" aria-label="看全文：Linea GT 的提示詞">看全文</button></td></tr>
+</tbody></table>
+</div>
+<div class="none" id="none" hidden><p>沒有符合的作品。</p><button class="btn" type="button" id="reset">顯示全部</button></div>
+</main>
+<dialog id="view" aria-labelledby="v-title"><div class="sheet">
+<div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<h2 id="v-title"></h2><dl id="v-info"></dl></div>
+<div class="v-top"><p id="v-pos"></p>
+<button class="ico" id="v-prev" type="button" aria-label="上一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="ico" id="v-next" type="button" aria-label="下一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="ico" id="v-close" type="button" autofocus aria-label="關閉"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="v-text"><pre id="v-pre" tabindex="0" role="region" aria-label="完整提示詞"></pre>
+<div class="v-act"><button class="btn big" id="v-copy" type="button" data-copy=""><span>複製提示詞</span></button><a class="btn" id="v-x" target="_blank" rel="noopener">看 X 貼文</a></div></div>
+</div></dialog>
+<p class="sr" id="say" role="status"></p>
+<footer id="about"><div class="wrap">
+<div class="cols">
+<section>
+<h2>關於這一頁</h2>
+<p>這裡整理了大家在 X 上分享、用 GPT-6.3 Astra 和 Claude Opus 5.6 做出來的作品。你可以點縮圖到原貼文看影片，再複製提示詞，自己試著做一個。</p>
+<p>目前有 28 件：GPT-6.3 Astra 13 件，Claude Opus 5.6 15 件。分類有遊戲 13 件、影片與動畫 5 件、3D 場景與模擬 4 件、網站與工具 3 件、教學與解說 3 件。</p>
+<h3>怎麼用</h3>
+<p>先用上方的按鈕選模型、分類或提示詞來源，或直接搜尋。卡片上的提示詞只顯示兩行，點作品名稱會打開全文，左右方向鍵可以換下一件。按「複製」，再貼到你使用的模型。日期可以切換新舊順序，「網格」和「列表」可以切換顯示方式。</p>
+</section>
+<section>
+<h2>資料怎麼來</h2>
+<ul>
+<li><b>作者公開，改寫版：</b>作者公開過提示詞，這裡放的是照原結構重寫的版本，附原文連結。共 7 件。</li>
+<li><b>推導，非作者原文：</b>作者沒有公開完整的提示詞，內容是從影片和貼文推測的。共 21 件。</li>
+<li>每則貼文都打開看過。影片只看了幾個片段，沒有從頭看完，也沒有實際試用或試玩。</li>
+<li>日期是 X 貼文發布的日期，以台灣時間為準。</li>
+<li>縮圖是各則貼文影片裡的一個畫面，點了會回到作者的貼文。</li>
+<li>提示詞都還沒有實際跑過。製作時間、費用和檔案大小是作者自己的說法。</li>
+</ul>
+</section>
+<section>
+<h2>好提示詞的共通點</h2>
+<ul>
+<li><b>要求自己驗收：</b>Dusk sim 要求截圖檢查再交件，HANAMI GP 要求完整跑完一場比賽才能說做好了。</li>
+<li><b>先能動，再精修：</b>SHUTO EDENFALL 的第二則提示詞才換掉暫代品、提高質感。</li>
+<li><b>寫具體的畫面規則：</b>Dusk sim 寫像素高度和各區顏色，夕陽林道行車寫鏡頭位置和太陽方向。</li>
+<li><b>說清楚做給誰看：</b>Little Wing 吉他課的原文只有一句，但交代了對象的程度和兩種同步畫面。</li>
+<li><b>範圍小，細節多：</b>巨浪衝浪只有一道浪，GILT TIDE 看到的就是一個任務。</li>
+</ul>
+</section>
+<section>
+<h2>常見問題</h2>
+<h3>這一頁收了什麼？</h3><p>收了 28 件在 X 上附影片的 AI 作品，GPT-6.3 Astra 13 件，Claude Opus 5.6 15 件。分類有遊戲 13 件、影片與動畫 5 件、3D 場景與模擬 4 件、網站與工具 3 件、教學與解說 3 件。每件都有縮圖、原貼文連結和一份可以複製的提示詞。</p><h3>這些提示詞是作者的原文嗎？</h3><p>不是。有 7 件的作者公開了提示詞（HANAMI GP、HALFLIGHT、Dusk sim、SHUTO EDENFALL、夕陽林道行車、Little Wing 吉他課、Paris Métro），這裡放的是照原結構改寫的版本，並附上原文連結。其餘 21 件是從影片和貼文推導的。</p><h3>直接貼上就能做出一樣的作品嗎？</h3><p>不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。</p><h3>Astra 6.3 和 Opus 5.6 哪個做得比較好？</h3><p>這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較兩個模型。</p><h3>作品日期是什麼日期？</h3><p>是作者在 X 發布那則貼文的日期，換算成台灣時間，不是作品開始製作的日期。</p><h3>影片在哪裡看？</h3><p>點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面。</p>
+</section>
+</div>
+<p class="end">最後更新：<time datetime="2026-12-25">2026 年 12 月 25 日</time>。作品、影片和縮圖的權利屬於各原作者。</p>
+</div></footer>
+<script>
+{
+const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),root=document.documentElement;
+const works=id('works'),box=id('view'),pick={m:'',c:'',s:''};
+const items=$('.case').map(card=>{
+  const row=works.querySelector(`.row[data-id="${card.id}"]`);
+  return {id:card.id,card,row,d:card.dataset,t:+card.dataset.t,prompt:id('p-'+card.id).textContent,text:[card.dataset.m,card.dataset.c,...['h2','.by','pre'].map(s=>card.querySelector(s).textContent),row.querySelector('.c-how').textContent].join(' ').toLowerCase()};
+});
+let words=[],old=false,cur=null;
+// 有支援的瀏覽器用平滑換位，沒有支援或使用者要求減少動態時直接切換
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let turn=0;
+const move=(kind,fn,end=()=>{})=>{
+  if(calm.matches||!document.startViewTransition){fn();end();return}
+  const mine=++turn;root.dataset.vt=kind;
+  const v=document.startViewTransition(fn);v.ready.catch(()=>{});
+  v.finished.catch(()=>{}).then(()=>{end();if(mine===turn)delete root.dataset.vt});
+};
+const fits=(i,skip)=>Object.keys(pick).every(k=>k===skip||!pick[k]||i.d[k]===pick[k])&&words.every(w=>i.text.includes(w));
+const seen=()=>items.filter(i=>!i.card.hidden);
+const apply=()=>{
+  for(const i of items)i.card.hidden=i.row.hidden=!fits(i);
+  const n=seen().length;
+  for(const b of $('.group button')){
+    const {k,v}=b.dataset,c=items.filter(i=>fits(i,k)&&(!v||i.d[k]===v)).length;
+    b.setAttribute('aria-pressed',pick[k]===v);b.classList.toggle('zero',!c);b.querySelector('i').textContent=c;
+  }
+  const on=$('.group button[aria-pressed=true]').filter(b=>b.dataset.v).map(b=>b.firstChild.textContent);
+  id('n').textContent=n;id('now').textContent=on.length?'：'+on.join('，'):'';
+  id('none').hidden=n>0;works.querySelector('.v-list').hidden=!n;
+};
+for(const b of $('.group button'))b.addEventListener('click',()=>{pick[b.dataset.k]=b.dataset.v;move('list',apply)});
+id('q').addEventListener('input',e=>{words=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);apply()});
+id('reset').addEventListener('click',()=>{pick.m=pick.c=pick.s='';words=[];id('q').value='';move('list',apply)});
+// 日期排序，網格和列表一起換
+const order=()=>{
+  items.sort((a,b)=>old?a.t-b.t:b.t-a.t);
+  for(const i of items){i.card.parentNode.append(i.card);i.row.parentNode.append(i.row)}
+  id('sort').classList.toggle('old',old);id('sort').querySelector('span').textContent=old?'舊到新':'新到舊';
+  id('arrow').textContent=old?' ↑':' ↓';id('th-date').setAttribute('aria-sort',old?'ascending':'descending');
+};
+for(const b of [id('sort'),id('sort2')])b.addEventListener('click',()=>{old=!old;move('list',order)});
+// 網格和列表是同一批作品的兩種顯示方式，篩選共用
+const show=v=>{works.dataset.view=v;for(const b of $('.switch button'))b.setAttribute('aria-pressed',b.dataset.view===v)};
+for(const b of $('.switch button'))b.addEventListener('click',()=>{move('view',()=>show(b.dataset.view));try{localStorage.setItem('case-view',b.dataset.view)}catch{}});
+try{if(localStorage.getItem('case-view')==='list')show('list')}catch{}
+// 複製
+const copy=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch{}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';
+  (box.open?box:document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
+};
+for(const b of $('[data-copy]'))b.addEventListener('click',async()=>{
+  const i=items.find(x=>x.id===(b.dataset.copy||cur)),label=b.querySelector('span'),ok=await copy(i.prompt);
+  b.label??=label.textContent;
+  if(!ok){if(!box.open)open(i.id);getSelection().selectAllChildren(id('v-pre'))}
+  label.textContent=ok?'已複製':'請自行複製';id('say').textContent=ok?'已複製 '+i.card.querySelector('h2').textContent+' 的提示詞':'內容已選取，請自行複製';
+  clearTimeout(b.t);b.t=setTimeout(()=>{label.textContent=b.label;id('say').textContent=''},2000);
+});
+// 看全文
+const mark=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
+const fill=i=>{
+  cur=i.id;const pic=i.card.querySelector('.thumb img'),url=i.card.querySelector('.by a').href,all=seen(),at=all.indexOf(i);
+  if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-link').hidden=!pic;
+  id('v-link').href=id('v-x').href=url;id('v-title').textContent=i.card.querySelector('h2').textContent;
+  id('v-info').replaceChildren(...[['日期','date'],['模型','model'],['分類','cat'],['作者','by'],['製作過程','how'],['提示詞','src']].flatMap(([t,c])=>{
+    const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;b.append(...i.row.querySelector('.c-'+c).cloneNode(true).childNodes);return [a,b]}));
+  id('v-pre').textContent=i.prompt;id('v-pre').scrollTop=0;box.querySelector('.sheet').scrollTop=0;
+  id('v-pos').textContent=at<0?'':`第 ${at+1} 件，共 ${all.length} 件`;id('v-prev').hidden=id('v-next').hidden=at<0||all.length<2;
+  mark('#'+i.id);
+};
+const shot=(i,on)=>{const p=i.card.querySelector('.thumb img');if(p)p.style.viewTransitionName=on?'shot':''};
+const open=(k,still)=>{
+  const i=items.find(x=>x.id===k);if(!i)return;
+  const go=()=>{shot(i,false);fill(i);if(!box.open)box.showModal()};
+  if(still||box.open)return go();
+  if(works.dataset.view==='grid')shot(i,true);
+  move('open',go);
+};
+const close=()=>{
+  const i=items.find(x=>x.id===cur);
+  move('open',()=>{box.close();if(works.dataset.view==='grid')shot(i,true)},()=>shot(i,false));
+};
+const step=n=>{const all=seen(),at=all.findIndex(i=>i.id===cur);if(at>=0)fill(all[(at+n+all.length)%all.length])};
+for(const a of $('[data-open]'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(a.dataset.open)});
+id('v-prev').addEventListener('click',()=>step(-1));id('v-next').addEventListener('click',()=>step(1));id('v-close').addEventListener('click',close);
+box.addEventListener('cancel',e=>{e.preventDefault();close()});
+box.addEventListener('click',e=>{if(e.target===box)close()});
+box.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();step(n)}});
+box.addEventListener('close',()=>{
+  mark('');const i=items.find(x=>x.id===cur),a=(works.dataset.view==='grid'?i.card:i.row).querySelector('[data-open]');
+  if(document.activeElement?.dataset?.open!==cur)a.focus();
+});
+const link=()=>{const k=location.hash.slice(1);if(k&&items.some(i=>i.id===k))open(k,true)};
+addEventListener('hashchange',link);link();
+}
+</script>
+</body>
+</html>
