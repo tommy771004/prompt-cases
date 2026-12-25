@@ -130,7 +130,7 @@ const desc=`${n} 件 AI 案例，分類有${and(cats).replace(/ 和 (?=[^A-Z])/,
 const PLAY='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
 const GO='<svg class="go" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
 // 一萬以上寫成「4.7 萬」，貼文只顯示 1.1K 的寫「1.1 千」；完整數字放在 title
-const comma=v=>v.toLocaleString('en-US'),short=v=>{if(typeof v==='string')return v.slice(0,-1)+' 千';if(v<1e4)return comma(v);const [d,u]=v<99995e3?[1e4,'萬']:[1e8,'億'];return (v/d<100?+(v/d).toFixed(1):Math.round(v/d))+' '+u};
+const comma=v=>v.toLocaleString('en-US'),short=v=>{if(typeof v==='string'){const n=Math.round(parseFloat(v)*1000);if(n<1e4)return v.slice(0,-1)+' 千';v=n}if(v<1e4)return comma(v);const [d,u]=v<99995e3?[1e4,'萬']:[1e8,'億'];return (v/d<100?+(v/d).toFixed(1):Math.round(v/d))+' '+u};
 const stats=w=>{const own=Object.keys(STAT).filter(k=>w.stats?.[k]!==undefined);return own.length?`<p class="stats" data-read="${slash(w.stats.date)}">${own.map(k=>{const v=w.stats[k],full=typeof v==='string'?'約 '+comma(Math.round(parseFloat(v)*1000)):comma(v);
   return `<span${short(v)===full?'':` title="${full}"`}><svg aria-hidden="true"><use href="#i-${k}"/></svg><span class="sr">${STAT[k]} </span><b>${short(v)}</b></span>`}).join('')}</p>`:''};
 const card=base=>(w,i)=>{
@@ -217,7 +217,8 @@ const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','�
 const read=[...new Set(list.filter(w=>w.stats).map(w=>w.stats.date))].sort(),shown=(s,k)=>list.some(w=>w.site===s&&w.stats?.[k]!==undefined);
 const longDate=d=>{const [y,m,x]=d.split('-').map(Number);return `${y} 年 ${m} 月 ${x} 日`};
 const hides=Object.keys(POST).flatMap(s=>{const k=Object.keys(STAT).filter(k=>!shown(s,k)).map(k=>STAT[k]);return list.some(w=>w.site===s)&&k.length?[`${s} 的頁面沒有顯示${and(k).replace(' 和 ','和')}`]:[]});
-const statNote=read.length?`眼睛是瀏覽，也就是貼文被看到的次數，不是影片播放次數；愛心是讚，對話框是留言，書籤是收藏。數字是 ${longDate(read[0])}${read.length>1?`到 ${longDate(read.at(-1))}之間`:''}從公開的貼文頁面讀到的，之後不會自動更新。${hides.length?hides.join('，')+'；':''}沒有顯示的數字就不列。`:'';
+const rough=Object.keys(POST).filter(s=>list.some(w=>w.site===s&&Object.values(w.stats??{}).some(v=>/K$/.test(v))));
+const statNote=read.length?`眼睛是瀏覽，也就是貼文被看到的次數，不是影片播放次數；愛心是讚，對話框是留言，書籤是收藏。數字是 ${longDate(read[0])}${read.length>1?`到 ${longDate(read.at(-1))}之間`:''}從公開的貼文頁面讀到的，之後不會自動更新。${rough.length?`${and(rough)} 上千的數字只有概數。`:''}${hides.length?hides.join('，')+'；':''}沒有顯示的數字就不列。`:'';
 
 // ---------- 結構化資料 ----------
 const person=a=>({'@type':organizations.includes(a)?'Organization':'Person',name:a});
