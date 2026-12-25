@@ -180,11 +180,11 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 }
 @media(max-width:640px){
 .head{gap:20px}.tools{flex:1 0 100%;gap:10px}
-.filters{flex-wrap:nowrap;gap:8px;margin-top:16px}.group{flex:1 1 0}.group:nth-child(3){flex:0 0 82px}.group>span,.group>div{display:none}
-.drop{position:relative;display:block;width:100%;padding:7px 9px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.filters{flex-wrap:nowrap;gap:6px;margin-top:16px}.group{flex:1 1 0}.group:nth-child(3){flex:0 0 78px}.group>span,.group>div{display:none}
+.drop{position:relative;display:block;width:100%;padding:7px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .d-name{display:block;padding-right:14px;color:var(--soft);font-size:12px;line-height:18px}
 .d-now{display:block;font-size:14px;line-height:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.drop::after{content:"";position:absolute;right:11px;top:12px;width:6px;height:6px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.drop::after{content:"";position:absolute;right:10px;top:12px;width:6px;height:6px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .drop select{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;font-size:16px;cursor:pointer}
 .drop:focus-within{outline:3px solid var(--hot);outline-offset:1px}
 .drop.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.drop.on .d-name{color:inherit}.drop.on::after{border-color:currentColor}
@@ -204,6 +204,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 .case .play:not(:has(svg)),.case .nopic+.play{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cols{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:400px){.bar .switch button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.case:hover,.thumb:hover img{transform:none}}
 </style>
 <script type="application/ld+json">
