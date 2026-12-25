@@ -4,7 +4,10 @@
 .ink.on{opacity:1}
 .ink i{position:absolute;top:-6%;left:0;width:100%;height:112%;opacity:0;visibility:hidden;background:linear-gradient(light-dark(#2f7180,#dcb970e0),light-dark(#1f4a78,#b98a45e0) 75%);-webkit-mask:var(--x,50%) 50%/cover no-repeat;mask:var(--x,50%) 50%/cover no-repeat}
 /* 標題區的淡字會壓在墨上，調深一階，維持原本的清楚程度 */
-header{--soft:light-dark(#42423e,#cfcfca)}
+header,.at-top .bar{--soft:light-dark(#42423e,#cfcfca)}
+/* 工具列還沒貼到頂端時不鋪底色，山才不會被切斷 */
+.bar{transition:background-color .25s}
+.at-top .bar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .find input{--soft:light-dark(#5f5f5b,#a8a8a3)}
 @media print,(prefers-contrast:more),(forced-colors:active){.ink{display:none}}
 </style>
@@ -13,6 +16,7 @@ header{--soft:light-dark(#42423e,#cfcfca)}
 // 四景隨捲動輪流淡入淡出，每景慢慢往上移。只改 transform 和 opacity，捲動停了就不再計算
 addEventListener('load',()=>{
   const box=document.getElementById('ink'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  if(window.IntersectionObserver)new IntersectionObserver(([e])=>document.documentElement.classList.toggle('at-top',e.isIntersecting),{rootMargin:'20px 0px 0px'}).observe(document.querySelector('header'));
   if(navigator.connection?.saveData||getComputedStyle(box).display==='none')return;
   const N=4,SPAN=3.2,FADE=.3;             // 每景約 3.2 個畫面高，最後三成換景
   const DEEP=[.46,.58,.62,.56];            // 每景的濃度；第一景在標題後面，最淡
