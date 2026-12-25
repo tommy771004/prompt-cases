@@ -167,8 +167,8 @@ const packs=own=>{const m=new Map;for(const w of own.filter(guide)){const k=w.ca
 const cards=(base,own,here)=>{
   const main=own.filter(w=>!guide(w)),g=packs(own),i=w=>categories[w.category].groups.indexOf(w.group)+1;
   return (main.length?`<div class="grid" data-pack>\n${main.map(card(base)).join('\n')}\n</div>\n`:'')+(g.length?`<section class="guides" data-pack aria-labelledby="g-0">
-<h2 id="g-0"${here?.key===g[0][0].category?' class="sr"':''}>${e(g[0][0].category)}</h2>
-${g.length>3?`<nav class="jump" aria-label="教學主題">${g.map(([w])=>`<a href="#g-${i(w)}">${e(w.group)}</a>`).join('')}</nav>\n`:''}${g.map(ws=>`<section data-pack aria-labelledby="g-${i(ws[0])}">
+<div class="g-top"><h2 id="g-0">${e(g[0][0].category)}</h2>${g.length>3?`<details class="jump"><summary><span class="j-name">主題</span><span class="j-now">選擇主題</span></summary><nav aria-label="教學主題">${g.map(ws=>`<a href="#g-${i(ws[0])}">${e(ws[0].group)}<i>${ws.length}</i></a>`).join('')}</nav></details>`:''}</div>
+${g.map(ws=>`<section data-pack aria-labelledby="g-${i(ws[0])}">
 <h3 id="g-${i(ws[0])}">${e(ws[0].group)}<i>${ws.length}</i></h3>
 <div class="grid">
 ${ws.map(lesson).join('\n')}
