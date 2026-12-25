@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Prompt 提示詞案例庫</title>
-<meta name="description" content="28 件用 GPT-6.3 Astra 和 Claude Opus 5.6 做的作品，每件附縮圖、X 原貼文連結和可以複製的繁體中文提示詞。">
+<meta name="description" content="64 件用 GPT-6.3 Astra、Claude Opus 5.6、Claude Fable 5.2 和 Gemini 4 做的作品，每件附 X 原貼文連結和可以複製的繁體中文提示詞。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="AI Prompt 提示詞案例庫">
 <meta property="og:title" content="AI Prompt 提示詞案例庫">
-<meta property="og:description" content="28 件用 GPT-6.3 Astra 和 Claude Opus 5.6 做的作品，每件附縮圖、X 原貼文連結和可以複製的繁體中文提示詞。">
+<meta property="og:description" content="64 件用 GPT-6.3 Astra、Claude Opus 5.6、Claude Fable 5.2 和 Gemini 4 做的作品，每件附 X 原貼文連結和可以複製的繁體中文提示詞。">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://tommy771004.github.io/prompt-cases/">
 <meta property="og:url" content="https://tommy771004.github.io/prompt-cases/">
@@ -63,6 +63,8 @@ main{padding-top:28px}
 .case{display:flex;flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .2s}
 .case:hover,.case:focus-within{border-color:light-dark(#cfcfc9,#454542);box-shadow:0 18px 40px -20px light-dark(#0000004d,#000)}
 .thumb{position:relative;display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:#111}
+.nopic{display:grid;place-items:center;aspect-ratio:16/9;padding-bottom:12px;background:light-dark(#ecece8,#242422);color:var(--soft);font-size:15px}
+.c-title .nopic{flex:none;width:80px;height:45px;padding:0;border-radius:6px}
 .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform .6s var(--ease)}
 .play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:#111111d1;color:#fff;font-size:13px;line-height:30px;transition:background-color .2s}
 .thumb:hover .play,.thumb:focus-visible .play{background:light-dark(#c8321a,#c8321a)}
@@ -124,7 +126,7 @@ footer ul{margin:0;padding-left:1.2em}footer li{margin-bottom:8px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-bottom:52px}
 .end{margin:28px 0 0;color:var(--soft);font-size:14px}
 html:not(.js) :is(.find,.filters,.bar,.copy,.do,thead th:last-child),[hidden]{display:none!important}
-html[data-vt=list] .case{view-transition-name:var(--n)}
+html[data-vt=list] .case.near{view-transition-name:var(--n)}
 html[data-vt=list] .bar{view-transition-name:bar}
 html[data-vt=open] #v-img{view-transition-name:shot}
 ::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -170,7 +172,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
    "@type": "CollectionPage",
    "url": "https://tommy771004.github.io/prompt-cases/",
    "name": "AI Prompt 提示詞案例庫",
-   "description": "28 件用 GPT-6.3 Astra 和 Claude Opus 5.6 做的作品，每件附縮圖、X 原貼文連結和可以複製的繁體中文提示詞。",
+   "description": "64 件用 GPT-6.3 Astra、Claude Opus 5.6、Claude Fable 5.2 和 Gemini 4 做的作品，每件附 X 原貼文連結和可以複製的繁體中文提示詞。",
    "inLanguage": "zh-Hant-TW",
    "dateModified": "2026-12-25",
    "about": [
@@ -181,11 +183,19 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
     {
      "@type": "Thing",
      "name": "Claude Opus 5.6"
+    },
+    {
+     "@type": "Thing",
+     "name": "Claude Fable 5.2"
+    },
+    {
+     "@type": "Thing",
+     "name": "Gemini 4"
     }
    ],
    "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 28,
+    "numberOfItems": 64,
     "itemListElement": [
      {
       "@type": "ListItem",
@@ -240,6 +250,30 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
       "position": 3,
       "item": {
        "@type": "CreativeWork",
+       "name": "拼回龐貝的天花板",
+       "genre": "教學與解說",
+       "url": "https://x.com/deedydas/status/2135255594001207301",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/deedydas/status/2135255594001207301",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@deedydas"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@deedydas",
+        "url": "https://x.com/deedydas"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+       "@type": "CreativeWork",
        "name": "What the water gives back",
        "genre": "遊戲",
        "url": "https://x.com/kevin_t_ngo/status/2135235385257271552",
@@ -261,7 +295,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
        "@type": "CreativeWork",
        "name": "Dwell Time",
@@ -285,7 +319,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
       "item": {
        "@type": "CreativeWork",
        "name": "HARROW",
@@ -309,7 +343,55 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 6,
+      "position": 7,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "MOTE",
+       "genre": "遊戲",
+       "url": "https://x.com/ediz_mercan/status/2135188130395234750",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/ediz_mercan/status/2135188130395234750",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@ediz_mercan"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@ediz_mercan",
+        "url": "https://x.com/ediz_mercan"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "北海鑽油平台",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/joshjrath/status/2135150711306629385",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/joshjrath/status/2135150711306629385",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@joshjrath"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@joshjrath",
+        "url": "https://x.com/joshjrath"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
       "item": {
        "@type": "CreativeWork",
        "name": "Bike Around NYC",
@@ -333,7 +415,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 7,
+      "position": 10,
       "item": {
        "@type": "CreativeWork",
        "name": "機械錶拆解",
@@ -357,7 +439,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 8,
+      "position": 11,
       "item": {
        "@type": "CreativeWork",
        "name": "一家麵包店，五種網站",
@@ -381,7 +463,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 9,
+      "position": 12,
       "item": {
        "@type": "CreativeWork",
        "name": "白板草圖變 App",
@@ -405,7 +487,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 10,
+      "position": 13,
       "item": {
        "@type": "CreativeWork",
        "name": "26 個字母學走路",
@@ -428,7 +510,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 11,
+      "position": 14,
       "item": {
        "@type": "CreativeWork",
        "name": "巨浪衝浪（未命名）",
@@ -452,7 +534,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 12,
+      "position": 15,
       "item": {
        "@type": "CreativeWork",
        "name": "HANAMI GP",
@@ -476,7 +558,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 13,
+      "position": 16,
       "item": {
        "@type": "CreativeWork",
        "name": "HALFLIGHT",
@@ -500,7 +582,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 14,
+      "position": 17,
       "item": {
        "@type": "CreativeWork",
        "name": "Dusk sim",
@@ -524,7 +606,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 15,
+      "position": 18,
       "item": {
        "@type": "CreativeWork",
        "name": "BLACKOUT DISTRICT",
@@ -548,7 +630,31 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 16,
+      "position": 19,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "鎚子撞雞蛋",
+       "genre": "影片與動畫",
+       "url": "https://x.com/DaLucasGonzalez/status/2135110849840972190",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/DaLucasGonzalez/status/2135110849840972190",
+        "datePublished": "2026-12-22",
+        "author": {
+         "@type": "Person",
+         "name": "@DaLucasGonzalez"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@DaLucasGonzalez",
+        "url": "https://x.com/DaLucasGonzalez"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 20,
       "item": {
        "@type": "CreativeWork",
        "name": "SHUTO EDENFALL",
@@ -572,7 +678,31 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 17,
+      "position": 21,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "一張圖倒推繪畫過程",
+       "genre": "影片與動畫",
+       "url": "https://x.com/lkzxst/status/2131732711031402751",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/lkzxst/status/2131732711031402751",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@lkzxst"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@lkzxst",
+        "url": "https://x.com/lkzxst"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 22,
       "item": {
        "@type": "CreativeWork",
        "name": "Afterlight",
@@ -596,7 +726,79 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 18,
+      "position": 23,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "純程式碼的手",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/korodesign/status/2131615964735348974",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/korodesign/status/2131615964735348974",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@korodesign"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@korodesign",
+        "url": "https://x.com/korodesign"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "看屋影片自動做",
+       "genre": "影片與動畫",
+       "url": "https://x.com/venturetwins/status/2131605814012154240",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/venturetwins/status/2131605814012154240",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@venturetwins"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@venturetwins",
+        "url": "https://x.com/venturetwins"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 25,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "銀河下的小屋",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/softpoo/status/2131603154680848591",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/softpoo/status/2131603154680848591",
+        "datePublished": "2026-12-12",
+        "author": {
+         "@type": "Person",
+         "name": "@softpoo"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@softpoo",
+        "url": "https://x.com/softpoo"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 26,
       "item": {
        "@type": "CreativeWork",
        "name": "夕陽林道行車",
@@ -620,7 +822,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 19,
+      "position": 27,
       "item": {
        "@type": "CreativeWork",
        "name": "清明上河圖世界",
@@ -644,7 +846,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 20,
+      "position": 28,
       "item": {
        "@type": "CreativeWork",
        "name": "GILT TIDE",
@@ -668,7 +870,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 21,
+      "position": 29,
       "item": {
        "@type": "CreativeWork",
        "name": "Little Wing 吉他課",
@@ -692,7 +894,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 22,
+      "position": 30,
       "item": {
        "@type": "CreativeWork",
        "name": "海洋模擬器",
@@ -716,7 +918,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 23,
+      "position": 31,
       "item": {
        "@type": "CreativeWork",
        "name": "Pip 的海底短片",
@@ -740,7 +942,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 24,
+      "position": 32,
       "item": {
        "@type": "CreativeWork",
        "name": "TreeGen Studio",
@@ -764,7 +966,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 25,
+      "position": 33,
       "item": {
        "@type": "CreativeWork",
        "name": "Paris Métro",
@@ -788,7 +990,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 26,
+      "position": 34,
       "item": {
        "@type": "CreativeWork",
        "name": "Aftershock",
@@ -812,7 +1014,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 27,
+      "position": 35,
       "item": {
        "@type": "CreativeWork",
        "name": "進球戰術拆解",
@@ -836,7 +1038,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      },
      {
       "@type": "ListItem",
-      "position": 28,
+      "position": 36,
       "item": {
        "@type": "CreativeWork",
        "name": "Linea GT",
@@ -857,6 +1059,678 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
         "url": "https://x.com/skirano"
        }
       }
+     },
+     {
+      "@type": "ListItem",
+      "position": 37,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "京都苔庭",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/KanaWorks_AI/status/2125773511738511621",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/KanaWorks_AI/status/2125773511738511621",
+        "datePublished": "2026-11-26",
+        "author": {
+         "@type": "Person",
+         "name": "@KanaWorks_AI"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@KanaWorks_AI",
+        "url": "https://x.com/KanaWorks_AI"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 38,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "34 層紙片屋",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/KanaWorks_AI/status/2124117901766787244",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/KanaWorks_AI/status/2124117901766787244",
+        "datePublished": "2026-11-21",
+        "author": {
+         "@type": "Person",
+         "name": "@KanaWorks_AI"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@KanaWorks_AI",
+        "url": "https://x.com/KanaWorks_AI"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 39,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "回合制奇幻冒險",
+       "genre": "遊戲",
+       "url": "https://x.com/MengTo/status/2123355714693521766",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/MengTo/status/2123355714693521766",
+        "datePublished": "2026-11-19",
+        "author": {
+         "@type": "Person",
+         "name": "@MengTo"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@MengTo",
+        "url": "https://x.com/MengTo"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 40,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "船塢小隊",
+       "genre": "遊戲",
+       "url": "https://x.com/vamsibatchuk/status/2122509308797579477",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/vamsibatchuk/status/2122509308797579477",
+        "datePublished": "2026-11-17",
+        "author": {
+         "@type": "Person",
+         "name": "@vamsibatchuk"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@vamsibatchuk",
+        "url": "https://x.com/vamsibatchuk"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 41,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Marigold",
+       "genre": "遊戲",
+       "url": "https://x.com/chetaslua/status/2122264764319666388",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/chetaslua/status/2122264764319666388",
+        "datePublished": "2026-11-16",
+        "author": {
+         "@type": "Person",
+         "name": "@chetaslua"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@chetaslua",
+        "url": "https://x.com/chetaslua"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 42,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "RoverKit 機器車教室",
+       "genre": "教學與解說",
+       "url": "https://x.com/DilumSanjaya/status/2121286147393651085",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/DilumSanjaya/status/2121286147393651085",
+        "datePublished": "2026-11-14",
+        "author": {
+         "@type": "Person",
+         "name": "@DilumSanjaya"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@DilumSanjaya",
+        "url": "https://x.com/DilumSanjaya"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 43,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "小恐龍 3D 峽谷跑酷",
+       "genre": "遊戲",
+       "url": "https://x.com/Google/status/2121274901898170752",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/Google/status/2121274901898170752",
+        "datePublished": "2026-11-14",
+        "author": {
+         "@type": "Organization",
+         "name": "@Google"
+        }
+       },
+       "creator": {
+        "@type": "Organization",
+        "name": "@Google",
+        "url": "https://x.com/Google"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 44,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "50 輛車自己學開車",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/imjustnewatai/status/2120695368874631226",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/imjustnewatai/status/2120695368874631226",
+        "datePublished": "2026-11-12",
+        "author": {
+         "@type": "Person",
+         "name": "@imjustnewatai"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@imjustnewatai",
+        "url": "https://x.com/imjustnewatai"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 45,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "《美》",
+       "genre": "影片與動畫",
+       "url": "https://x.com/thomaszhou_/status/2120389154970509666",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/thomaszhou_/status/2120389154970509666",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@thomaszhou_"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@thomaszhou_",
+        "url": "https://x.com/thomaszhou_"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 46,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "像訓練模型的交響曲",
+       "genre": "影片與動畫",
+       "url": "https://x.com/imjustnewatai/status/2120383964686729410",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/imjustnewatai/status/2120383964686729410",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@imjustnewatai"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@imjustnewatai",
+        "url": "https://x.com/imjustnewatai"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 47,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "揚克斯變成巨大機甲",
+       "genre": "影片與動畫",
+       "url": "https://x.com/simonw/status/2120258951594037732",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/simonw/status/2120258951594037732",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@simonw"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@simonw",
+        "url": "https://x.com/simonw"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 48,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "電車駕駛座",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/emollick/status/2120198832202125322",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/emollick/status/2120198832202125322",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@emollick"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@emollick",
+        "url": "https://x.com/emollick"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 49,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Quiet Elevation",
+       "genre": "遊戲",
+       "url": "https://x.com/chanelluuh/status/2120195547940397494",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/chanelluuh/status/2120195547940397494",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@chanelluuh"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@chanelluuh",
+        "url": "https://x.com/chanelluuh"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 50,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "看懂鐵塔怎麼蓋",
+       "genre": "教學與解說",
+       "url": "https://x.com/choblin29/status/2120189430782734608",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/choblin29/status/2120189430782734608",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@choblin29"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@choblin29",
+        "url": "https://x.com/choblin29"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 51,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Aftertype 海報編輯器",
+       "genre": "網站與工具",
+       "url": "https://x.com/kimmonismus/status/2120186426314903886",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kimmonismus/status/2120186426314903886",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@kimmonismus"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kimmonismus",
+        "url": "https://x.com/kimmonismus"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 52,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Paper Weather 立體書城市",
+       "genre": "網站與工具",
+       "url": "https://x.com/kimmonismus/status/2120186389971243141",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kimmonismus/status/2120186389971243141",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@kimmonismus"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kimmonismus",
+        "url": "https://x.com/kimmonismus"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 53,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "VELA 產品拆解",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/kimmonismus/status/2120186354877522431",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kimmonismus/status/2120186354877522431",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@kimmonismus"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kimmonismus",
+        "url": "https://x.com/kimmonismus"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 54,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Tideforge",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/kimmonismus/status/2120186202271945137",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kimmonismus/status/2120186202271945137",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@kimmonismus"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kimmonismus",
+        "url": "https://x.com/kimmonismus"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 55,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "機械星象儀",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/kimmonismus/status/2120186125591646250",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/kimmonismus/status/2120186125591646250",
+        "datePublished": "2026-11-11",
+        "author": {
+         "@type": "Person",
+         "name": "@kimmonismus"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@kimmonismus",
+        "url": "https://x.com/kimmonismus"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 56,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "平面圖變成 3D 看房",
+       "genre": "網站與工具",
+       "url": "https://x.com/everestchris6/status/2120175941616128277",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/everestchris6/status/2120175941616128277",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@everestchris6"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@everestchris6",
+        "url": "https://x.com/everestchris6"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 57,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "西元 320 年的羅馬",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/petergostev/status/2120167560700383572",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/petergostev/status/2120167560700383572",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@petergostev"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@petergostev",
+        "url": "https://x.com/petergostev"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 58,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "一步步摺出紙鶴",
+       "genre": "教學與解說",
+       "url": "https://x.com/ryoma_nakajima/status/2120052388434473233",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/ryoma_nakajima/status/2120052388434473233",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@ryoma_nakajima"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@ryoma_nakajima",
+        "url": "https://x.com/ryoma_nakajima"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 59,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "1886 紐約漂浮島",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/semichenkko/status/2119960596951236675",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/semichenkko/status/2119960596951236675",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@semichenkko"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@semichenkko",
+        "url": "https://x.com/semichenkko"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 60,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "文字的歷史",
+       "genre": "影片與動畫",
+       "url": "https://x.com/rileybrown/status/2119946022767980985",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/rileybrown/status/2119946022767980985",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@rileybrown"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@rileybrown",
+        "url": "https://x.com/rileybrown"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 61,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Mirror Earth",
+       "genre": "遊戲",
+       "url": "https://x.com/mattshumer_/status/2119877065701036047",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/mattshumer_/status/2119877065701036047",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@mattshumer_"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@mattshumer_",
+        "url": "https://x.com/mattshumer_"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 62,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Daybreak Switch 日夜開關",
+       "genre": "網站與工具",
+       "url": "https://x.com/vib3coded/status/2119876781700505627",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/vib3coded/status/2119876781700505627",
+        "datePublished": "2026-11-10",
+        "author": {
+         "@type": "Person",
+         "name": "@vib3coded"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@vib3coded",
+        "url": "https://x.com/vib3coded"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 63,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "彩虹果凍實驗台",
+       "genre": "3D 場景與模擬",
+       "url": "https://x.com/0xRhinoX/status/2115891194383200515",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/0xRhinoX/status/2115891194383200515",
+        "datePublished": "2026-10-30",
+        "author": {
+         "@type": "Person",
+         "name": "@0xRhinoX"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@0xRhinoX",
+        "url": "https://x.com/0xRhinoX"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 64,
+      "item": {
+       "@type": "CreativeWork",
+       "name": "Room Studio 佈置房間",
+       "genre": "網站與工具",
+       "url": "https://x.com/alwayspriyesh/status/2110243527355736460",
+       "subjectOf": {
+        "@type": "SocialMediaPosting",
+        "url": "https://x.com/alwayspriyesh/status/2110243527355736460",
+        "datePublished": "2026-10-14",
+        "author": {
+         "@type": "Person",
+         "name": "@alwayspriyesh"
+        }
+       },
+       "creator": {
+        "@type": "Person",
+        "name": "@alwayspriyesh",
+        "url": "https://x.com/alwayspriyesh"
+       }
+      }
      }
     ]
    }
@@ -870,7 +1744,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      "name": "這一頁收了什麼？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "收了 28 件在 X 上附影片的 AI 作品，GPT-6.3 Astra 13 件，Claude Opus 5.6 15 件。分類有遊戲 13 件、影片與動畫 5 件、3D 場景與模擬 4 件、網站與工具 3 件、教學與解說 3 件。每件都有縮圖、原貼文連結和一份可以複製的提示詞。"
+      "text": "收了 64 件在 X 上附影片的 AI 作品，使用的模型有 GPT-6.3 Astra（17 件）、Claude Opus 5.6（19 件）、Claude Fable 5.2（12 件）、Gemini 4（16 件）。分類有遊戲 20 件、影片與動畫 12 件、3D 場景與模擬 17 件、網站與工具 8 件、教學與解說 7 件。每件都有原貼文連結和一份可以複製的提示詞。"
      }
     },
     {
@@ -878,7 +1752,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      "name": "這些提示詞是作者的原文嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "不是。有 7 件的作者公開了提示詞（HANAMI GP、HALFLIGHT、Dusk sim、SHUTO EDENFALL、夕陽林道行車、Little Wing 吉他課、Paris Métro），這裡放的是照原結構改寫的版本，並附上原文連結。其餘 21 件是從影片和貼文推導的。"
+      "text": "不是。有 20 件的作者公開了提示詞，這裡放的是照原結構改寫的版本，並附上原文連結，用上方的「作者公開」可以只看這些。其餘 44 件是從影片和貼文推導的。每張卡片都有標示。"
      }
     },
     {
@@ -891,10 +1765,10 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
     },
     {
      "@type": "Question",
-     "name": "Astra 6.3 和 Opus 5.6 哪個做得比較好？",
+     "name": "哪個模型做得比較好？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較兩個模型。"
+      "text": "這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較模型。"
      }
     },
     {
@@ -910,7 +1784,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
      "name": "影片在哪裡看？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面。"
+      "text": "點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面，有 2 件的畫面含有他人的圖片或掃描資料，所以不放縮圖。"
      }
     }
    ]
@@ -926,11 +1800,11 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <h1>AI Prompt 提示詞案例庫</h1>
 <label class="find"><span class="sr">搜尋作品</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.6 3.6"/></svg><input id="q" type="search" placeholder="搜尋作品、作者或提示詞" autocomplete="off" enterkeyhint="search"></label>
 </div>
-<div class="filters"><div class="group" role="group" aria-label="分類"><span>分類</span><div><button type="button" data-k="c" data-v="" aria-pressed="true">全部<i>28</i></button><button type="button" data-k="c" data-v="遊戲" aria-pressed="false">遊戲<i>13</i></button><button type="button" data-k="c" data-v="影片與動畫" aria-pressed="false">影片與動畫<i>5</i></button><button type="button" data-k="c" data-v="3D 場景與模擬" aria-pressed="false">3D 場景與模擬<i>4</i></button><button type="button" data-k="c" data-v="網站與工具" aria-pressed="false">網站與工具<i>3</i></button><button type="button" data-k="c" data-v="教學與解說" aria-pressed="false">教學與解說<i>3</i></button></div></div><div class="group" role="group" aria-label="模型"><span>模型</span><div><button type="button" data-k="m" data-v="" aria-pressed="true">全部<i>28</i></button><button type="button" data-k="m" data-v="Astra 6.3" aria-pressed="false">Astra 6.3<i>13</i></button><button type="button" data-k="m" data-v="Opus 5.6" aria-pressed="false">Opus 5.6<i>15</i></button></div></div><div class="group" role="group" aria-label="提示詞"><span>提示詞</span><div><button type="button" data-k="s" data-v="" aria-pressed="true">全部<i>28</i></button><button type="button" data-k="s" data-v="rewritten" aria-pressed="false">作者公開<i>7</i></button><button type="button" data-k="s" data-v="derived" aria-pressed="false">推導<i>21</i></button></div></div></div>
+<div class="filters"><div class="group" role="group" aria-label="分類"><span>分類</span><div><button type="button" data-k="c" data-v="" aria-pressed="true">全部<i>64</i></button><button type="button" data-k="c" data-v="遊戲" aria-pressed="false">遊戲<i>20</i></button><button type="button" data-k="c" data-v="影片與動畫" aria-pressed="false">影片與動畫<i>12</i></button><button type="button" data-k="c" data-v="3D 場景與模擬" aria-pressed="false">3D 場景與模擬<i>17</i></button><button type="button" data-k="c" data-v="網站與工具" aria-pressed="false">網站與工具<i>8</i></button><button type="button" data-k="c" data-v="教學與解說" aria-pressed="false">教學與解說<i>7</i></button></div></div><div class="group" role="group" aria-label="模型"><span>模型</span><div><button type="button" data-k="m" data-v="" aria-pressed="true">全部<i>64</i></button><button type="button" data-k="m" data-v="Astra 6.3" aria-pressed="false">Astra 6.3<i>17</i></button><button type="button" data-k="m" data-v="Opus 5.6" aria-pressed="false">Opus 5.6<i>19</i></button><button type="button" data-k="m" data-v="Fable 5.2" aria-pressed="false">Fable 5.2<i>12</i></button><button type="button" data-k="m" data-v="Gemini 4" aria-pressed="false">Gemini 4<i>16</i></button></div></div><div class="group" role="group" aria-label="提示詞"><span>提示詞</span><div><button type="button" data-k="s" data-v="" aria-pressed="true">全部<i>64</i></button><button type="button" data-k="s" data-v="rewritten" aria-pressed="false">作者公開<i>20</i></button><button type="button" data-k="s" data-v="derived" aria-pressed="false">推導<i>44</i></button></div></div></div>
 </div>
 </header>
 <div class="bar"><div class="wrap">
-<p class="count" role="status"><b id="n">28</b> 件作品<span id="now"></span></p>
+<p class="count" role="status"><b id="n">64</b> 件作品<span id="now"></span></p>
 <button class="sort" id="sort" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.8 9.4 8 13.5l4.2-4.1"/></svg><span>新到舊</span><span class="sr">，按一下改變日期順序</span></button>
 <div class="switch" role="group" aria-label="顯示方式">
 <button type="button" data-view="grid" aria-pressed="true" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="1.8" y="9.3" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="9.3" width="4.9" height="4.9" rx=".8"/></svg>網格</button>
@@ -997,8 +1871,41 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="squirrel-pov" aria-label="複製 松鼠眼中的世界 的提示詞"><span>複製</span></button></div>
 </div>
 </article>
+<article class="case" id="pompeii-ceiling" style="--n:c-pompeii-ceiling" data-m="Opus 5.6" data-c="教學與解說" data-s="derived" data-t="1797919579397">
+<a class="thumb" href="https://x.com/deedydas/status/2135255594001207301" target="_blank" rel="noopener"><span class="nopic">這件不放縮圖</span><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>教學與解說</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#pompeii-ceiling" data-open="pompeii-ceiling" aria-haspopup="dialog">拼回龐貝的天花板</a></h2>
+<p class="by"><a href="https://x.com/deedydas/status/2135255594001207301" target="_blank" rel="noopener">@deedydas</a></p>
+<pre id="p-pompeii-ceiling">我會提供一批〔古代壁畫碎片〕的 3D 掃描檔。請找出它們原本的位置，重建成一片拱頂，再做成一般人看得懂的互動網頁。
+
+第 1 步：整理
+- 每塊碎片統一單位和方向，分出彩繪面、背面和斷裂面。
+- 記錄尺寸、厚度、主要顏色、花紋線條的方向、背面痕跡。
+
+第 2 步：找相鄰的碎片
+- 用三種線索各自計分：斷面形狀吻合、花紋和顏色接得上、厚度與弧度一致。
+- 至少兩種線索同意才算候選，並檢查拼起來不會互相穿過。
+- 從最有把握的一對開始，一圈一圈往外拼。發現矛盾就退回去，不要硬塞。
+
+第 3 步：老實標示
+- 每塊碎片標上把握程度：高、中、低。低的不放進主要重建，另外列出。
+- 缺的部分留白，只用淡淡的線條推測花紋，並寫明是推測。
+- 如果有學者發表過的重建圖，做完後再拿來比對，列出一致和不一致的地方。
+
+第 4 步：互動網頁
+1. 開場是散落的碎片，按下開始後依拼合順序飛回拱頂。
+2. 可以從下往上看，也可以攤平。
+3. 點任何一塊，顯示它的正反面、和誰相鄰、依據是什麼。
+4. 滑桿可以只看高把握的碎片。
+
+文字用國中生看得懂的程度，標示資料來源和授權。
+最後寫一頁摘要：放了幾塊、占多少面積、哪些結論還需要專家確認。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="pompeii-ceiling" aria-label="複製 拼回龐貝的天花板 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
 <article class="case" id="what-the-water-gives-back" style="--n:c-what-the-water-gives-back" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797914761257">
-<a class="thumb" href="https://x.com/kevin_t_ngo/status/2135235385257271552" target="_blank" rel="noopener"><img src="thumbs/what-the-water-gives-back.webp" width="544" height="306" alt="What the water gives back 的影片畫面，作者 @kevin_t_ngo" decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<a class="thumb" href="https://x.com/kevin_t_ngo/status/2135235385257271552" target="_blank" rel="noopener"><img src="thumbs/what-the-water-gives-back.webp" width="544" height="306" alt="What the water gives back 的影片畫面，作者 @kevin_t_ngo" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
 <div class="main">
 <p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
 <h2><a class="open" href="#what-the-water-gives-back" data-open="what-the-water-gives-back" aria-haspopup="dialog">What the water gives back</a></h2>
@@ -1078,6 +1985,73 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 技術：WebGPU，Three.js 管理場景，模型用 meshopt 壓縮。提供低、中、高、最高四段畫質。
 驗收：用無頭瀏覽器自動走完整章，確認沒有卡住、沒有錯誤訊息，並附上每個艙段的截圖。</pre>
 <div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="harrow" aria-label="複製 HARROW 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="mote-god-sim" style="--n:c-mote-god-sim" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797903494820">
+<a class="thumb" href="https://x.com/ediz_mercan/status/2135188130395234750" target="_blank" rel="noopener"><img src="thumbs/mote-god-sim.webp" width="807" height="454" alt="MOTE 的影片畫面，作者 @ediz_mercan" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>遊戲</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#mote-god-sim" data-open="mote-god-sim" aria-haspopup="dialog">MOTE</a></h2>
+<p class="by"><a href="https://x.com/ediz_mercan/status/2135188130395234750" target="_blank" rel="noopener">@ediz_mercan</a></p>
+<pre id="p-mote-god-sim">做一款「扮演神」的模擬遊戲，單一 HTML 檔，不載入任何圖片、模型或聲音檔，全部用程式產生，檔案小於 600 KB。
+
+場景：山谷裡的一座小村莊，有石屋、麥田、草坡和樹林。玩家在天上看著村民生活，可以幫忙，也可以降災。
+
+鏡頭：從高空俯瞰，一路拉近到草叢裡，站在村民身後抬頭看天空。兩種尺度都要好看。
+
+村民：約 60 人，各有名字、工作和住處，白天耕種，晚上回家。看到異象會停下來、指著天空、逃跑或祈禱，也會記得你做過的事。
+
+神力，用手勢施放，消耗信仰值
+1. 雨：滅火、讓作物生長，太多會淹水。
+2. 陽光：驅散烏雲，曬乾田地。
+3. 風：推動雲和火勢。
+4. 閃電：點燃目標。
+5. 隕石：先在雲間出現火光，拖著煙落下，撞擊後有震波、蕈狀煙塵和四散的火石，留下永久的坑。
+
+要有得玩
+- 幫助村民會累積信仰，嚇他們也會，但村民會搬走。兩條路都能走下去。
+- 每個季節有一個難題，例如乾旱、山火、外來的軍隊，解法不只一種。
+- 五年後結算，顯示這座村莊怎麼記得你。
+
+畫面：體積雲、低角度夕陽、會隨風起伏的草、光線穿過煙塵。破壞不出現血腥。
+聲音即時合成，隕石聲要依距離延遲抵達。
+效能：中階筆電 50 FPS，不足時先降低雲和草的密度。
+最後各玩一次仁慈和嚴厲的路線，確認兩種結局都到得了。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="mote-god-sim" aria-label="複製 MOTE 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="north-sea-rig" style="--n:c-north-sea-rig" data-m="Opus 5.6" data-c="3D 場景與模擬" data-s="derived" data-t="1797894573414">
+<a class="thumb" href="https://x.com/joshjrath/status/2135150711306629385" target="_blank" rel="noopener"><img src="thumbs/north-sea-rig.webp" width="540" height="304" alt="北海鑽油平台 的影片畫面，作者 @joshjrath" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>3D 場景與模擬</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#north-sea-rig" data-open="north-sea-rig" aria-haspopup="dialog">北海鑽油平台</a></h2>
+<p class="by"><a href="https://x.com/joshjrath/status/2135150711306629385" target="_blank" rel="noopener">@joshjrath</a></p>
+<pre id="p-north-sea-rig">做一個可以走動的 3D 場景：颶風中的北海鑽油平台，第一人稱，在瀏覽器執行。用 Three.js 和自己寫的著色器，不下載模型和貼圖。
+
+海
+- 多層長浪疊加，風暴最強時浪高約 18 公尺，浪峰變尖、破碎並噴出白沫，風把水沫拉成長條。
+- 浪打到平台的腳柱要濺起水花，偶爾有大浪沖上最下層甲板，水會從格柵流掉。
+
+平台
+- 四支腳柱、三層甲板、井架、起重機、直升機坪、救生艇、生活區、燃燒塔。
+- 鏽蝕、油漬、警示條紋、濕滑反光的鋼板。鐵鍊和吊鉤會被風吹動，整座平台輕微晃動。
+
+天氣
+- 雨依風向傾斜，鏡頭上有水珠。能見度隨風暴改變。
+- 閃電先亮再打雷，延遲依距離計算，閃光照亮雲層和海面。
+
+走動：鍵盤和滑鼠，可以爬樓梯，不會掉出欄杆。強風會把人推偏，走路聲依地面材質改變。
+
+控制面板
+1. 風暴強度，從平靜到颶風，浪、雨、風聲、晃動一起改變。
+2. 時間，從清晨到深夜，入夜後平台燈亮起。
+3. 閃電頻率，以及「現在打一道」按鈕。
+4. 鏡頭：走動、直升機環繞、海面仰望、井架頂端。
+
+聲音即時合成：風、浪、金屬呻吟、遠處警報。
+效能：中階筆電 50 FPS，不足時先降低海面細分和雨量。
+最後在平靜、中等、最強三種風暴下，各從四個鏡頭截圖檢查。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="north-sea-rig" aria-label="複製 北海鑽油平台 的提示詞"><span>複製</span></button></div>
 </div>
 </article>
 <article class="case" id="bike-around-nyc" style="--n:c-bike-around-nyc" data-m="Opus 5.6" data-c="遊戲" data-s="derived" data-t="1797893921870">
@@ -1383,6 +2357,35 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="blackout-district" aria-label="複製 BLACKOUT DISTRICT 的提示詞"><span>複製</span></button></div>
 </div>
 </article>
+<article class="case" id="hammer-vs-egg" style="--n:c-hammer-vs-egg" data-m="Opus 5.6" data-c="影片與動畫" data-s="rewritten" data-t="1797885069700">
+<a class="thumb" href="https://x.com/DaLucasGonzalez/status/2135110849840972190" target="_blank" rel="noopener"><img src="thumbs/hammer-vs-egg.webp" width="492" height="277" alt="鎚子撞雞蛋 的影片畫面，作者 @DaLucasGonzalez" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Opus 5.6</span><span>影片與動畫</span><time datetime="2026-12-22">2026/12/22</time></p>
+<h2><a class="open" href="#hammer-vs-egg" data-open="hammer-vs-egg" aria-haspopup="dialog">鎚子撞雞蛋</a></h2>
+<p class="by"><a href="https://x.com/DaLucasGonzalez/status/2135110849840972190" target="_blank" rel="noopener">@DaLucasGonzalez</a></p>
+<pre id="p-hammer-vs-egg">做一支 10 秒的寫實慢動作短片：一把鐵鎚用力敲在一顆生雞蛋上，結果碎掉的是鎚子，雞蛋完全沒事。用 Blender Python 製作，不使用任何影片素材。品質要好到讓專門做這行的人也佩服。
+
+畫面
+1. 0 到 2 秒：木桌上一顆雞蛋，立在小小的蛋杯裡，光線安靜。
+2. 2 到 4 秒：鎚子從右上方進入畫面，速度越來越慢。
+3. 4 到 8 秒：接觸的瞬間，裂痕從敲擊點往鎚頭蔓延，鎚頭裂成大小不一的碎塊往外飛，木柄震動後折斷。雞蛋只輕輕晃一下。
+4. 8 到 10 秒：碎片落在桌上，鏡頭推近毫髮無傷的蛋殼。
+
+真實感
+- 鎚頭斷面是粗糙的金屬顆粒，不是玻璃。碎片有重量，會彈跳、翻滾、刮傷桌面。
+- 蛋殼有細小毛孔和微微透光。
+- 微距鏡頭、淺景深、動態模糊，一盞側面柔光。
+
+工作方式，請嚴格照做
+- 做出來就算圖、放大檢查、找出現在最差的地方，修好，再重來一次。
+- 你覺得完成的時候，把它當成初稿。
+- 請一位沒看過過程的新代理，用挑剔專家的眼光批評，不要告訴它你花了多少力氣。依批評再完整做一輪。
+- 至少循環 5 次，每次留下前後對照圖和一句「這次改了什麼」。
+
+交付 1080p、60 FPS 的影片、專案檔，以及每輪對照圖。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="hammer-vs-egg" aria-label="複製 鎚子撞雞蛋 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
 <article class="case" id="shuto-edenfall" style="--n:c-shuto-edenfall" data-m="Astra 6.3" data-c="遊戲" data-s="rewritten" data-t="1797158174090">
 <a class="thumb" href="https://x.com/TokenGremlin/status/2132062028676112460" target="_blank" rel="noopener"><img src="thumbs/shuto-edenfall.webp" width="496" height="279" alt="SHUTO EDENFALL 的影片畫面，作者 @TokenGremlin" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
 <div class="main">
@@ -1410,6 +2413,36 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="shuto-edenfall" aria-label="複製 SHUTO EDENFALL 的提示詞"><span>複製</span></button></div>
 </div>
 </article>
+<article class="case" id="speedpaint-reverse" style="--n:c-speedpaint-reverse" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten" data-t="1797079658645">
+<a class="thumb" href="https://x.com/lkzxst/status/2131732711031402751" target="_blank" rel="noopener"><img src="thumbs/speedpaint-reverse.webp" width="882" height="496" alt="一張圖倒推繪畫過程 的影片畫面，作者 @lkzxst" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>影片與動畫</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#speedpaint-reverse" data-open="speedpaint-reverse" aria-haspopup="dialog">一張圖倒推繪畫過程</a></h2>
+<p class="by"><a href="https://x.com/lkzxst/status/2131732711031402751" target="_blank" rel="noopener">@lkzxst</a></p>
+<pre id="p-speedpaint-reverse">我會附上一張自己完成的插畫。請用程式把它反推成一支繪畫過程縮時影片。不要重新產生圖片，最後的畫面必須和我的原圖每個像素都一樣。
+
+規格：MP4、60 FPS、40 秒。畫布放在淺灰色的工作區中央，有淡淡陰影，像繪圖軟體的畫面。
+
+時間分配
+1. 0 到 6 秒，草稿：藍色鬆散的線條，先抓大形狀再抓細節。
+2. 6 到 18 秒，線稿：草稿淡到 25%，乾淨的線一筆一筆畫出，順序是臉、頭髮、身體、背景。
+3. 18 到 30 秒，底色：在線稿下面一區一區填色，像用筆刷塗的，邊緣偶爾超出再修掉。
+4. 30 到 38 秒，陰影和光：先大面積陰影，再補高光和小細節。
+5. 38 到 40 秒，停在完成圖。
+
+像真人的關鍵
+- 筆畫有快有慢，會停頓，偶爾畫錯再復原。
+- 鏡頭會拉近到 180% 到 230% 畫細節，每次停留 1.5 到 3 秒再退回來。
+- 畫布會旋轉，右轉約 15 度、左轉約 20 度。
+- 中途水平翻轉兩次，每次約半秒，像在檢查比例。
+- 所有鏡頭移動都要平滑，不可以跳動。
+
+做法：先把原圖拆成線稿、色塊、陰影、高光四層，依區域和方向產生筆刷路徑，再逐格合成。
+
+最後自動檢查：把最後一格和原圖相減，差異必須是零。同時抽 10 格確認沒有破圖或突然跳出的區塊。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="speedpaint-reverse" aria-label="複製 一張圖倒推繪畫過程 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
 <article class="case" id="afterlight" style="--n:c-afterlight" data-m="Astra 6.3" data-c="遊戲" data-s="derived" data-t="1797066332970">
 <a class="thumb" href="https://x.com/Dimillian/status/2131676819099361417" target="_blank" rel="noopener"><img src="thumbs/afterlight.webp" width="544" height="306" alt="Afterlight 的影片畫面，作者 @Dimillian" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
 <div class="main">
@@ -1427,6 +2460,104 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 效能：桌機 60 FPS，手機 30 FPS，提供三段畫質。
 順序：先用一個只有彩色方塊的房間驗證光照正確，再蓋場景，最後才加細節。每一步都截圖比對反彈光開和關的差別。</pre>
 <div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="afterlight" aria-label="複製 Afterlight 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="code-hand" style="--n:c-code-hand" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="rewritten" data-t="1797051824159">
+<a class="thumb" href="https://x.com/korodesign/status/2131615964735348974" target="_blank" rel="noopener"><img src="thumbs/code-hand.webp" width="580" height="326" alt="純程式碼的手 的影片畫面，作者 @korodesign" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>3D 場景與模擬</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#code-hand" data-open="code-hand" aria-haspopup="dialog">純程式碼的手</a></h2>
+<p class="by"><a href="https://x.com/korodesign/status/2131615964735348974" target="_blank" rel="noopener">@korodesign</a></p>
+<pre id="p-code-hand">我會附上一段自己手部動作的影片。請只用程式碼和 Three.js，做出一隻形狀、動作、質感都盡量接近影片的手。
+
+規則
+- 不可以把影片畫面或截圖當成貼圖，也不要下載現成模型。
+- 只做一隻基礎的手，做好之後再讓它動。不要每個鏡頭換一個模型，形狀不可以在途中變掉。
+
+第 1 步：觀察
+列出影片中手的比例：每根手指的長度比、指節位置、手掌厚度、拇指的角度，以及每個動作的時間點。
+
+第 2 步：結構
+先有骨頭，再有肌肉和肌腱的起伏，最後才是皮膚。手指彎曲時，指節內側要擠出肉、外側要繃緊，手背的肌腱要跟著浮起。
+
+第 3 步：皮膚細節，由大到小
+1. 關節摺痕和掌紋，有真的深度。
+2. 血管的隆起和顏色。
+3. 指紋、毛孔、細小凹凸。
+4. 手背細毛。
+5. 指甲：弧度、半月、甲緣下方、旁邊的皮膚。
+皮膚要有透光感，指尖和指縫偏紅。
+
+第 4 步：畫面
+黑色背景，電影感的側光加輪廓光，淺景深，鏡頭慢慢環繞。
+
+第 5 步：比對修正
+在相同時間點截圖，和影片並排看，先修輪廓，再修動作，最後才修質感。每輪只列三個最明顯的差異。至少五輪，並把每輪的比對圖留下來。
+
+交付一個可以播放、暫停、旋轉視角的網頁，另外提供「只看結構」的灰模檢視。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="code-hand" aria-label="複製 純程式碼的手 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="zillow-walkthrough" style="--n:c-zillow-walkthrough" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten" data-t="1797049404038">
+<a class="thumb" href="https://x.com/venturetwins/status/2131605814012154240" target="_blank" rel="noopener"><img src="thumbs/zillow-walkthrough.webp" width="423" height="238" alt="看屋影片自動做 的影片畫面，作者 @venturetwins" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>影片與動畫</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#zillow-walkthrough" data-open="zillow-walkthrough" aria-haspopup="dialog">看屋影片自動做</a></h2>
+<p class="by"><a href="https://x.com/venturetwins/status/2131605814012154240" target="_blank" rel="noopener">@venturetwins</a></p>
+<pre id="p-zillow-walkthrough">我會附上一間房子的照片、平面圖和基本資料。請做一支 60 秒的直式看屋影片，9:16，要有旁白。
+
+第 1 步：對資料
+把每張照片對到平面圖上的房間，寫下拍攝位置和方向。沒有照片的空間列出來，影片不要帶到，也不要自己編。
+
+第 2 步：重建空間
+- 依平面圖做 3D 房屋，尺寸以圖上的數字為準。
+- 牆面、地板、櫥櫃、家具的材質和顏色從照片比對。窗外景色也要跟照片一致。
+- 光線要像白天實際拍的，有直射陽光和室內反射光。
+
+第 3 步：先看像不像
+做完先不要拍。每個房間從照片同樣的角度截圖並排比較，挑出最假的地方：材質太平、邊緣太利、燈光太均勻、比例不對。修到分不太出來才往下做，至少兩輪。
+
+第 4 步：拍攝
+- 像真人拿著穩定器走路，高度約 150 公分，每個空間停 4 到 6 秒。
+- 路線：門口、客廳、廚房、主臥、戶外，不可以穿牆。
+
+第 5 步：旁白
+- 房仲的語氣，親切、不誇張，每句話都要對得上畫面和資料。
+- 不說「全區最好」這類沒有根據的話。加上字幕。
+
+片尾標示「3D 重建畫面，實際屋況以現場為準」。
+交付影片、旁白稿、照片對照圖，以及不確定的項目清單。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="zillow-walkthrough" aria-label="複製 看屋影片自動做 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="milky-way-cottage" style="--n:c-milky-way-cottage" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="rewritten" data-t="1797048770004">
+<a class="thumb" href="https://x.com/softpoo/status/2131603154680848591" target="_blank" rel="noopener"><img src="thumbs/milky-way-cottage.webp" width="554" height="312" alt="銀河下的小屋 的影片畫面，作者 @softpoo" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Astra 6.3</span><span>3D 場景與模擬</span><time datetime="2026-12-12">2026/12/12</time></p>
+<h2><a class="open" href="#milky-way-cottage" data-open="milky-way-cottage" aria-haspopup="dialog">銀河下的小屋</a></h2>
+<p class="by"><a href="https://x.com/softpoo/status/2131603154680848591" target="_blank" rel="noopener">@softpoo</a></p>
+<pre id="p-milky-way-cottage">用 Vite、TypeScript、Three.js 做一個即時的銀河縮時場景，60 FPS，不使用任何貼圖或照片，全部由程式產生。
+
+天空
+- 星星和銀河一起繞著天球北極轉，緯度 36 度。時間從 19:15 黃昏，經過午夜，到 05:05 黎明前。
+- 銀河由很多細小的星點雲組成，用多層旋轉過的雜訊疊出來。不要做成流體或大理石花紋。
+- 暗帶用前景塵埃吸光來做，越厚越黑，邊緣自然偏紅。
+- 帶內點綴少量玫瑰紅的星雲和冰藍的星團。
+- 亮星有柔和的核心，靠近地平線會閃爍。星芒固定在鏡頭上，不跟著天空轉。整晚出現兩顆流星。
+
+地面
+- 山坡上一棟石屋：石板屋頂、木門、銅燈、有窗簾的格子窗。
+- 下方是起霧的山谷，蜿蜒河流映著天空，後面是雪山。
+- 夜晚的故事：傍晚煙囪冒煙、窗戶亮燈，之後廚房、臥室、門燈一盞盞熄掉，深夜全暗，黎明前廚房又亮起。
+
+層次：鏡頭緩慢橫移，讓小屋、河流、山脈自然分開。左右近處放兩叢失焦的樹枝，隨風輕晃。
+
+光暈：半徑 0.86、門檻 0.46、強度 0.46。深夜的天空要低於門檻，不可以整片泛白。
+
+控制面板，可收合：時鐘和時段、時間拖桿、播放、速度、三種色調、銀河亮度、寬度、傾斜、塵埃、光暈強度。
+
+最後在黃昏、午夜、黎明各截一張圖檢查，並確認沒有任何錯誤訊息。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="milky-way-cottage" aria-label="複製 銀河下的小屋 的提示詞"><span>複製</span></button></div>
 </div>
 </article>
 <article class="case" id="forest-drive" style="--n:c-forest-drive" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten" data-t="1797033189682">
@@ -1732,14 +2863,867 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="linea-gt" aria-label="複製 Linea GT 的提示詞"><span>複製</span></button></div>
 </div>
 </article>
+<article class="case" id="kyoto-moss-garden" style="--n:c-kyoto-moss-garden" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="rewritten" data-t="1795658874817">
+<a class="thumb" href="https://x.com/KanaWorks_AI/status/2125773511738511621" target="_blank" rel="noopener"><img src="thumbs/kyoto-moss-garden.webp" width="532" height="299" alt="京都苔庭 的影片畫面，作者 @KanaWorks_AI" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>3D 場景與模擬</span><time datetime="2026-11-26">2026/11/26</time></p>
+<h2><a class="open" href="#kyoto-moss-garden" data-open="kyoto-moss-garden" aria-haspopup="dialog">京都苔庭</a></h2>
+<p class="by"><a href="https://x.com/KanaWorks_AI/status/2125773511738511621" target="_blank" rel="noopener">@KanaWorks_AI</a></p>
+<pre id="p-kyoto-moss-garden">用 Godot 4 做一座可以互動的京都夜間苔庭。玩家只有一個動作：在地上畫線。
+
+第一條線：石牆與橋
+- 把畫的線平滑化，每 0.24 公尺取一個點。
+- 在陸地上長出三層石牆。線跨過河面超過 1.2 公尺時，那一段自動變成拱橋，兩端各多伸出約半公尺。
+- 橋拱用拋物線，中間最高，石塊依曲線傾斜。
+
+第二條線：踏石
+- 沿線排出大小不一的踏石，最後點亮一座石燈籠。
+
+石頭的動作
+- 每塊依序升起，用彈簧動畫，衝過頭約兩成再回來，落下時微微壓扁。
+- 碰到水面會激起漣漪，橋墩會擋住水流，後方出現 V 形水紋。
+
+青苔：石頭停穩 0.3 秒後，從縫隙開始長，約 1.5 秒長滿。用 20 層半透明外殼做出絨毛厚度，朝上和背光的面長得比較多。
+
+水：256×256 的淺水模擬，在顯示卡上每秒算 120 次。水面要有角度反射、折射，越深顏色越濃，紅色先被吸收。
+
+光：紙門透出的暖光照在水面上，月光從樹間灑下，薄霧裡看得到光束。色調沉穩，不要過亮。
+
+呈現：錄一支 40 秒示範影片，依序展示線框、遮罩和完成畫面，用斜線擦過轉場。算圖 120 FPS，輸出 60 FPS。
+檢查：畫很短、很彎、來回交叉、沿著河岸的線各試一次，不可以有石頭漂浮或破面。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="kyoto-moss-garden" aria-label="複製 京都苔庭 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="paper-stack-house" style="--n:c-paper-stack-house" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived" data-t="1795264146640">
+<a class="thumb" href="https://x.com/KanaWorks_AI/status/2124117901766787244" target="_blank" rel="noopener"><img src="thumbs/paper-stack-house.webp" width="554" height="312" alt="34 層紙片屋 的影片畫面，作者 @KanaWorks_AI" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Neon</span><span>3D 場景與模擬</span><time datetime="2026-11-21">2026/11/21</time></p>
+<h2><a class="open" href="#paper-stack-house" data-open="paper-stack-house" aria-haspopup="dialog">34 層紙片屋</a></h2>
+<p class="by"><a href="https://x.com/KanaWorks_AI/status/2124117901766787244" target="_blank" rel="noopener">@KanaWorks_AI</a></p>
+<pre id="p-paper-stack-house">做一棟「紙片疊起來的日式小屋」，單一 HTML 檔，不用 3D 引擎，也不載入圖片。所有圖案都用 SVG 或 Canvas 程式碼畫。
+
+原理：把房子像蛋糕一樣橫切成 34 層，每層是一張俯視圖，用 CSS 3D 依高度疊起來，每層間隔幾個像素，從斜上方看就是一棟有厚度的房子。
+
+34 層的安排
+- 1 到 4 層：草地、石板路、鯉魚池、竹籬、地基。
+- 5 到 18 層：牆壁和室內。每一層都要畫出該高度的切面，例如桌腳在下、桌面在上。房間有榻榻米和室、廚房、玄關，外面有緣廊。
+- 19 到 22 層：窗戶上緣、櫃子頂、吊燈。
+- 23 到 34 層：屋頂、煙囪、瓦片。
+
+互動
+1. 拖曳可以旋轉和傾斜，角度有限制，不要看到側面穿幫。
+2. 往上拖屋頂，屋頂整組升起並慢慢淡出，露出室內。
+3. 點房間，鏡頭靠近，出現一句關於這個家的小故事。
+4. 一個「攤開」滑桿，把 34 層拉開，看清楚每一張紙。
+5. 白天和夜晚切換，晚上窗戶透出暖光。
+
+風格：帶像素感的紙模型，每層有細微陰影，背景用單一的粉紅色，旁邊有一棵楓樹。
+聲音：翻紙聲、開屋頂的輕響、隱約的廚房聲，用程式合成。
+開場動畫：34 層依序從空中落下疊好，4 秒內完成。
+檢查：旋轉時不可閃爍，手機上要順，檔案控制在 100 KB 以內。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="paper-stack-house" aria-label="複製 34 層紙片屋 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="turn-based-fantasy" style="--n:c-turn-based-fantasy" data-m="Fable 5.2" data-c="遊戲" data-s="derived" data-t="1795082427081">
+<a class="thumb" href="https://x.com/MengTo/status/2123355714693521766" target="_blank" rel="noopener"><img src="thumbs/turn-based-fantasy.webp" width="544" height="306" alt="回合制奇幻冒險 的影片畫面，作者 @MengTo" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>遊戲</span><time datetime="2026-11-19">2026/11/19</time></p>
+<h2><a class="open" href="#turn-based-fantasy" data-open="turn-based-fantasy" aria-haspopup="dialog">回合制奇幻冒險</a></h2>
+<p class="by"><a href="https://x.com/MengTo/status/2123355714693521766" target="_blank" rel="noopener">@MengTo</a></p>
+<pre id="p-turn-based-fantasy">做一款 Three.js 回合制奇幻冒險遊戲。請照下面的順序做，不要一開始就寫程式。
+
+第 1 步：先畫目標
+產生一張「遊戲完成後的截圖」，包含場景、角色、敵人、血條、行動順序和招式選單。這張圖就是之後的評分標準。
+
+第 2 步：準備角色
+為 3 位主角和 4 種敵人各畫一張正面全身圖，風格一致，再轉成 3D 模型並綁骨架。沒有轉模工具時，用程式做低面數版本代替。
+
+第 3 步：做出可以玩的一場戰鬥
+- 依速度決定行動順序，畫面上方顯示接下來 6 個行動。
+- 每位角色有普通攻擊、兩個技能和一個大招，屬性有相剋。
+- 出招時按對時機可以加傷害，防守時按對時機可以減傷。
+- 鏡頭依招式切換：起手拉近，命中時震動，大招有專屬運鏡。
+
+第 4 步：打分數再改
+每一輪截 6 張圖，交給一個沒看過過程的新代理，和目標圖並排比較，依構圖、光線、材質、角色、介面各給 1 到 10 分，並列出最差的三項。只修那三項，再送下一位新代理。至少做 10 輪，把每輪分數記在表格裡。
+
+風格要求：不要像樣板，更像動作角色扮演遊戲。光線有主次，場景有前中後三層。
+最後把整場戰鬥從頭打到尾，確認勝利、失敗、重來都正常。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="turn-based-fantasy" aria-label="複製 回合制奇幻冒險 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="dockyard-squad" style="--n:c-dockyard-squad" data-m="Gemini 4" data-c="遊戲" data-s="derived" data-t="1794880628190">
+<a class="thumb" href="https://x.com/vamsibatchuk/status/2122509308797579477" target="_blank" rel="noopener"><img src="thumbs/dockyard-squad.webp" width="523" height="294" alt="船塢小隊 的影片畫面，作者 @vamsibatchuk" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>遊戲</span><time datetime="2026-11-17">2026/11/17</time></p>
+<h2><a class="open" href="#dockyard-squad" data-open="dockyard-squad" aria-haspopup="dialog">船塢小隊</a></h2>
+<p class="by"><a href="https://x.com/vamsibatchuk/status/2122509308797579477" target="_blank" rel="noopener">@vamsibatchuk</a></p>
+<pre id="p-dockyard-squad">做一款瀏覽器裡的戰術小隊射擊遊戲，場景是夜晚的貨櫃碼頭。模型、貼圖、聲音全部由程式產生，不下載任何素材。
+
+分工方式
+- 你當總監，先寫一份規格：美術方向、尺寸單位、檔案結構、各模組怎麼溝通。
+- 再把工作分給不同代理：場景、武器、角色動作、敵人行為、光影、聲音、介面、關卡。每人只能改自己的檔案。
+- 每完成一項，由沒參與製作的評審看畫面打分數。評審拿兩張圖盲選，只回答哪張比較好、為什麼。新版沒贏就退回去改。
+
+遊戲內容
+1. 一個任務，約 12 分鐘：潛入碼頭、關閉三處警報、護送貨車離開。
+2. 玩家加上兩名隊友，可以下三種指令：跟上、守住、一起破門。
+3. 敵人會找掩體、包抄、呼叫支援，聽到聲音會先去查看。
+4. 三把武器，後座力、裝彈、瞄準都有各自的手感。
+5. 有安靜通關和正面突破兩種打法。
+
+畫面：濕地面反射、探照燈光束、槍口火光照亮周圍、煙霧會擋視線。
+手感：命中有明確的聲音和畫面回饋，受傷方向看得出來。畫面不要出現血腥。
+技術：Three.js 或 WebGPU，中階筆電 60 FPS，載入 10 秒內。
+每天結束前把整個任務自動跑一遍，錄下影片，列出最不像正式遊戲的 5 個地方，隔天先修這些。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="dockyard-squad" aria-label="複製 船塢小隊 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="marigold" style="--n:c-marigold" data-m="Gemini 4" data-c="遊戲" data-s="derived" data-t="1794822324243">
+<a class="thumb" href="https://x.com/chetaslua/status/2122264764319666388" target="_blank" rel="noopener"><img src="thumbs/marigold.webp" width="544" height="306" alt="Marigold 的影片畫面，作者 @chetaslua" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>遊戲</span><time datetime="2026-11-16">2026/11/16</time></p>
+<h2><a class="open" href="#marigold" data-open="marigold" aria-haspopup="dialog">Marigold</a></h2>
+<p class="by"><a href="https://x.com/chetaslua/status/2122264764319666388" target="_blank" rel="noopener">@chetaslua</a></p>
+<pre id="p-marigold">做一款小船送貨的航海遊戲，單一 HTML 檔，只用 Canvas 2D，不用任何 3D 引擎。立體感全部靠「疊圖」做出來。
+
+疊圖做法
+- 每個物件是 16 到 40 張由下到上的水平切片，每張都是小像素圖，由程式碼產生。
+- 畫的時候每張往上移 1 像素再疊上去，全部一起旋轉，就會有立體感。
+- 事先把每個物件的 64 個角度算好存起來，遊戲中直接貼圖，保持流暢。
+
+物件：主角的小帆船、漁船、燈塔、碼頭、房屋、椰子樹、礁石、浮標、鯨魚。
+
+海面
+- 深淺兩層波紋往不同方向移動，淺水處顏色較亮。
+- 船尾有 V 形浪花，靠近礁石有白沫。
+
+玩法
+1. 開船有慣性，帆的角度要配合風向，右上角有風向旗。
+2. 五座小島，在碼頭接貨，送到另一座島，路上避開礁石和暴風。
+3. 賺到的錢可以升級船帆、船艙、船燈。
+4. 每天有早晨、黃昏、夜晚，晚上靠燈塔認路。
+
+風格：明亮的水彩色盤，像桌上的模型玩具。整體不超過 32 種顏色。
+聲音：海浪、海鷗、木頭吱嘎聲和一段手風琴旋律，全部即時合成。
+操作：鍵盤、滑鼠和觸控都要能玩，進度自動存檔。
+檢查：船轉一圈時切片不可錯位或閃爍，物件前後遮擋要正確。50 個物件同時出現時維持 60 FPS。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="marigold" aria-label="複製 Marigold 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="roverkit" style="--n:c-roverkit" data-m="Fable 5.2" data-c="教學與解說" data-s="derived" data-t="1794589003786">
+<a class="thumb" href="https://x.com/DilumSanjaya/status/2121286147393651085" target="_blank" rel="noopener"><img src="thumbs/roverkit.webp" width="554" height="312" alt="RoverKit 機器車教室 的影片畫面，作者 @DilumSanjaya" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>教學與解說</span><time datetime="2026-11-14">2026/11/14</time></p>
+<h2><a class="open" href="#roverkit" data-open="roverkit" aria-haspopup="dialog">RoverKit 機器車教室</a></h2>
+<p class="by"><a href="https://x.com/DilumSanjaya/status/2121286147393651085" target="_blank" rel="noopener">@DilumSanjaya</a></p>
+<pre id="p-roverkit">做一個網頁 App「機器車教室」，教完全沒經驗的人組一台循跡避障小車，並看懂它的程式。支援 Arduino Uno 和 ESP32 兩種控制板，開頭選一種。
+
+四個部分共用同一台 3D 小車
+1. 組裝：10 到 14 步，每步一個動作。零件從旁邊飛到定位，可以旋轉、放大、退回上一步。
+2. 接線：依腳位畫出每條線，點線會顯示「從哪裡到哪裡、為什麼」。接錯時說明會發生什麼事，不是只顯示錯誤。
+3. 程式：左邊是程式碼，右邊是小車。點任何一行，用白話說明，並讓小車示範那一行的效果。
+4. 模擬場：自己放牆壁、障礙物和地上的黑線，按開始看小車怎麼跑。感測器的範圍要畫出來。
+
+零件：車架、兩顆減速馬達、馬達驅動板、超音波感測器、兩個紅外線感測器、電池盒。附數量和替代品說明，不寫價格。
+
+教學原則
+- 每一步只講一件新的事，新名詞第一次出現就解釋。
+- 每部分結束有一個小挑戰，例如「讓它在離牆 15 公分時停下」。
+- 進度存在瀏覽器裡，可以下載完整程式。
+
+正確性：接線表只寫一份資料，組裝圖、程式碼的腳位、模擬器都讀同一份，避免對不上。每個腳位要查官方文件確認，不確定的標出來。電池和馬達的部分加安全提醒。
+
+技術：TypeScript、Three.js，手機可用。
+最後請依照你自己寫的步驟從頭走一遍，列出新手會卡住的 3 個地方並改掉。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="roverkit" aria-label="複製 RoverKit 機器車教室 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="dino-canyon" style="--n:c-dino-canyon" data-m="Gemini 4" data-c="遊戲" data-s="derived" data-t="1794586322651">
+<a class="thumb" href="https://x.com/Google/status/2121274901898170752" target="_blank" rel="noopener"><img src="thumbs/dino-canyon.webp" width="544" height="306" alt="小恐龍 3D 峽谷跑酷 的影片畫面，作者 @Google" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>遊戲</span><time datetime="2026-11-14">2026/11/14</time></p>
+<h2><a class="open" href="#dino-canyon" data-open="dino-canyon" aria-haspopup="dialog">小恐龍 3D 峽谷跑酷</a></h2>
+<p class="by"><a href="https://x.com/Google/status/2121274901898170752" target="_blank" rel="noopener">@Google</a></p>
+<pre id="p-dino-canyon">做一款 3D 沙漠跑酷遊戲，靈感來自瀏覽器斷線時的小恐龍，但角色請重新設計，不要沿用原本的圖樣。
+
+製作順序
+1. 先畫 3 張概念圖：主角正面、側面，以及峽谷場景。確認風格後再往下做。
+2. 用 Blender Python 依概念圖做出低面數恐龍，綁骨架，做出跑、跳、滑鏟、空中踢、跌倒五個動作，匯出 glTF。
+3. 用 Three.js 做遊戲。
+
+玩法
+- 三條跑道，左右切換，上鍵跳，下鍵滑鏟。跳起後再按下鍵是空中踢，可以踢碎仙人掌加分。
+- 障礙物：單株和成排的仙人掌、低空飛過的翼龍、落石、斷橋。任何時候都要留一條能過的路。
+- 每 20 秒加速一次，最高到起始速度的 2.2 倍。
+- 分數是距離加上踢碎的數量，連續踢碎有倍率。
+
+場景
+- 橘紅色峽谷，岩層有橫向紋理，遠處有拱門和孤峰。
+- 每跑 60 秒走完一次白天、黃昏、夜晚，夜裡有星空和營火。
+- 路邊有風滾草、揚塵、熱氣晃動。
+
+手感：起跳有 0.1 秒的預先輸入，落地會壓扁一下，速度快時視野變寬，撞到時畫面停 0.08 秒。
+聲音即時合成：腳步、踢擊、風聲，節拍隨速度變快。
+手機支援滑動操作，最高分存在瀏覽器裡。
+最後自動跑 100 次隨機關卡，確認沒有出現過不去的障礙組合。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="dino-canyon" aria-label="複製 小恐龍 3D 峽谷跑酷 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="fifty-cars" style="--n:c-fifty-cars" data-m="Fable 5.2" data-c="3D 場景與模擬" data-s="derived" data-t="1794448151211">
+<a class="thumb" href="https://x.com/imjustnewatai/status/2120695368874631226" target="_blank" rel="noopener"><img src="thumbs/fifty-cars.webp" width="544" height="306" alt="50 輛車自己學開車 的影片畫面，作者 @imjustnewatai" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>3D 場景與模擬</span><time datetime="2026-11-12">2026/11/12</time></p>
+<h2><a class="open" href="#fifty-cars" data-open="fifty-cars" aria-haspopup="dialog">50 輛車自己學開車</a></h2>
+<p class="by"><a href="https://x.com/imjustnewatai/status/2120695368874631226" target="_blank" rel="noopener">@imjustnewatai</a></p>
+<pre id="p-fifty-cars">做一個網頁模擬：50 輛車在同一條賽道上，從完全不會開，到能順利跑完一圈。不要寫死任何駕駛規則，讓它們自己學會。
+
+賽道：俯視角度，一條封閉賽道，有長直線、髮夾彎、S 彎和一處窄道。路面、路緣、草地要分得清楚。
+
+每輛車
+- 7 條感測線量到路邊的距離，再加上目前車速，共 8 個輸入。
+- 小型神經網路，一層 10 個節點，輸出方向盤和油門。
+- 用簡化的車輛物理，太快過彎會打滑，撞到路邊就淘汰。
+
+學習方式：神經演化
+1. 第一代權重全部隨機。
+2. 分數等於沿著賽道中線前進的距離，跑完一圈後改比時間。倒著開不給分。
+3. 留下最好的 5 輛，其餘由它們交配和突變產生。每代保留一輛完全不變的冠軍。
+4. 30 秒沒有進展就提早結束這一代。
+
+畫面
+- 目前第一名高亮，並畫出它的感測線。
+- 側欄顯示代數、存活數、最佳距離的折線圖，以及冠軍的神經網路，訊號強弱用顏色表示。
+- 可以加速 1、5、20 倍，或只看冠軍跑。
+- 按鈕：換一條隨機賽道，看學到的能力能不能用在新賽道。
+
+技術：Canvas 2D 或 Three.js，模擬固定時間步長，和畫面更新分開。隨機種子可以指定，方便重現。
+驗收：用三個不同種子各跑一次，記錄第幾代有車跑完一圈。跑不完就調整計分方式，不能偷偷加駕駛規則。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="fifty-cars" aria-label="複製 50 輛車自己學開車 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="beauty-short" style="--n:c-beauty-short" data-m="Fable 5.2" data-c="影片與動畫" data-s="rewritten" data-t="1794375144127">
+<a class="thumb" href="https://x.com/thomaszhou_/status/2120389154970509666" target="_blank" rel="noopener"><img src="thumbs/beauty-short.webp" width="506" height="285" alt="《美》 的影片畫面，作者 @thomaszhou_" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>影片與動畫</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#beauty-short" data-open="beauty-short" aria-haspopup="dialog">《美》</a></h2>
+<p class="by"><a href="https://x.com/thomaszhou_/status/2120389154970509666" target="_blank" rel="noopener">@thomaszhou_</a></p>
+<pre id="p-beauty-short">請製作一段影片短片，命題：美。
+
+以下是我希望你遵守的條件，角度由你決定。
+
+內容
+- 先提出三個切入角度，各寫一句，選最不老套的那個。不要夕陽加勵志金句。
+- 用一到兩個真實的科學現象來回答，例如鳥群只靠三條規則就能一起飛，或兩種物質擴散速度不同就能長出斑點和條紋。
+- 片中的畫面要真的用那些規則算出來，不是畫得像而已。鳥群用上萬個個體模擬，花紋用反應擴散方程式。
+
+結構，約 110 秒
+1. 開場黑畫面，一句話慢慢打出來，留一個問題。
+2. 第一個現象：先讓觀眾看到壯觀的結果，再揭露規則有多簡單。
+3. 第二個現象：同一條方程式，只改一個參數，圖案就從斑點變成條紋。
+4. 把兩個現象連起來，回答開頭的問題。最後留 5 秒安靜。
+
+畫面：寬銀幕比例，字幕放在下方黑邊，一次一句，每句不超過 14 個字。顏色取自自然，黃昏的橘和藍。
+聲音：配樂和音效全部用程式合成，密度跟著畫面裡的個體數量變化。
+
+製作：Python 或 WebGL 逐格輸出，1080p、30 FPS，不使用任何外部素材。
+完成後把影片當成第一次看的觀眾重看一遍，寫下哪 10 秒最無聊，重做那一段，再交付影片和程式碼。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="beauty-short" aria-label="複製 《美》 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="training-symphony" style="--n:c-training-symphony" data-m="Fable 5.2" data-c="影片與動畫" data-s="derived" data-t="1794373906667">
+<a class="thumb" href="https://x.com/imjustnewatai/status/2120383964686729410" target="_blank" rel="noopener"><img src="thumbs/training-symphony.webp" width="544" height="306" alt="像訓練模型的交響曲 的影片畫面，作者 @imjustnewatai" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>影片與動畫</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#training-symphony" data-open="training-symphony" aria-haspopup="dialog">像訓練模型的交響曲</a></h2>
+<p class="by"><a href="https://x.com/imjustnewatai/status/2120383964686729410" target="_blank" rel="noopener">@imjustnewatai</a></p>
+<pre id="p-training-symphony">寫一首「像訓練模型」的管弦樂曲，並做成視覺化影片。概念：樂團從沒聽過這首曲子，一開始每個音都是隨機的，經過一輪一輪學習，最後演奏出完整的音樂。
+
+音樂
+1. 先寫好一段 16 小節的目標旋律，含和聲、低音和節奏，共 5 個聲部。
+2. 第 0 輪每個音的音高、時間、力度都是隨機。之後每一輪往目標靠近。
+3. 不同元素在不同時間學會：先是調性，再來節拍、和聲、旋律，最後才是強弱表情。聽的人要能分辨「現在學會了什麼」。
+4. 靠近的方式要真的計算：定義誤差值，用梯度下降更新，不要用淡入淡出假裝。
+5. 第 7 輪之後，讓樂團演奏一段沒教過的變奏，證明它學到的是規則。
+
+長度約 2 分 30 秒。音色用程式合成弦樂、木管、銅管、定音鼓，加上音樂廳殘響。
+
+畫面
+- 橫軸是時間，縱軸是音高，每個音是一個發光的點，顏色代表聲部。
+- 目標位置用很淡的外框表示，點會慢慢移進框裡。
+- 金色播放線掃過時，碰到的點發亮。
+- 左上顯示第幾輪和一句說明，右上顯示誤差值，右下是五項學習進度條，左下是誤差曲線。
+- 深藍底色，畫面乾淨，字體優雅。
+
+製作：Python 算音訊和畫面，同一份音符資料驅動兩者，確保對得準。輸出 1080p、60 FPS。
+驗收：分別聽第 0、2、4、7 輪，寫下各輪聽得出來的差別。聽不出差別就調整學習順序。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="training-symphony" aria-label="複製 像訓練模型的交響曲 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="yonkers-mech" style="--n:c-yonkers-mech" data-m="Gemini 4" data-c="影片與動畫" data-s="rewritten" data-t="1794344101223">
+<a class="thumb" href="https://x.com/simonw/status/2120258951594037732" target="_blank" rel="noopener"><img src="thumbs/yonkers-mech.webp" width="516" height="290" alt="揚克斯變成巨大機甲 的影片畫面，作者 @simonw" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>影片與動畫</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#yonkers-mech" data-open="yonkers-mech" aria-haspopup="dialog">揚克斯變成巨大機甲</a></h2>
+<p class="by"><a href="https://x.com/simonw/status/2120258951594037732" target="_blank" rel="noopener">@simonw</a></p>
+<pre id="p-yonkers-mech">用 Three.js 做一段 60 秒的動畫：〔揚克斯市〕整座城市站起來，變成巨大機甲，一路踩過〔曼哈頓、皇后區、布魯克林〕。地形和街道請用 OpenStreetMap 資料。
+
+資料
+- 事先下載範圍內的道路、河岸、公園和建築輪廓，簡化後和網頁放在一起，播放時不要即時抓取。
+- 建築沒有高度時，依樓層數或用途估計。
+- 畫面角落保留 OpenStreetMap 的來源標示。
+
+分鏡
+1. 0 到 8 秒：平靜的空拍，城市名稱浮現，地面開始震動。
+2. 8 到 24 秒：站起來。街區沿著真實道路裂開，先撐起一隻手，再單膝跪地，最後挺直。這段要最帥，動作有重量，中間停一拍。
+3. 24 到 50 秒：跨過河，依序踩過三個區。每一步都有震波、煙塵，附近建築跟著跳一下。
+4. 50 到 60 秒：走到海邊，轉身，夕陽打在背上。
+
+機甲
+- 身體由該市真正的街區組成，胸口和肩膀看得出街道格局，關節處露出管線和地鐵隧道。
+- 腳步用反向運動學，踩到地面不可以滑動。
+- 比例驚人，但不要畫出人物受傷。
+
+控制：播放、暫停、拖動時間軸，標出各段名稱。鏡頭可以選導演模式、跟拍、俯瞰、自由視角。
+任何時間點都由時間值算出，拖動時畫面要正確。
+聲音：低沉腳步、金屬摩擦和遠處警報，即時合成。
+最後在每個段落截圖，檢查腳有沒有離地滑步、街區有沒有破洞。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="yonkers-mech" aria-label="複製 揚克斯變成巨大機甲 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="train-cab" style="--n:c-train-cab" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived" data-t="1794329767643">
+<a class="thumb" href="https://x.com/emollick/status/2120198832202125322" target="_blank" rel="noopener"><img src="thumbs/train-cab.webp" width="252" height="142" alt="電車駕駛座 的影片畫面，作者 @emollick" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>3D 場景與模擬</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#train-cab" data-open="train-cab" aria-haspopup="dialog">電車駕駛座</a></h2>
+<p class="by"><a href="https://x.com/emollick/status/2120198832202125322" target="_blank" rel="noopener">@emollick</a></p>
+<pre id="p-train-cab">我會附上一段影片：從電車駕駛座往前看，列車沿軌道行駛。請用 Three.js 把它重做成可以在瀏覽器即時播放的 3D 場景。不可以把原影片或截圖貼進場景裡。
+
+第 1 步：看懂影片
+每 0.5 秒取一格，寫成分析表：
+- 鏡頭高度、角度、視野，地平線的位置。
+- 軌道的彎曲方向和坡度，估計行駛速度。
+- 兩旁物件和出現時間：電線桿、架空線、月台、房屋、樹、平交道、號誌。
+- 光線方向、天氣、整體色調。
+
+第 2 步：做場景
+- 軌道用一條曲線定義，鏡頭沿曲線移動，輕微搖晃。
+- 鐵軌、枕木、碎石、電線桿都用程式產生並重複使用。
+- 駕駛座窗框、雨刷和玻璃反光放在最前面，做出坐在車內的感覺。
+- 依分析表的時間點，把物件放在正確位置。
+
+第 3 步：對照
+在相同秒數各截一格，左右並排，檢查：地平線差幾個像素、軌道消失點有沒有對上、電線桿經過的節奏是否一致、色調像不像。列出最不像的三項，修完再比一次，至少三輪。
+
+交付
+1. 可以播放、暫停、拖動時間的網頁。
+2. 並排比較頁，左邊由我自己選影片檔，右邊是你的版本，兩邊同步播放。
+3. 分析表和每輪對照的截圖。
+另外加一個自由駕駛模式，讓我控制速度，軌道自動往前延伸。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="train-cab" aria-label="複製 電車駕駛座 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="quiet-elevation" style="--n:c-quiet-elevation" data-m="Gemini 4" data-c="遊戲" data-s="derived" data-t="1794328984614">
+<a class="thumb" href="https://x.com/chanelluuh/status/2120195547940397494" target="_blank" rel="noopener"><img src="thumbs/quiet-elevation.webp" width="554" height="312" alt="Quiet Elevation 的影片畫面，作者 @chanelluuh" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>遊戲</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#quiet-elevation" data-open="quiet-elevation" aria-haspopup="dialog">Quiet Elevation</a></h2>
+<p class="by"><a href="https://x.com/chanelluuh/status/2120195547940397494" target="_blank" rel="noopener">@chanelluuh</a></p>
+<pre id="p-quiet-elevation">做一款約 10 分鐘的水彩解謎遊戲，單一網頁。故事：一位母親沿著孩子留下的痕跡，從冬天走到春天。全程沒有對白，只在找到信物時出現一句短文。
+
+核心規則
+- 世界一開始是白紙。主角走到哪裡，周圍的景物才被顏料染出來。
+- 停在同一個地方太久，顏色會變深、暈開，最後往下滴。這是解謎的方法，不是懲罰。
+
+水彩效果
+- 邊緣要有深色水痕，顏料依紙張紋理擴散，兩色相遇時互相滲透。
+- 用低解析度的流體模擬加上紙紋貼圖完成，不要只是模糊濾鏡。
+
+關卡：五處遺跡，各有一件信物和一個謎題
+1. 斷橋：停留讓顏料滴下，填滿缺口。
+2. 水鐘：依序染色，讓水流轉向。
+3. 回音石：依照音符走位。
+4. 倒影池：在水面上畫出缺少的一半。
+5. 雪中的門：把前四種方法連起來用。
+
+色調從冬天的藍灰，慢慢加入黃、綠，最後是滿開的花。結尾讓玩家看到自己走過的整條路是一幅完整的畫，可以存成圖片。
+
+聲音全部即時合成：鋼琴單音跟著腳步，染色範圍越大和聲越厚。
+操作只有移動，滑鼠點擊或手指拖曳都行。沒有失敗，卡住 60 秒後，風會輕輕指出方向。
+最後請一位沒看過說明的人從頭玩到尾，記下停頓超過一分鐘的地方並修改。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="quiet-elevation" aria-label="複製 Quiet Elevation 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="eiffel-construction" style="--n:c-eiffel-construction" data-m="Gemini 4" data-c="教學與解說" data-s="rewritten" data-t="1794327526170">
+<a class="thumb" href="https://x.com/choblin29/status/2120189430782734608" target="_blank" rel="noopener"><span class="nopic">這件不放縮圖</span><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>教學與解說</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#eiffel-construction" data-open="eiffel-construction" aria-haspopup="dialog">看懂鐵塔怎麼蓋</a></h2>
+<p class="by"><a href="https://x.com/choblin29/status/2120189430782734608" target="_blank" rel="noopener">@choblin29</a></p>
+<pre id="p-eiffel-construction">我會附上一個資料夾，裡面有〔艾菲爾鐵塔〕的歷史圖紙和施工照片。請在瀏覽器做出完整、準確的 3D 模型，並用動畫一塊一塊重現施工過程。
+
+第 1 步：整理資料
+- 看過每一張圖，寫下是哪個面、哪一段高度、比例尺，並判斷哪些現在就用得上，哪些之後補細節用。
+- 一張圖裡有多個視圖時，切成單獨的檔案。
+- 先弄清楚各視圖之間的關係，再把它們擺進同一個 3D 空間對齊，正面、側面、平面要對得起來。
+
+第 2 步：建模
+- 從四個基座開始，往上依序做斜柱、桁架、三層平台到塔頂。
+- 對稱的構件用同一份資料產生。每根構件記錄編號、位置、屬於哪個施工階段、依據哪張圖。
+
+第 3 步：反覆疊圖檢查，成敗就在這裡
+把模型從同樣角度投影，疊在原圖上，用眼睛和程式各檢查一次。偏差超過 1% 就修正。每一段都要通過才能做下一段。
+
+第 4 步：施工動畫
+- 依照片日期排順序，構件從地面吊起再定位，鷹架和起重機跟著出現。
+- 時間軸標出日期和高度，停在某一天可以看當時的照片。
+
+介面：淺色、極簡。基本的檢視功能：旋轉、剖面、圖層、量測，以及一個指令列，輸入指令可以移動參考圖的位置。
+
+交付網頁、構件資料表、每段的疊圖比對，以及一份「不確定清單」，寫明哪些地方是推測的。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="eiffel-construction" aria-label="複製 看懂鐵塔怎麼蓋 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="aftertype" style="--n:c-aftertype" data-m="Gemini 4" data-c="網站與工具" data-s="derived" data-t="1794326809849">
+<a class="thumb" href="https://x.com/kimmonismus/status/2120186426314903886" target="_blank" rel="noopener"><img src="thumbs/aftertype.webp" width="532" height="299" alt="Aftertype 海報編輯器 的影片畫面，作者 @kimmonismus" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>網站與工具</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#aftertype" data-open="aftertype" aria-haspopup="dialog">Aftertype 海報編輯器</a></h2>
+<p class="by"><a href="https://x.com/kimmonismus/status/2120186426314903886" target="_blank" rel="noopener">@kimmonismus</a></p>
+<pre id="p-aftertype">做一個字體海報編輯器，在瀏覽器執行，資料都留在自己電腦裡。目標是真的能完成一張海報並拿去印。
+
+畫布與圖層
+- 尺寸：A3 直式、方形、手機限時動態，可以自訂。
+- 圖層類型：文字、幾何圖形、漸層底、顆粒雜訊。
+- 可以拖曳、縮放、旋轉、改順序、鎖定、隱藏、複製。對齊時出現輔助線。
+
+文字
+- 字體、粗細、字距、行高、對齊、直排和橫排。支援繁體中文，標點位置要正確。
+- 效果：沿曲線排列、拉伸、切片錯位、外框、重複疊影。每種效果的數值都可以調。
+
+風格：提供 6 張原創範本，從極簡到瑞士風格，點了就能改。另有一個「換個排法」按鈕，保留文字，只重新安排版面。
+
+復原，最容易出錯，請特別注意
+- 一次拖曳只算一步，連續打字停頓半秒才算一步。
+- 至少 100 步，可以重做，快捷鍵要正確。
+
+匯出
+- SVG 和 PNG，PNG 可選 1、2、4 倍。
+- 匯出結果要和畫布完全一致，文字位置不可偏移。SVG 提供把文字轉成外框的選項。
+
+其他：每 5 秒自動存檔，可以下載和載入專案檔。
+驗收，請寫成自動測試
+1. 六張範本各匯出一次 PNG 和 SVG，和畫布截圖比對，差異要低於 1%。
+2. 隨機操作 50 步，全部復原，畫布要和一開始相同。
+沒通過就繼續修，不要只回報「應該可以」。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="aftertype" aria-label="複製 Aftertype 海報編輯器 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="paper-weather" style="--n:c-paper-weather" data-m="Gemini 4" data-c="網站與工具" data-s="derived" data-t="1794326801184">
+<a class="thumb" href="https://x.com/kimmonismus/status/2120186389971243141" target="_blank" rel="noopener"><img src="thumbs/paper-weather.webp" width="485" height="273" alt="Paper Weather 立體書城市 的影片畫面，作者 @kimmonismus" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>網站與工具</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#paper-weather" data-open="paper-weather" aria-haspopup="dialog">Paper Weather 立體書城市</a></h2>
+<p class="by"><a href="https://x.com/kimmonismus/status/2120186389971243141" target="_blank" rel="noopener">@kimmonismus</a></p>
+<pre id="p-paper-weather">做一個網頁雜誌《紙上天氣》，形式是一本攤在桌上的立體書。翻頁時，紙做的城市會從書中站起來。
+
+立體書機關
+- 每個跨頁是真的 3D：紙片以書脊為軸，書頁打開 0 到 180 度時，建築跟著從平躺變成直立，合起時收回去。
+- 至少用三種機關：平行摺、V 形摺、拉條。紙片不可以互相穿過。
+- 紙張有厚度、白色切邊、細微紋理，影子落在頁面上。
+
+內容，共 5 個跨頁
+1. 封面和目錄。
+2. 晴天的早市。
+3. 午後雷雨的車站，拉條可以控制雨勢。
+4. 起霧的河岸，要用滑鼠撥開霧。
+5. 下雪的夜晚，窗戶一扇扇亮起。
+每頁有一篇 80 到 120 字的短文，文字是原創的，排版像真的雜誌：大標、內文分欄、頁碼、圖說。
+
+印刷品商店：最後一頁可以選一張城市海報，換尺寸和紙張，加進購物袋，數量和小計會更新。只做到購物袋，不要做付款，並標明是展示。
+
+操作：拖曳頁角翻頁，也可以按方向鍵。翻到一半放手，會依位置翻過去或回來。
+聲音：翻紙聲和各頁的環境聲，預設靜音。
+
+請分三輪做：先讓所有功能正確，再把平面改成真正的立體結構，最後調整翻頁手感和每頁構圖。每輪結束截圖自評，寫下還有哪裡像普通網頁，下一輪先改那裡。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="paper-weather" aria-label="複製 Paper Weather 立體書城市 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="vela-teardown" style="--n:c-vela-teardown" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived" data-t="1794326792817">
+<a class="thumb" href="https://x.com/kimmonismus/status/2120186354877522431" target="_blank" rel="noopener"><img src="thumbs/vela-teardown.webp" width="484" height="272" alt="VELA 產品拆解 的影片畫面，作者 @kimmonismus" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>3D 場景與模擬</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#vela-teardown" data-open="vela-teardown" aria-haspopup="dialog">VELA 產品拆解</a></h2>
+<p class="by"><a href="https://x.com/kimmonismus/status/2120186354877522431" target="_blank" rel="noopener">@kimmonismus</a></p>
+<pre id="p-vela-teardown">做一個產品拆解展示頁，用 Three.js。產品是虛構的桌上投影燈「〔產品名〕」，圓角方形機身、前方有圓形透鏡，外型請原創，不要像任何現有品牌。
+
+模型：由程式產生，正好 10 個零件：前環、透鏡、遮光圈、銅色反射罩、發光模組、散熱片、機身外殼、頂部旋鈕、電路板、背蓋。每個零件的尺寸要合理，組起來沒有縫隙或重疊。
+
+捲動或拖曳進度條時依序發生
+1. 完整產品慢慢轉一圈。
+2. 十個零件沿著中軸分開，先外後內，各自停在不會互相遮住的位置。
+3. 滑過或點選零件，其他變暗，旁邊出現名稱和一句說明，用細線連著。
+4. 換外觀：拉絲鋁、石墨、砂白、黃銅四種，材質質感要不同，不是只有換顏色。
+5. 組回去，順序和拆開相反，最後一塊蓋上時有很輕的喀一聲。
+
+自動導覽：按下播放，20 秒走完全部流程，鏡頭有快有慢，結尾停在產品正面。使用者一碰就交還控制權。
+
+畫面：淺灰攝影棚，大面積柔光，地面有柔和影子。字體乾淨，每個畫面最多一個標題和一行說明。
+
+技術
+- 每個零件的位置只由進度值決定，倒著捲也要正確。
+- 手機直式畫面時，拆解方向改成上下。
+- 尊重「減少動態效果」的系統設定。
+檢查：拆到最開時逐一核對 10 個零件都看得到、名稱沒有重疊，再測試快速來回捲動。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="vela-teardown" aria-label="複製 VELA 產品拆解 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="tideforge" style="--n:c-tideforge" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived" data-t="1794326756433">
+<a class="thumb" href="https://x.com/kimmonismus/status/2120186202271945137" target="_blank" rel="noopener"><img src="thumbs/tideforge.webp" width="484" height="272" alt="Tideforge 的影片畫面，作者 @kimmonismus" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>3D 場景與模擬</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#tideforge" data-open="tideforge" aria-haspopup="dialog">Tideforge</a></h2>
+<p class="by"><a href="https://x.com/kimmonismus/status/2120186202271945137" target="_blank" rel="noopener">@kimmonismus</a></p>
+<pre id="p-tideforge">做一個 WebGPU 粒子作品，1,048,576 顆粒子即時流動，單一網頁，不用任何素材。
+
+運算
+- 位置和速度全部存在顯示卡上，用 compute shader 更新，處理器只送參數。
+- 主要的力：無散度的雜訊流場、往目標形狀的彈簧力、輕微阻力、滑鼠的推力。
+- 時間步長固定，分頁切走再回來不可以爆開。
+
+五種狀態，每 12 秒自動換一種，也可以按數字鍵切換
+1. 海面：長浪起伏，浪尖有細碎飛沫。
+2. 漩渦：粒子繞著中心下沉。
+3. 鍛造：聚成一個發亮的環，邊緣噴出火星。
+4. 珊瑚：沿著分枝結構附著生長。
+5. 散開：緩緩飄成星塵，再回到海面。
+切換時不要直線飛過去，讓粒子沿著流場繞過去，前後錯開約 2 秒。
+
+外觀
+- 每顆是很小的柔邊光點，亮度疊加，密集處由深藍轉成青綠再到白金色。
+- 速度快的拉成短線。做高動態範圍再壓回螢幕，亮處不要整片死白。
+- 深色背景，加一點景深。
+
+互動：滑鼠是一股水流，按住變成吸力，放開會彈開。手機用手指。
+面板：粒子數、流速、亮度、配色，平時收起來。
+
+相容：偵測不到 WebGPU 時，改用 WebGL2 跑 26 萬顆，並顯示一行說明。
+驗收：回報你測試的顯示卡和實際 FPS，低於 50 就自動降低粒子數。五種狀態各截一張圖。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="tideforge" aria-label="複製 Tideforge 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="orrery" style="--n:c-orrery" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived" data-t="1794326738151">
+<a class="thumb" href="https://x.com/kimmonismus/status/2120186125591646250" target="_blank" rel="noopener"><img src="thumbs/orrery.webp" width="494" height="278" alt="機械星象儀 的影片畫面，作者 @kimmonismus" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>3D 場景與模擬</span><time datetime="2026-11-11">2026/11/11</time></p>
+<h2><a class="open" href="#orrery" data-open="orrery" aria-haspopup="dialog">機械星象儀</a></h2>
+<p class="by"><a href="https://x.com/kimmonismus/status/2120186125591646250" target="_blank" rel="noopener">@kimmonismus</a></p>
+<pre id="p-orrery">做一座可以在瀏覽器操作的機械星象儀，用 Three.js。整座裝置只有一個控制：轉動底部的旋鈕，其他零件全部跟著動。
+
+最重要的規則：所有零件的位置都由同一個角度算出來
+- 不要替每個零件各寫一段動畫。給定旋鈕角度，就能算出每個齒輪、行星、花瓣的姿態。
+- 往回轉時要沿原路倒退，轉 100 圈再轉回來，每個零件都要回到原位，不能有累積誤差。
+
+機構
+1. 主軸帶動一組齒輪，齒數寫成表格，例如 24、48、36、72，轉速比由齒數決定，咬合處的齒要對準。
+2. 六顆行星由各自的齒輪和懸臂帶動，速度比例接近真實週期。月亮另外繞著地球轉。
+3. 外殼是 12 片花瓣，前半圈慢慢打開，後半圈合起，連桿看得見。
+4. 最上方有日晷指針，指出目前的月份。
+
+外觀：黃銅、深灰鋼和少量朱紅，齒輪有細緻倒角和拉絲紋。背景是溫暖的米色，柔和日光，旁邊放一張說明卡，畫出各零件的轉速曲線。
+
+操作
+- 拖曳旋鈕或用滾輪，有重量感，放手後慢慢停下。
+- 拖曳空白處轉視角，點行星會標出它的傳動路徑。
+- 一個「拆開」按鈕，讓各層沿著主軸分離，仍然可以轉動。
+
+聲音：齒輪咬合的滴答聲，頻率跟著轉速。
+檢查：放大看每一對齒輪有沒有穿模，寫一個測試比對正轉和反轉的位置。最後確認手機直式畫面看得到整座裝置。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="orrery" aria-label="複製 機械星象儀 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="blueprint-walkthrough" style="--n:c-blueprint-walkthrough" data-m="Fable 5.2" data-c="網站與工具" data-s="rewritten" data-t="1794324310102">
+<a class="thumb" href="https://x.com/everestchris6/status/2120175941616128277" target="_blank" rel="noopener"><img src="thumbs/blueprint-walkthrough.webp" width="537" height="302" alt="平面圖變成 3D 看房 的影片畫面，作者 @everestchris6" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>網站與工具</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#blueprint-walkthrough" data-open="blueprint-walkthrough" aria-haspopup="dialog">平面圖變成 3D 看房</a></h2>
+<p class="by"><a href="https://x.com/everestchris6/status/2120175941616128277" target="_blank" rel="noopener">@everestchris6</a></p>
+<pre id="p-blueprint-walkthrough">把我附上的平面圖和房屋照片，做成可以在瀏覽器裡走動參觀的 3D 房屋。交付的是網頁，不是影片，手機也要能用。
+
+第 1 步：先量準
+把平面圖描成一份資料檔，記錄牆、門窗開口和房間。再把它疊回原圖，計算重疊程度，誤差大就重描。通過之前不要開始建模。
+圖上沒有的資訊，例如天花板高度、窗台高度、材質，全部列成假設清單給我看。
+
+第 2 步：建模
+- 只做主要空間：玄關、客廳、廚房、露台。其他房間的門關上。
+- 用 Blender Python 做房屋、家具和材質，Three.js 負責瀏覽。不要下載現成模型或貼圖。
+- 光線用高品質算圖先烘好，瀏覽器只負責顯示。每個室內都要有一道直射陽光，位置依方位計算。
+- 擺設要像有人住、像雜誌照片，不要空蕩蕩。
+
+第 3 步：網頁功能
+- 點地板移動，拖曳看四周。角落放小平面圖，標出目前位置和方向。
+- 地板、櫥櫃、檯面各有 3 種選項，在房間裡直接切換。
+- 頁尾註明「依平面圖推測製作，實際以現場為準」。
+
+第 4 步：評審迴圈
+做的人不能自己打分數。每完成一個房間，把畫面和原始照片交給沒看過過程的新評審，請它回答通過或不通過，最多列 5 個問題，每個都附上具體數字的修法。先修最嚴重的，再換下一位評審，直到通過。
+
+最後交付：網頁、每個房間的截圖總覽、評審紀錄、需要真人再確認的事項。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="blueprint-walkthrough" aria-label="複製 平面圖變成 3D 看房 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="rome-ad320" style="--n:c-rome-ad320" data-m="Fable 5.2" data-c="3D 場景與模擬" data-s="derived" data-t="1794322311936">
+<a class="thumb" href="https://x.com/petergostev/status/2120167560700383572" target="_blank" rel="noopener"><img src="thumbs/rome-ad320.webp" width="405" height="228" alt="西元 320 年的羅馬 的影片畫面，作者 @petergostev" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>3D 場景與模擬</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#rome-ad320" data-open="rome-ad320" aria-haspopup="dialog">西元 320 年的羅馬</a></h2>
+<p class="by"><a href="https://x.com/petergostev/status/2120167560700383572" target="_blank" rel="noopener">@petergostev</a></p>
+<pre id="p-rome-ad320">重建西元 320 年的羅馬城，做成可以在瀏覽器自由飛行參觀的 3D 網頁。所有模型都由程式產生。
+
+先做研究，再動手
+1. 列出 30 個當時存在的地標，寫下位置、大小、用途和依據：競技場、萬神殿、大競技場、圖拉真市集、君士坦丁凱旋門、各大浴場、輸水道、奧勒良城牆等。
+2. 每一項標上可信度：有考古依據、學界推測、我自己補的。網頁上要看得到這個標示。
+
+城市
+- 先放台伯河、七座山丘和城牆，再放主要道路，最後用規則填滿街區。
+- 住宅有公寓樓和有中庭的大宅兩類，屋頂、窗戶、晾衣繩、攤販都要有變化。
+- 城外是農田、墓道和通往遠方的道路。
+
+參觀方式
+- 俯瞰全城，滑到近處時自動增加細節，可以降到街道用走的。
+- 地標選單，點了就飛過去，顯示三句說明和可信度。
+- 一鍵導覽，約 3 分鐘走過 8 個地方。
+- 時間列可以從清晨拖到夜晚，雲的影子會掃過地面。
+
+技術：Three.js，建築用 instancing 和多層細節，城市分塊載入，一般筆電 45 FPS 以上。
+分階段交付：地形和城牆、地標、街區、街道細節、導覽。每階段結束先截圖自評，並回報目前花費，超過我給的上限〔金額〕就停下來問我。
+最後從空中和街道各截 5 張，檢查比例、破面和漂浮的建築。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="rome-ad320" aria-label="複製 西元 320 年的羅馬 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="origami-crane" style="--n:c-origami-crane" data-m="Fable 5.2" data-c="教學與解說" data-s="derived" data-t="1794294852728">
+<a class="thumb" href="https://x.com/ryoma_nakajima/status/2120052388434473233" target="_blank" rel="noopener"><img src="thumbs/origami-crane.webp" width="544" height="306" alt="一步步摺出紙鶴 的影片畫面，作者 @ryoma_nakajima" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>教學與解說</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#origami-crane" data-open="origami-crane" aria-haspopup="dialog">一步步摺出紙鶴</a></h2>
+<p class="by"><a href="https://x.com/ryoma_nakajima/status/2120052388434473233" target="_blank" rel="noopener">@ryoma_nakajima</a></p>
+<pre id="p-origami-crane">做一支教人摺紙鶴的動畫，另外附一個可以自己前後拖動的網頁版。沒摺過的人看完要能跟著做出來。
+
+正確性最重要
+- 紙是一張沒有厚度的正方形，任何時候都不能拉長、撕開或互相穿過。
+- 先建立完整的展開圖，標出每條線是山摺還是谷摺，再用摺疊角度驅動 3D 形狀。每一步結束時檢查所有邊長是否和原本一樣，誤差要小於 0.5%。
+
+步驟，每步一句話
+1. 對摺兩次，壓出十字線。
+2. 換方向再對摺兩次，壓出對角線。
+3. 收成小正方形。
+4. 兩側往中線摺，上方三角往下摺，壓線後打開。
+5. 拉起一層往上，做成菱形，背面重複。
+6. 兩側再往中線摺窄，背面重複。
+7. 兩支細角往上反摺，做成脖子和尾巴。
+8. 摺出頭，展開翅膀，輕輕撐開身體。
+
+畫面
+- 左邊是展開圖，目前這條線發亮，山摺用紅色點劃線，谷摺用藍色虛線。右邊是 3D 紙張。
+- 紙的正反面用不同顏色，例如正面朱紅、背面米白。
+- 每步開始先停 1 秒，用箭頭指出要抓哪個角，再摺。
+- 需要看背面時，整張紙慢慢翻過去，不要瞬間切換。
+
+網頁版：拖曳進度條、逐步播放、旋轉視角、放慢一半。
+聲音：輕的紙張摩擦聲，每摺一下對準一聲。
+最後把 8 個步驟各截一張圖，排成一頁可以列印的說明。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="origami-crane" aria-label="複製 一步步摺出紙鶴 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="liberty-1886" style="--n:c-liberty-1886" data-m="Fable 5.2" data-c="3D 場景與模擬" data-s="rewritten" data-t="1794272967933">
+<a class="thumb" href="https://x.com/semichenkko/status/2119960596951236675" target="_blank" rel="noopener"><img src="thumbs/liberty-1886.webp" width="379" height="213" alt="1886 紐約漂浮島 的影片畫面，作者 @semichenkko" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>3D 場景與模擬</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#liberty-1886" data-open="liberty-1886" aria-haspopup="dialog">1886 紐約漂浮島</a></h2>
+<p class="by"><a href="https://x.com/semichenkko/status/2119960596951236675" target="_blank" rel="noopener">@semichenkko</a></p>
+<pre id="p-liberty-1886">做一個獨立的 HTML 檔，用 Three.js 呈現一座精細的體素立體模型：「1886 年秋天，自由女神揭幕那一天的紐約」，整座城市是一塊漂浮在暖色薄霧裡的島。
+
+風格
+- 方塊稍大，邊緣有小倒角，每塊顏色略有差異，縫隙烘進環境陰影。
+- 低角度的金色夕陽，柔和陰影，天空有漸層和太陽光暈，加一點泛光。
+- 島的側面看得到岩層，底部是參差的岩石和垂下的石柱。旁邊飄著幾座長滿秋樹的小島和體素雲。
+
+配置
+1. 中央：星形堡壘、花崗岩基座、自由女神。女神必須一眼認得出來：銅綠色、七道光芒的頭冠、右手舉火炬、左手抱石板、長袍有直向皺褶。
+2. 外圈：會動的海面，有明輪渡輪、冒煙的拖船和三桅帆船。
+3. 後方：半圈曼哈頓街區，紅磚公寓、逃生梯、水塔、煤氣燈、尖塔教堂、有池塘的公園。
+4. 一條河道切過城市，上面是布魯克林大橋，要有雙尖拱橋塔、主纜和斜拉索。
+5. 高架鐵路上有小蒸汽火車，島緣有瀑布往下落。
+
+生命感：幾百個小人、馬車、旗子、海鷗和煙，全部由時間 t 決定，每次播放都一樣。
+鏡頭：10 秒繞約 100 度並慢慢靠近，整座島始終在畫面裡。
+技術：提供 renderAt(t) 方便逐格輸出，尺寸由網址參數指定。靜態方塊合併成區塊並剔除看不見的面，人和粒子用 instancing。
+最後截四個角度檢查女神和大橋的輪廓，不像就重做。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="liberty-1886" aria-label="複製 1886 紐約漂浮島 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="history-of-writing" style="--n:c-history-of-writing" data-m="Fable 5.2" data-c="影片與動畫" data-s="derived" data-t="1794269493177">
+<a class="thumb" href="https://x.com/rileybrown/status/2119946022767980985" target="_blank" rel="noopener"><img src="thumbs/history-of-writing.webp" width="544" height="306" alt="文字的歷史 的影片畫面，作者 @rileybrown" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>影片與動畫</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#history-of-writing" data-open="history-of-writing" aria-haspopup="dialog">文字的歷史</a></h2>
+<p class="by"><a href="https://x.com/rileybrown/status/2119946022767980985" target="_blank" rel="noopener">@rileybrown</a></p>
+<pre id="p-history-of-writing">做一支 90 秒的 3D 短片《文字的歷史》。沒有旁白，只靠畫面、聲音和少量字幕。全部用程式產生，不使用影片素材。
+
+核心手法：每一段都是同一個構圖，俯角看著一張桌子和一雙手正在寫字。桌面、工具、光線隨年代改變，手的位置不變，讓觀眾一眼看出差別。
+
+分段
+1. 0 到 14 秒，美索不達米亞：蘆葦筆壓進濕泥板，陽光從小窗斜射。
+2. 14 到 26 秒，埃及：蘆葦筆沾墨，寫在莎草紙上。
+3. 26 到 38 秒，中國：毛筆在竹簡上寫字，墨慢慢暈開。
+4. 38 到 50 秒，中世紀修道院：羽毛筆、羊皮紙、燭光、金箔字首。
+5. 50 到 62 秒，活字印刷：排字、上墨、壓印、掀開紙張。
+6. 62 到 74 秒，打字機：字鍵敲擊，紙往上捲。
+7. 74 到 90 秒，螢幕：游標閃動，鏡頭退後，前面每一件作品都掛在牆上。
+
+轉場：上一段最後一筆的形狀，變成下一段的第一筆。
+字幕：每段只有年代和地點，放在左下角。
+聲音：每種工具有自己的書寫聲，每一聲都要對準筆尖接觸的那一格。配樂只用一把弦樂，越後面越厚。
+
+正確性：每個年代的字要查證，用真實存在的文字和字形，不要畫假字。把用了哪些字、什麼意思列成一張表。
+製作：Blender 建模算圖，1080p、24 FPS。
+檢查：每段截 3 格放大看手指、筆尖和文字，再逐格核對聲音時間，有錯就重算那一段。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="history-of-writing" aria-label="複製 文字的歷史 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="mirror-earth" style="--n:c-mirror-earth" data-m="Fable 5.2" data-c="遊戲" data-s="derived" data-t="1794253052531">
+<a class="thumb" href="https://x.com/mattshumer_/status/2119877065701036047" target="_blank" rel="noopener"><img src="thumbs/mirror-earth.webp" width="544" height="306" alt="Mirror Earth 的影片畫面，作者 @mattshumer_" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>遊戲</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#mirror-earth" data-open="mirror-earth" aria-haspopup="dialog">Mirror Earth</a></h2>
+<p class="by"><a href="https://x.com/mattshumer_/status/2119877065701036047" target="_blank" rel="noopener">@mattshumer_</a></p>
+<pre id="p-mirror-earth">做一款在瀏覽器玩的開放世界遊戲：整個地球就是地圖，玩家可以去任何地方，也可以破壞任何東西。
+
+世界
+1. 用公開的地形高程、海岸線、道路和建築輪廓資料，依玩家位置分區載入。離開的區塊要釋放記憶體。
+2. 沒有資料的地方用程式補：依氣候帶決定植被、地面顏色和房屋樣式。
+3. 太陽位置依當地時間計算，天氣抓即時資料，抓不到就用合理的預設值。
+4. 海面以下也能去，有海床、海藻和魚群。
+
+玩法
+- 開場給一個地球儀，點一下或輸入地名就降落。
+- 可以走路、開車、飛行、潛水，隨時切換。
+- 破壞：建築切成區塊，依受力掉落，留下碎片和煙塵。樹會倒，地面會留下坑洞。
+- 按一個鍵把附近恢復原狀。
+
+畫面：遠景用大氣霧遮住載入邊界，夕陽、雨、雪和海面反光都要有。介面只留小地圖、地名和當地時間。
+
+技術：TypeScript 和 Three.js，地形用多層細節，碎片用物件池，一般筆電維持 60 FPS。標示資料來源和授權。
+先做一座城市和周邊 5 公里，確認移動、破壞、天氣都正常，再擴到全球。
+最後依序降落在城市、海岸、沙漠、海底各跑一次，修掉破圖和卡頓再交付。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="mirror-earth" aria-label="複製 Mirror Earth 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="daybreak-switch" style="--n:c-daybreak-switch" data-m="Fable 5.2" data-c="網站與工具" data-s="rewritten" data-t="1794252984820">
+<a class="thumb" href="https://x.com/vib3coded/status/2119876781700505627" target="_blank" rel="noopener"><img src="thumbs/daybreak-switch.webp" width="494" height="278" alt="Daybreak Switch 日夜開關 的影片畫面，作者 @vib3coded" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Fable 5.2</span><span>網站與工具</span><time datetime="2026-11-10">2026/11/10</time></p>
+<h2><a class="open" href="#daybreak-switch" data-open="daybreak-switch" aria-haspopup="dialog">Daybreak Switch 日夜開關</a></h2>
+<p class="by"><a href="https://x.com/vib3coded/status/2119876781700505627" target="_blank" rel="noopener">@vib3coded</a></p>
+<pre id="p-daybreak-switch">做一個「從夜晚到早晨」的開關，單一網頁，不用任何函式庫，只用原生 WebGL2、Web Audio 和一塊 2D 像素畫布。
+
+版面：像設計雜誌的一頁。小標、斜體襯線大標題、一行說明，開關放在正中央而且要大。下方顯示時刻、光線、音樂三個狀態，以及聲音開關。整頁底色跟著開關從深靛藍變成淺灰紫。
+
+開關
+- 膠囊外框，白天像白色亮面塑膠，晚上像石墨。
+- 裡面是 176×50 的像素房間，每格重畫，放大時不可模糊。
+- 旋鈕是透明玻璃膠囊，用一支片段著色器完成：放大底下的像素約 1.3 倍、邊緣折射並有輕微色散、左上有柔和高光。
+- 旋鈕用彈簧跟隨手指，速度快時橫向拉長，停下時晃兩下。
+- 可拖曳、點擊、用方向鍵操作，並標好 slider 的無障礙屬性。
+
+光線：旋鈕左邊是白天，右邊還是夜晚，交界用 4×4 抖動漸層，緊貼旋鈕有一道暖色晨光。窗外從星空、日出變成藍天。
+
+劇情，依位置推進
+1. 橘貓在睡覺。
+2. 貓抬頭，立燈亮起。
+3. 貓坐起來，走到地毯上。
+4. 天花板彩燈逐一點亮。
+5. 最後開門，小狗進來一起跳舞。
+
+聲音全部即時合成：蟲鳴、音樂盒、節拍、完整編曲依位置疊上去。抓起、放開、點亮彩燈各有音效。第一次碰觸後才開始播放。
+最後用手機寬度和桌面各測一次，確認拖曳順暢、像素清楚、沒有錯誤訊息。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="daybreak-switch" aria-label="複製 Daybreak Switch 日夜開關 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="rainbow-jelly" style="--n:c-rainbow-jelly" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived" data-t="1793302746755">
+<a class="thumb" href="https://x.com/0xRhinoX/status/2115891194383200515" target="_blank" rel="noopener"><img src="thumbs/rainbow-jelly.webp" width="485" height="273" alt="彩虹果凍實驗台 的影片畫面，作者 @0xRhinoX" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Carbon</span><span>3D 場景與模擬</span><time datetime="2026-10-30">2026/10/30</time></p>
+<h2><a class="open" href="#rainbow-jelly" data-open="rainbow-jelly" aria-haspopup="dialog">彩虹果凍實驗台</a></h2>
+<p class="by"><a href="https://x.com/0xRhinoX/status/2115891194383200515" target="_blank" rel="noopener">@0xRhinoX</a></p>
+<pre id="p-rainbow-jelly">做一塊可以玩的彩虹果凍，在瀏覽器裡執行。它要能被切開、釘住、用噴槍烤，而且每次的反應都像真的果凍。
+
+物理
+- 用四面體網格加上位置約束做柔軟體，至少 2,000 個點，每格分成多個小步計算，穩定不爆開。
+- 體積要大致維持不變，壓扁時會往旁邊鼓出來。
+- 切割要真的把網格分開，切面平整並看得到內部的彩虹層，切下來的每一塊都能繼續切。
+
+工具列
+1. 手：戳、捏、拉、甩。拉太用力會撕開。
+2. 刀：在畫面上劃一條線就切開。
+3. 釘子：釘在果凍和桌面上，該點固定，其他部分繼續晃。最多 12 根，可以拔起來。
+4. 噴槍：對著的地方先變亮、再融化下垂，最後滴到桌上。移開後慢慢凝固。
+
+外觀：六層顏色，半透明，光線會穿進去再散開，表面有濕潤的高光，桌上有帶顏色的影子。提供彩虹、粉彩、柑橘三種配色。
+
+控制面板：硬度、晃動程度、慢動作、透視檢視，以及重新來過。角落顯示塊數、點數和 FPS。
+聲音：戳、切、滴落各有濕潤的聲音，音量跟力道有關。
+
+效能：切到 20 塊時仍要有 50 FPS，太小的碎塊自動停止計算。
+最後做一個自動測試：連切 30 刀、釘 12 根、烤 20 秒，確認沒有破面、沒有東西飛走。</pre>
+<div class="foot"><b class="badge derived">推導，非作者原文</b><button class="btn copy" type="button" data-copy="rainbow-jelly" aria-label="複製 彩虹果凍實驗台 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
+<article class="case" id="room-studio" style="--n:c-room-studio" data-m="Gemini 4" data-c="網站與工具" data-s="rewritten" data-t="1791956238007">
+<a class="thumb" href="https://x.com/alwayspriyesh/status/2110243527355736460" target="_blank" rel="noopener"><img src="thumbs/room-studio.webp" width="462" height="260" alt="Room Studio 佈置房間 的影片畫面，作者 @alwayspriyesh" loading=lazy decoding="async"><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="main">
+<p class="meta"><span>Gemini 4 Argon</span><span>網站與工具</span><time datetime="2026-10-14">2026/10/14</time></p>
+<h2><a class="open" href="#room-studio" data-open="room-studio" aria-haspopup="dialog">Room Studio 佈置房間</a></h2>
+<p class="by"><a href="https://x.com/alwayspriyesh/status/2110243527355736460" target="_blank" rel="noopener">@alwayspriyesh</a></p>
+<pre id="p-room-studio">做一個 3D 室內佈置工具「Room Studio」，單一 HTML 檔，Three.js 從 CDN 載入，其他都自己寫。所有家具用程式產生，不下載模型。
+
+房間：一間客廳，有木地板、窗戶、窗簾、沙發、茶几、地毯、立燈、掛畫、矮櫃和兩盆植物。
+風格：日式加北歐，米白、淺木、鼠尾草綠、陶土色。不要霓虹、不要玻璃擬態，介面要安靜。
+
+版面
+- 上方：名稱、房間名、目前風格、重設、存成圖片。
+- 左側工具：選取、移動、旋轉、格線。
+- 右側：選到的家具名稱、顏色、旋轉角度。沒選東西時顯示房間整體設定。
+
+功能
+1. 拖曳家具在地板上移動，不能穿牆或跑出房間，放開時輕輕落定。
+2. 每件家具有 4 到 5 種搭配過的顏色。
+3. 時間滑桿從早晨到晚上，陽光角度、顏色和影子跟著變，晚上立燈會亮。
+4. 三種一鍵風格：日式靜謐、溫暖極簡、現代對比，家具顏色和牆面一起平滑變化。
+5. 可以再加植物和立燈，也能刪除。
+6. 視角可以旋轉縮放，但不會鑽到地板下。
+
+品質要求
+- 不要放沒有作用的按鈕，做不到的功能就不要出現。
+- 手機版面改成底部抽屜。
+- 裝置不支援 WebGL 時，顯示清楚的說明。
+- 重設要真的回到最初狀態。
+
+完成後列出你實際測過哪些項目、哪些沒有測。沒測過的不要寫成通過。</pre>
+<div class="foot"><b class="badge rewritten">作者公開，改寫版</b><button class="btn copy" type="button" data-copy="room-studio" aria-label="複製 Room Studio 佈置房間 的提示詞"><span>複製</span></button></div>
+</div>
+</article>
 </div>
 <div class="v-list">
 <table role="table"><caption class="sr">全部作品對照表</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">作品</th><th role="columnheader" scope="col" id="th-date" aria-sort="descending"><button type="button" id="sort2">日期<span id="arrow" aria-hidden="true"> ↓</span></button></th><th role="columnheader" scope="col">模型</th><th role="columnheader" scope="col">分類</th><th role="columnheader" scope="col">X 貼文</th><th role="columnheader" scope="col">作者說的製作過程</th><th role="columnheader" scope="col">提示詞來源</th><th role="columnheader" scope="col">提示詞</th></tr></thead><tbody role="rowgroup">
 <tr class="row" role="row" data-id="pelican-20k" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#pelican-20k" data-open="pelican-20k" aria-haspopup="dialog"><img src="thumbs/pelican-20k.webp" width="80" height="45" alt="" loading="lazy" decoding="async">20KB 鵜鶘騎單車</a></th><td role="cell" class="c-date"><time datetime="2026-12-23">2026/12/23</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/goodside/status/2135412442935279620" target="_blank" rel="noopener">@goodside</a></td><td role="cell" class="c-how">C++、GLSL 和一些組合語言</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="pelican-20k" aria-label="複製 20KB 鵜鶘騎單車 的提示詞"><span>複製</span></button><button type="button" data-open="pelican-20k" aria-label="看全文：20KB 鵜鶘騎單車 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="squirrel-pov" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#squirrel-pov" data-open="squirrel-pov" aria-haspopup="dialog"><img src="thumbs/squirrel-pov.webp" width="80" height="45" alt="" loading="lazy" decoding="async">松鼠眼中的世界</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/DanielZambrini/status/2135352552531108343" target="_blank" rel="noopener">@DanielZambrini</a></td><td role="cell" class="c-how">1 則提示詞，10 小時 40 分</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="squirrel-pov" aria-label="複製 松鼠眼中的世界 的提示詞"><span>複製</span></button><button type="button" data-open="squirrel-pov" aria-label="看全文：松鼠眼中的世界 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="pompeii-ceiling" data-m="Opus 5.6" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#pompeii-ceiling" data-open="pompeii-ceiling" aria-haspopup="dialog"><span class="nopic" aria-hidden="true"></span>拼回龐貝的天花板</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/deedydas/status/2135255594001207301" target="_blank" rel="noopener">@deedydas</a></td><td role="cell" class="c-how">使用 RePAIR 計畫的掃描資料</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="pompeii-ceiling" aria-label="複製 拼回龐貝的天花板 的提示詞"><span>複製</span></button><button type="button" data-open="pompeii-ceiling" aria-label="看全文：拼回龐貝的天花板 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="what-the-water-gives-back" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#what-the-water-gives-back" data-open="what-the-water-gives-back" aria-haspopup="dialog"><img src="thumbs/what-the-water-gives-back.webp" width="80" height="45" alt="" loading="lazy" decoding="async">What the water gives back</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/kevin_t_ngo/status/2135235385257271552" target="_blank" rel="noopener">@kevin_t_ngo</a></td><td role="cell" class="c-how">Opus 5.6 搭配 fal，角色用程式碼和 Blender 製作</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="what-the-water-gives-back" aria-label="複製 What the water gives back 的提示詞"><span>複製</span></button><button type="button" data-open="what-the-water-gives-back" aria-label="看全文：What the water gives back 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="dwell-time" data-m="Opus 5.6" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#dwell-time" data-open="dwell-time" aria-haspopup="dialog"><img src="thumbs/dwell-time.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Dwell Time</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/emollick/status/2135215799455383837" target="_blank" rel="noopener">@emollick</a></td><td role="cell" class="c-how">Opus 寫劇本，作者給了幾次關鍵意見</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="dwell-time" aria-label="複製 Dwell Time 的提示詞"><span>複製</span></button><button type="button" data-open="dwell-time" aria-label="看全文：Dwell Time 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="harrow" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#harrow" data-open="harrow" aria-haspopup="dialog"><img src="thumbs/harrow.webp" width="80" height="45" alt="" loading="lazy" decoding="async">HARROW</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/TokenGremlin/status/2135207447035854885" target="_blank" rel="noopener">@TokenGremlin</a></td><td role="cell" class="c-how">1 則提示詞，9 個子代理，5.5 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="harrow" aria-label="複製 HARROW 的提示詞"><span>複製</span></button><button type="button" data-open="harrow" aria-label="看全文：HARROW 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="mote-god-sim" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#mote-god-sim" data-open="mote-god-sim" aria-haspopup="dialog"><img src="thumbs/mote-god-sim.webp" width="80" height="45" alt="" loading="lazy" decoding="async">MOTE</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/ediz_mercan/status/2135188130395234750" target="_blank" rel="noopener">@ediz_mercan</a></td><td role="cell" class="c-how">只說「做一款驚豔的遊戲」，一個 550 KB 的檔案</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="mote-god-sim" aria-label="複製 MOTE 的提示詞"><span>複製</span></button><button type="button" data-open="mote-god-sim" aria-label="看全文：MOTE 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="north-sea-rig" data-m="Opus 5.6" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#north-sea-rig" data-open="north-sea-rig" aria-haspopup="dialog"><img src="thumbs/north-sea-rig.webp" width="80" height="45" alt="" loading="lazy" decoding="async">北海鑽油平台</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/joshjrath/status/2135150711306629385" target="_blank" rel="noopener">@joshjrath</a></td><td role="cell" class="c-how">18 分鐘，Three.js 和自製著色器</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="north-sea-rig" aria-label="複製 北海鑽油平台 的提示詞"><span>複製</span></button><button type="button" data-open="north-sea-rig" aria-label="看全文：北海鑽油平台 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="bike-around-nyc" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#bike-around-nyc" data-open="bike-around-nyc" aria-haspopup="dialog"><img src="thumbs/bike-around-nyc.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Bike Around NYC</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/anmoltukrel/status/2135147978532737435" target="_blank" rel="noopener">@anmoltukrel</a></td><td role="cell" class="c-how">100 多個代理</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="bike-around-nyc" aria-label="複製 Bike Around NYC 的提示詞"><span>複製</span></button><button type="button" data-open="bike-around-nyc" aria-label="看全文：Bike Around NYC 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="mechanical-watch" data-m="Opus 5.6" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#mechanical-watch" data-open="mechanical-watch" aria-haspopup="dialog"><img src="thumbs/mechanical-watch.webp" width="80" height="45" alt="" loading="lazy" decoding="async">機械錶拆解</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/claudeai/status/2135145210166251836" target="_blank" rel="noopener">@claudeai</a></td><td role="cell" class="c-how">官方示範</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="mechanical-watch" aria-label="複製 機械錶拆解 的提示詞"><span>複製</span></button><button type="button" data-open="mechanical-watch" aria-label="看全文：機械錶拆解 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="five-bakery-sites" data-m="Opus 5.6" data-c="網站與工具" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#five-bakery-sites" data-open="five-bakery-sites" aria-haspopup="dialog"><img src="thumbs/five-bakery-sites.webp" width="80" height="45" alt="" loading="lazy" decoding="async">一家麵包店，五種網站</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/claudeai/status/2135145207641317587" target="_blank" rel="noopener">@claudeai</a></td><td role="cell" class="c-how">官方示範，店名和資料為虛構</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="five-bakery-sites" aria-label="複製 一家麵包店，五種網站 的提示詞"><span>複製</span></button><button type="button" data-open="five-bakery-sites" aria-label="看全文：一家麵包店，五種網站 的提示詞">看全文</button></td></tr>
@@ -1750,8 +3734,13 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <tr class="row" role="row" data-id="halflight" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#halflight" data-open="halflight" aria-haspopup="dialog"><img src="thumbs/halflight.webp" width="80" height="45" alt="" loading="lazy" decoding="async">HALFLIGHT</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/JasonMichalas/status/2135128261785006178" target="_blank" rel="noopener">@JasonMichalas</a></td><td role="cell" class="c-how">多輪迭代，12 名角色、每人 25 招</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://github.com/JasonMichalas/halflight/blob/main/PROMPT.md" target="_blank" rel="noopener">在 GitHub 讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="halflight" aria-label="複製 HALFLIGHT 的提示詞"><span>複製</span></button><button type="button" data-open="halflight" aria-label="看全文：HALFLIGHT 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="dusk-sim" data-m="Opus 5.6" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#dusk-sim" data-open="dusk-sim" aria-haspopup="dialog"><img src="thumbs/dusk-sim.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Dusk sim</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/vib3coded/status/2135111568174055601" target="_blank" rel="noopener">@vib3coded</a></td><td role="cell" class="c-how">25 分鐘，7.85 美元</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/vib3coded/status/2135111674914824481" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="dusk-sim" aria-label="複製 Dusk sim 的提示詞"><span>複製</span></button><button type="button" data-open="dusk-sim" aria-label="看全文：Dusk sim 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="blackout-district" data-m="Opus 5.6" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#blackout-district" data-open="blackout-district" aria-haspopup="dialog"><img src="thumbs/blackout-district.webp" width="80" height="45" alt="" loading="lazy" decoding="async">BLACKOUT DISTRICT</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/dummerspast39/status/2135111025188065743" target="_blank" rel="noopener">@dummerspast39</a></td><td role="cell" class="c-how">20 個子代理，44 分鐘</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="blackout-district" aria-label="複製 BLACKOUT DISTRICT 的提示詞"><span>複製</span></button><button type="button" data-open="blackout-district" aria-label="看全文：BLACKOUT DISTRICT 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="hammer-vs-egg" data-m="Opus 5.6" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#hammer-vs-egg" data-open="hammer-vs-egg" aria-haspopup="dialog"><img src="thumbs/hammer-vs-egg.webp" width="80" height="45" alt="" loading="lazy" decoding="async">鎚子撞雞蛋</a></th><td role="cell" class="c-date"><time datetime="2026-12-22">2026/12/22</time></td><td role="cell" class="c-model">Opus 5.6</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/DaLucasGonzalez/status/2135110849840972190" target="_blank" rel="noopener">@DaLucasGonzalez</a></td><td role="cell" class="c-how">8 到 12 小時，程式碼加 3D 軟體</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/DaLucasGonzalez/status/2135119729278734461" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="hammer-vs-egg" aria-label="複製 鎚子撞雞蛋 的提示詞"><span>複製</span></button><button type="button" data-open="hammer-vs-egg" aria-label="看全文：鎚子撞雞蛋 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="shuto-edenfall" data-m="Astra 6.3" data-c="遊戲" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#shuto-edenfall" data-open="shuto-edenfall" aria-haspopup="dialog"><img src="thumbs/shuto-edenfall.webp" width="80" height="45" alt="" loading="lazy" decoding="async">SHUTO EDENFALL</a></th><td role="cell" class="c-date"><time datetime="2026-12-13">2026/12/13</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/TokenGremlin/status/2132062028676112460" target="_blank" rel="noopener">@TokenGremlin</a></td><td role="cell" class="c-how">2 則提示詞，1 小時 2 分</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/TokenGremlin/status/2132063169350615307" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="shuto-edenfall" aria-label="複製 SHUTO EDENFALL 的提示詞"><span>複製</span></button><button type="button" data-open="shuto-edenfall" aria-label="看全文：SHUTO EDENFALL 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="speedpaint-reverse" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#speedpaint-reverse" data-open="speedpaint-reverse" aria-haspopup="dialog"><img src="thumbs/speedpaint-reverse.webp" width="80" height="45" alt="" loading="lazy" decoding="async">一張圖倒推繪畫過程</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/lkzxst/status/2131732711031402751" target="_blank" rel="noopener">@lkzxst</a></td><td role="cell" class="c-how">最後一格和原圖完全相同</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/lkzxst/status/2131732764902703142" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="speedpaint-reverse" aria-label="複製 一張圖倒推繪畫過程 的提示詞"><span>複製</span></button><button type="button" data-open="speedpaint-reverse" aria-label="看全文：一張圖倒推繪畫過程 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="afterlight" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#afterlight" data-open="afterlight" aria-haspopup="dialog"><img src="thumbs/afterlight.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Afterlight</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/Dimillian/status/2131676819099361417" target="_blank" rel="noopener">@Dimillian</a></td><td role="cell" class="c-how">連續跑 3 小時，中途有引導</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="afterlight" aria-label="複製 Afterlight 的提示詞"><span>複製</span></button><button type="button" data-open="afterlight" aria-label="看全文：Afterlight 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="code-hand" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#code-hand" data-open="code-hand" aria-haspopup="dialog"><img src="thumbs/code-hand.webp" width="80" height="45" alt="" loading="lazy" decoding="async">純程式碼的手</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/korodesign/status/2131615964735348974" target="_blank" rel="noopener">@korodesign</a></td><td role="cell" class="c-how">只用程式碼和 Three.js，沒用 Blender</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/korodesign/status/2131766271570248126" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="code-hand" aria-label="複製 純程式碼的手 的提示詞"><span>複製</span></button><button type="button" data-open="code-hand" aria-label="看全文：純程式碼的手 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="zillow-walkthrough" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#zillow-walkthrough" data-open="zillow-walkthrough" aria-haspopup="dialog"><img src="thumbs/zillow-walkthrough.webp" width="80" height="45" alt="" loading="lazy" decoding="async">看屋影片自動做</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/venturetwins/status/2131605814012154240" target="_blank" rel="noopener">@venturetwins</a></td><td role="cell" class="c-how">三輪提示詞，會自己檢查再修</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/venturetwins/status/2131638049901822442" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="zillow-walkthrough" aria-label="複製 看屋影片自動做 的提示詞"><span>複製</span></button><button type="button" data-open="zillow-walkthrough" aria-label="看全文：看屋影片自動做 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="milky-way-cottage" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#milky-way-cottage" data-open="milky-way-cottage" aria-haspopup="dialog"><img src="thumbs/milky-way-cottage.webp" width="80" height="45" alt="" loading="lazy" decoding="async">銀河下的小屋</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/softpoo/status/2131603154680848591" target="_blank" rel="noopener">@softpoo</a></td><td role="cell" class="c-how">提示詞由作者的代理整理出來</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/softpoo/status/2131603154680848591" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="milky-way-cottage" aria-label="複製 銀河下的小屋 的提示詞"><span>複製</span></button><button type="button" data-open="milky-way-cottage" aria-label="看全文：銀河下的小屋 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="forest-drive" data-m="Astra 6.3" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#forest-drive" data-open="forest-drive" aria-haspopup="dialog"><img src="thumbs/forest-drive.webp" width="80" height="45" alt="" loading="lazy" decoding="async">夕陽林道行車</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/dkundel/status/2131537806073684464" target="_blank" rel="noopener">@dkundel</a></td><td role="cell" class="c-how">1 則提示詞，6 小時預算</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/dkundel/status/2131537806073684464" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="forest-drive" aria-label="複製 夕陽林道行車 的提示詞"><span>複製</span></button><button type="button" data-open="forest-drive" aria-label="看全文：夕陽林道行車 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="qingming-scroll" data-m="Astra 6.3" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#qingming-scroll" data-open="qingming-scroll" aria-haspopup="dialog"><img src="thumbs/qingming-scroll.webp" width="80" height="45" alt="" loading="lazy" decoding="async">清明上河圖世界</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/Khazix0918/status/2131535183144996911" target="_blank" rel="noopener">@Khazix0918</a></td><td role="cell" class="c-how">3 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="qingming-scroll" aria-label="複製 清明上河圖世界 的提示詞"><span>複製</span></button><button type="button" data-open="qingming-scroll" aria-label="看全文：清明上河圖世界 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="gilt-tide" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#gilt-tide" data-open="gilt-tide" aria-haspopup="dialog"><img src="thumbs/gilt-tide.webp" width="80" height="45" alt="" loading="lazy" decoding="async">GILT TIDE</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2131522912675156443" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">1 則提示詞加 1 次追問</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="gilt-tide" aria-label="複製 GILT TIDE 的提示詞"><span>複製</span></button><button type="button" data-open="gilt-tide" aria-label="看全文：GILT TIDE 的提示詞">看全文</button></td></tr>
@@ -1763,12 +3752,40 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <tr class="row" role="row" data-id="aftershock" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#aftershock" data-open="aftershock" aria-haspopup="dialog"><img src="thumbs/aftershock.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Aftershock</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/mattshumer_/status/2131474253505573013" target="_blank" rel="noopener">@mattshumer_</a></td><td role="cell" class="c-how">一次生成</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="aftershock" aria-label="複製 Aftershock 的提示詞"><span>複製</span></button><button type="button" data-open="aftershock" aria-label="看全文：Aftershock 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="messi-goal-breakdown" data-m="Astra 6.3" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#messi-goal-breakdown" data-open="messi-goal-breakdown" aria-haspopup="dialog"><img src="thumbs/messi-goal-breakdown.webp" width="80" height="45" alt="" loading="lazy" decoding="async">進球戰術拆解</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/TheMoustafa_/status/2131471102853722370" target="_blank" rel="noopener">@TheMoustafa_</a></td><td role="cell" class="c-how">約 30 分鐘</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="messi-goal-breakdown" aria-label="複製 進球戰術拆解 的提示詞"><span>複製</span></button><button type="button" data-open="messi-goal-breakdown" aria-label="看全文：進球戰術拆解 的提示詞">看全文</button></td></tr>
 <tr class="row" role="row" data-id="linea-gt" data-m="Astra 6.3" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#linea-gt" data-open="linea-gt" aria-haspopup="dialog"><img src="thumbs/linea-gt.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Linea GT</a></th><td role="cell" class="c-date"><time datetime="2026-12-12">2026/12/12</time></td><td role="cell" class="c-model">Astra 6.3</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/skirano/status/2131468244158726622" target="_blank" rel="noopener">@skirano</a></td><td role="cell" class="c-how">1 則提示詞，跑 24 小時</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="linea-gt" aria-label="複製 Linea GT 的提示詞"><span>複製</span></button><button type="button" data-open="linea-gt" aria-label="看全文：Linea GT 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="kyoto-moss-garden" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#kyoto-moss-garden" data-open="kyoto-moss-garden" aria-haspopup="dialog"><img src="thumbs/kyoto-moss-garden.webp" width="80" height="45" alt="" loading="lazy" decoding="async">京都苔庭</a></th><td role="cell" class="c-date"><time datetime="2026-11-26">2026/11/26</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/KanaWorks_AI/status/2125773511738511621" target="_blank" rel="noopener">@KanaWorks_AI</a></td><td role="cell" class="c-how">Godot 4.7.2，旁白和配樂用 ElevenLabs</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/KanaWorks_AI/status/2125773511738511621" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="kyoto-moss-garden" aria-label="複製 京都苔庭 的提示詞"><span>複製</span></button><button type="button" data-open="kyoto-moss-garden" aria-label="看全文：京都苔庭 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="paper-stack-house" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#paper-stack-house" data-open="paper-stack-house" aria-haspopup="dialog"><img src="thumbs/paper-stack-house.webp" width="80" height="45" alt="" loading="lazy" decoding="async">34 層紙片屋</a></th><td role="cell" class="c-date"><time datetime="2026-11-21">2026/11/21</time></td><td role="cell" class="c-model">Gemini 4 Neon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/KanaWorks_AI/status/2124117901766787244" target="_blank" rel="noopener">@KanaWorks_AI</a></td><td role="cell" class="c-how">一個 HTML，語音和配樂用 ElevenLabs</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="paper-stack-house" aria-label="複製 34 層紙片屋 的提示詞"><span>複製</span></button><button type="button" data-open="paper-stack-house" aria-label="看全文：34 層紙片屋 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="turn-based-fantasy" data-m="Fable 5.2" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#turn-based-fantasy" data-open="turn-based-fantasy" aria-haspopup="dialog"><img src="thumbs/turn-based-fantasy.webp" width="80" height="45" alt="" loading="lazy" decoding="async">回合制奇幻冒險</a></th><td role="cell" class="c-date"><time datetime="2026-11-19">2026/11/19</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/MengTo/status/2123355714693521766" target="_blank" rel="noopener">@MengTo</a></td><td role="cell" class="c-how">兩天，評分從 3.8 升到 7.6</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="turn-based-fantasy" aria-label="複製 回合制奇幻冒險 的提示詞"><span>複製</span></button><button type="button" data-open="turn-based-fantasy" aria-label="看全文：回合制奇幻冒險 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="dockyard-squad" data-m="Gemini 4" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#dockyard-squad" data-open="dockyard-squad" aria-haspopup="dialog"><img src="thumbs/dockyard-squad.webp" width="80" height="45" alt="" loading="lazy" decoding="async">船塢小隊</a></th><td role="cell" class="c-date"><time datetime="2026-11-17">2026/11/17</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/vamsibatchuk/status/2122509308797579477" target="_blank" rel="noopener">@vamsibatchuk</a></td><td role="cell" class="c-how">20 多個代理分工，36 位評審並排比較</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="dockyard-squad" aria-label="複製 船塢小隊 的提示詞"><span>複製</span></button><button type="button" data-open="dockyard-squad" aria-label="看全文：船塢小隊 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="marigold" data-m="Gemini 4" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#marigold" data-open="marigold" aria-haspopup="dialog"><img src="thumbs/marigold.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Marigold</a></th><td role="cell" class="c-date"><time datetime="2026-11-16">2026/11/16</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/chetaslua/status/2122264764319666388" target="_blank" rel="noopener">@chetaslua</a></td><td role="cell" class="c-how">不使用 3D 引擎</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="marigold" aria-label="複製 Marigold 的提示詞"><span>複製</span></button><button type="button" data-open="marigold" aria-label="看全文：Marigold 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="roverkit" data-m="Fable 5.2" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#roverkit" data-open="roverkit" aria-haspopup="dialog"><img src="thumbs/roverkit.webp" width="80" height="45" alt="" loading="lazy" decoding="async">RoverKit 機器車教室</a></th><td role="cell" class="c-date"><time datetime="2026-11-14">2026/11/14</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/DilumSanjaya/status/2121286147393651085" target="_blank" rel="noopener">@DilumSanjaya</a></td><td role="cell" class="c-how">作者說一開始只是實驗</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="roverkit" aria-label="複製 RoverKit 機器車教室 的提示詞"><span>複製</span></button><button type="button" data-open="roverkit" aria-label="看全文：RoverKit 機器車教室 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="dino-canyon" data-m="Gemini 4" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#dino-canyon" data-open="dino-canyon" aria-haspopup="dialog"><img src="thumbs/dino-canyon.webp" width="80" height="45" alt="" loading="lazy" decoding="async">小恐龍 3D 峽谷跑酷</a></th><td role="cell" class="c-date"><time datetime="2026-11-14">2026/11/14</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/Google/status/2121274901898170752" target="_blank" rel="noopener">@Google</a></td><td role="cell" class="c-how">官方示範，先畫圖、再建模、最後做成遊戲</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="dino-canyon" aria-label="複製 小恐龍 3D 峽谷跑酷 的提示詞"><span>複製</span></button><button type="button" data-open="dino-canyon" aria-label="看全文：小恐龍 3D 峽谷跑酷 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="fifty-cars" data-m="Fable 5.2" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#fifty-cars" data-open="fifty-cars" aria-haspopup="dialog"><img src="thumbs/fifty-cars.webp" width="80" height="45" alt="" loading="lazy" decoding="async">50 輛車自己學開車</a></th><td role="cell" class="c-date"><time datetime="2026-11-12">2026/11/12</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/imjustnewatai/status/2120695368874631226" target="_blank" rel="noopener">@imjustnewatai</a></td><td role="cell" class="c-how">作者沒有告訴它們怎麼開</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="fifty-cars" aria-label="複製 50 輛車自己學開車 的提示詞"><span>複製</span></button><button type="button" data-open="fifty-cars" aria-label="看全文：50 輛車自己學開車 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="beauty-short" data-m="Fable 5.2" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#beauty-short" data-open="beauty-short" aria-haspopup="dialog"><img src="thumbs/beauty-short.webp" width="80" height="45" alt="" loading="lazy" decoding="async">《美》</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/thomaszhou_/status/2120389154970509666" target="_blank" rel="noopener">@thomaszhou_</a></td><td role="cell" class="c-how">一句話，畫面和聲音都由程式算出</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/thomaszhou_/status/2120389154970509666" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="beauty-short" aria-label="複製 《美》 的提示詞"><span>複製</span></button><button type="button" data-open="beauty-short" aria-label="看全文：《美》 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="training-symphony" data-m="Fable 5.2" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#training-symphony" data-open="training-symphony" aria-haspopup="dialog"><img src="thumbs/training-symphony.webp" width="80" height="45" alt="" loading="lazy" decoding="async">像訓練模型的交響曲</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/imjustnewatai/status/2120383964686729410" target="_blank" rel="noopener">@imjustnewatai</a></td><td role="cell" class="c-how">只請它發明一種新的音樂形式</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="training-symphony" aria-label="複製 像訓練模型的交響曲 的提示詞"><span>複製</span></button><button type="button" data-open="training-symphony" aria-label="看全文：像訓練模型的交響曲 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="yonkers-mech" data-m="Gemini 4" data-c="影片與動畫" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#yonkers-mech" data-open="yonkers-mech" aria-haspopup="dialog"><img src="thumbs/yonkers-mech.webp" width="80" height="45" alt="" loading="lazy" decoding="async">揚克斯變成巨大機甲</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/simonw/status/2120258951594037732" target="_blank" rel="noopener">@simonw</a></td><td role="cell" class="c-how">一句話，使用 OpenStreetMap 資料</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/simonw/status/2120258951594037732" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="yonkers-mech" aria-label="複製 揚克斯變成巨大機甲 的提示詞"><span>複製</span></button><button type="button" data-open="yonkers-mech" aria-label="看全文：揚克斯變成巨大機甲 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="train-cab" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#train-cab" data-open="train-cab" aria-haspopup="dialog"><img src="thumbs/train-cab.webp" width="80" height="45" alt="" loading="lazy" decoding="async">電車駕駛座</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/emollick/status/2120198832202125322" target="_blank" rel="noopener">@emollick</a></td><td role="cell" class="c-how">給影片，請它用程式重現</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="train-cab" aria-label="複製 電車駕駛座 的提示詞"><span>複製</span></button><button type="button" data-open="train-cab" aria-label="看全文：電車駕駛座 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="quiet-elevation" data-m="Gemini 4" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#quiet-elevation" data-open="quiet-elevation" aria-haspopup="dialog"><img src="thumbs/quiet-elevation.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Quiet Elevation</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/chanelluuh/status/2120195547940397494" target="_blank" rel="noopener">@chanelluuh</a></td><td role="cell" class="c-how">在 AI Studio 製作，約 10 分鐘玩完</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="quiet-elevation" aria-label="複製 Quiet Elevation 的提示詞"><span>複製</span></button><button type="button" data-open="quiet-elevation" aria-label="看全文：Quiet Elevation 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="eiffel-construction" data-m="Gemini 4" data-c="教學與解說" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#eiffel-construction" data-open="eiffel-construction" aria-haspopup="dialog"><span class="nopic" aria-hidden="true"></span>看懂鐵塔怎麼蓋</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/choblin29/status/2120189430782734608" target="_blank" rel="noopener">@choblin29</a></td><td role="cell" class="c-how">多個代理分工，反覆疊圖檢查</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/choblin29/status/2120189430782734608" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="eiffel-construction" aria-label="複製 看懂鐵塔怎麼蓋 的提示詞"><span>複製</span></button><button type="button" data-open="eiffel-construction" aria-label="看全文：看懂鐵塔怎麼蓋 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="aftertype" data-m="Gemini 4" data-c="網站與工具" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#aftertype" data-open="aftertype" aria-haspopup="dialog"><img src="thumbs/aftertype.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Aftertype 海報編輯器</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2120186426314903886" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">追問一次，修復原和匯出</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="aftertype" aria-label="複製 Aftertype 海報編輯器 的提示詞"><span>複製</span></button><button type="button" data-open="aftertype" aria-label="看全文：Aftertype 海報編輯器 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="paper-weather" data-m="Gemini 4" data-c="網站與工具" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#paper-weather" data-open="paper-weather" aria-haspopup="dialog"><img src="thumbs/paper-weather.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Paper Weather 立體書城市</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2120186389971243141" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">追問三次：修錯、改立體、調翻頁</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="paper-weather" aria-label="複製 Paper Weather 立體書城市 的提示詞"><span>複製</span></button><button type="button" data-open="paper-weather" aria-label="看全文：Paper Weather 立體書城市 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="vela-teardown" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#vela-teardown" data-open="vela-teardown" aria-haspopup="dialog"><img src="thumbs/vela-teardown.webp" width="80" height="45" alt="" loading="lazy" decoding="async">VELA 產品拆解</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2120186354877522431" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">附 20 秒自動導覽</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="vela-teardown" aria-label="複製 VELA 產品拆解 的提示詞"><span>複製</span></button><button type="button" data-open="vela-teardown" aria-label="看全文：VELA 產品拆解 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="tideforge" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#tideforge" data-open="tideforge" aria-haspopup="dialog"><img src="thumbs/tideforge.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Tideforge</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2120186202271945137" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">1,048,576 顆粒子，沒有追問</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="tideforge" aria-label="複製 Tideforge 的提示詞"><span>複製</span></button><button type="button" data-open="tideforge" aria-label="看全文：Tideforge 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="orrery" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#orrery" data-open="orrery" aria-haspopup="dialog"><img src="thumbs/orrery.webp" width="80" height="45" alt="" loading="lazy" decoding="async">機械星象儀</a></th><td role="cell" class="c-date"><time datetime="2026-11-11">2026/11/11</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/kimmonismus/status/2120186125591646250" target="_blank" rel="noopener">@kimmonismus</a></td><td role="cell" class="c-how">追問一次，調整構圖</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="orrery" aria-label="複製 機械星象儀 的提示詞"><span>複製</span></button><button type="button" data-open="orrery" aria-label="看全文：機械星象儀 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="blueprint-walkthrough" data-m="Fable 5.2" data-c="網站與工具" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#blueprint-walkthrough" data-open="blueprint-walkthrough" aria-haspopup="dialog"><img src="thumbs/blueprint-walkthrough.webp" width="80" height="45" alt="" loading="lazy" decoding="async">平面圖變成 3D 看房</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/everestchris6/status/2120175941616128277" target="_blank" rel="noopener">@everestchris6</a></td><td role="cell" class="c-how">影片長 10 秒</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/everestchris6/status/2120175941616128277" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="blueprint-walkthrough" aria-label="複製 平面圖變成 3D 看房 的提示詞"><span>複製</span></button><button type="button" data-open="blueprint-walkthrough" aria-label="看全文：平面圖變成 3D 看房 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="rome-ad320" data-m="Fable 5.2" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#rome-ad320" data-open="rome-ad320" aria-haspopup="dialog"><img src="thumbs/rome-ad320.webp" width="80" height="45" alt="" loading="lazy" decoding="async">西元 320 年的羅馬</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/petergostev/status/2120167560700383572" target="_blank" rel="noopener">@petergostev</a></td><td role="cell" class="c-how">跑了一整晚，約 2,618 美元</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="rome-ad320" aria-label="複製 西元 320 年的羅馬 的提示詞"><span>複製</span></button><button type="button" data-open="rome-ad320" aria-label="看全文：西元 320 年的羅馬 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="origami-crane" data-m="Fable 5.2" data-c="教學與解說" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#origami-crane" data-open="origami-crane" aria-haspopup="dialog"><img src="thumbs/origami-crane.webp" width="80" height="45" alt="" loading="lazy" decoding="async">一步步摺出紙鶴</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">教學與解說</td><td role="cell" class="c-by"><a href="https://x.com/ryoma_nakajima/status/2120052388434473233" target="_blank" rel="noopener">@ryoma_nakajima</a></td><td role="cell" class="c-how">用作者自己的影片工具輸出</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="origami-crane" aria-label="複製 一步步摺出紙鶴 的提示詞"><span>複製</span></button><button type="button" data-open="origami-crane" aria-label="看全文：一步步摺出紙鶴 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="liberty-1886" data-m="Fable 5.2" data-c="3D 場景與模擬" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#liberty-1886" data-open="liberty-1886" aria-haspopup="dialog"><img src="thumbs/liberty-1886.webp" width="80" height="45" alt="" loading="lazy" decoding="async">1886 紐約漂浮島</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/semichenkko/status/2119960596951236675" target="_blank" rel="noopener">@semichenkko</a></td><td role="cell" class="c-how">沒用外掛，作者附上第一版對照</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/semichenkko/status/2119960900496978043" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="liberty-1886" aria-label="複製 1886 紐約漂浮島 的提示詞"><span>複製</span></button><button type="button" data-open="liberty-1886" aria-label="看全文：1886 紐約漂浮島 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="history-of-writing" data-m="Fable 5.2" data-c="影片與動畫" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#history-of-writing" data-open="history-of-writing" aria-haspopup="dialog"><img src="thumbs/history-of-writing.webp" width="80" height="45" alt="" loading="lazy" decoding="async">文字的歷史</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">影片與動畫</td><td role="cell" class="c-by"><a href="https://x.com/rileybrown/status/2119946022767980985" target="_blank" rel="noopener">@rileybrown</a></td><td role="cell" class="c-how">作者說只用一個提示詞</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="history-of-writing" aria-label="複製 文字的歷史 的提示詞"><span>複製</span></button><button type="button" data-open="history-of-writing" aria-label="看全文：文字的歷史 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="mirror-earth" data-m="Fable 5.2" data-c="遊戲" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#mirror-earth" data-open="mirror-earth" aria-haspopup="dialog"><img src="thumbs/mirror-earth.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Mirror Earth</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">遊戲</td><td role="cell" class="c-by"><a href="https://x.com/mattshumer_/status/2119877065701036047" target="_blank" rel="noopener">@mattshumer_</a></td><td role="cell" class="c-how">作者說可以在瀏覽器直接玩</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="mirror-earth" aria-label="複製 Mirror Earth 的提示詞"><span>複製</span></button><button type="button" data-open="mirror-earth" aria-label="看全文：Mirror Earth 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="daybreak-switch" data-m="Fable 5.2" data-c="網站與工具" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#daybreak-switch" data-open="daybreak-switch" aria-haspopup="dialog"><img src="thumbs/daybreak-switch.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Daybreak Switch 日夜開關</a></th><td role="cell" class="c-date"><time datetime="2026-11-10">2026/11/10</time></td><td role="cell" class="c-model">Fable 5.2</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/vib3coded/status/2119876781700505627" target="_blank" rel="noopener">@vib3coded</a></td><td role="cell" class="c-how">10 分鐘，8.43 美元</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/vib3coded/status/2119877121732419838" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="daybreak-switch" aria-label="複製 Daybreak Switch 日夜開關 的提示詞"><span>複製</span></button><button type="button" data-open="daybreak-switch" aria-label="看全文：Daybreak Switch 日夜開關 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="rainbow-jelly" data-m="Gemini 4" data-c="3D 場景與模擬" data-s="derived"><th role="rowheader" scope="row" class="c-title"><a href="#rainbow-jelly" data-open="rainbow-jelly" aria-haspopup="dialog"><img src="thumbs/rainbow-jelly.webp" width="80" height="45" alt="" loading="lazy" decoding="async">彩虹果凍實驗台</a></th><td role="cell" class="c-date"><time datetime="2026-10-30">2026/10/30</time></td><td role="cell" class="c-model">Gemini 4 Carbon</td><td role="cell" class="c-cat">3D 場景與模擬</td><td role="cell" class="c-by"><a href="https://x.com/0xRhinoX/status/2115891194383200515" target="_blank" rel="noopener">@0xRhinoX</a></td><td role="cell" class="c-how">32 分鐘，4.30 美元</td><td role="cell" class="c-src">推導，非作者原文</td><td role="cell" class="do"><button type="button" data-copy="rainbow-jelly" aria-label="複製 彩虹果凍實驗台 的提示詞"><span>複製</span></button><button type="button" data-open="rainbow-jelly" aria-label="看全文：彩虹果凍實驗台 的提示詞">看全文</button></td></tr>
+<tr class="row" role="row" data-id="room-studio" data-m="Gemini 4" data-c="網站與工具" data-s="rewritten"><th role="rowheader" scope="row" class="c-title"><a href="#room-studio" data-open="room-studio" aria-haspopup="dialog"><img src="thumbs/room-studio.webp" width="80" height="45" alt="" loading="lazy" decoding="async">Room Studio 佈置房間</a></th><td role="cell" class="c-date"><time datetime="2026-10-14">2026/10/14</time></td><td role="cell" class="c-model">Gemini 4 Argon</td><td role="cell" class="c-cat">網站與工具</td><td role="cell" class="c-by"><a href="https://x.com/alwayspriyesh/status/2110243527355736460" target="_blank" rel="noopener">@alwayspriyesh</a></td><td role="cell" class="c-how">一次生成，約 2 分鐘，約 1 美元</td><td role="cell" class="c-src">作者公開，改寫版 <a href="https://x.com/alwayspriyesh/status/2110243620737745008" target="_blank" rel="noopener">讀作者原文</a></td><td role="cell" class="do"><button type="button" data-copy="room-studio" aria-label="複製 Room Studio 佈置房間 的提示詞"><span>複製</span></button><button type="button" data-open="room-studio" aria-label="看全文：Room Studio 佈置房間 的提示詞">看全文</button></td></tr>
 </tbody></table>
 </div>
 <div class="none" id="none" hidden><p>沒有符合的作品。</p><button class="btn" type="button" id="reset">顯示全部</button></div>
 </main>
 <dialog id="view" aria-labelledby="v-title"><div class="sheet">
-<div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="nopic" id="v-nopic" hidden>這件不放縮圖</span><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
 <h2 id="v-title"></h2><dl id="v-info"></dl></div>
 <div class="v-top"><p id="v-pos"></p>
 <button class="ico" id="v-prev" type="button" aria-label="上一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="ico" id="v-next" type="button" aria-label="下一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="ico" id="v-close" type="button" autofocus aria-label="關閉"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
@@ -1780,27 +3797,28 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 <div class="cols">
 <section>
 <h2>關於這一頁</h2>
-<p>這裡整理了大家在 X 上分享、用 GPT-6.3 Astra 和 Claude Opus 5.6 做出來的作品。你可以點縮圖到原貼文看影片，再複製提示詞，自己試著做一個。</p>
-<p>目前有 28 件：GPT-6.3 Astra 13 件，Claude Opus 5.6 15 件。分類有遊戲 13 件、影片與動畫 5 件、3D 場景與模擬 4 件、網站與工具 3 件、教學與解說 3 件。</p>
+<p>這裡整理了大家在 X 上分享、用 GPT-6.3 Astra、Claude Opus 5.6、Claude Fable 5.2 和 Gemini 4 做出來的作品。你可以點縮圖到原貼文看影片，再複製提示詞，自己試著做一個。</p>
+<p>目前有 64 件，使用的模型有 GPT-6.3 Astra（17 件）、Claude Opus 5.6（19 件）、Claude Fable 5.2（12 件）、Gemini 4（16 件）。分類有遊戲 20 件、影片與動畫 12 件、3D 場景與模擬 17 件、網站與工具 8 件、教學與解說 7 件。</p>
 <h3>怎麼用</h3>
 <p>先用上方的按鈕選模型、分類或提示詞來源，或直接搜尋。卡片上的提示詞只顯示兩行，點作品名稱會打開全文，左右方向鍵可以換下一件。按「複製」，再貼到你使用的模型。日期可以切換新舊順序，「網格」和「列表」可以切換顯示方式。</p>
 </section>
 <section>
 <h2>資料怎麼來</h2>
 <ul>
-<li><b>作者公開，改寫版：</b>作者公開過提示詞，這裡放的是照原結構重寫的版本，附原文連結。共 7 件。</li>
-<li><b>推導，非作者原文：</b>作者沒有公開完整的提示詞，內容是從影片和貼文推測的。共 21 件。</li>
+<li><b>作者公開，改寫版：</b>作者公開過提示詞，這裡放的是照原結構重寫的版本，附原文連結。共 20 件。</li>
+<li><b>推導，非作者原文：</b>作者沒有公開完整的提示詞，內容是從影片和貼文推測的。共 44 件。</li>
 <li>每則貼文都打開看過。影片只看了幾個片段，沒有從頭看完，也沒有實際試用或試玩。</li>
 <li>日期是 X 貼文發布的日期，以台灣時間為準。</li>
-<li>縮圖是各則貼文影片裡的一個畫面，點了會回到作者的貼文。</li>
+<li>縮圖是各則貼文影片裡的一個畫面，有些裁過邊，點了會回到作者的貼文。「看懂鐵塔怎麼蓋」和「拼回龐貝的天花板」的畫面含有他人的圖片或掃描資料，所以不放縮圖。</li>
 <li>提示詞都還沒有實際跑過。製作時間、費用和檔案大小是作者自己的說法。</li>
 </ul>
 </section>
 <section>
 <h2>好提示詞的共通點</h2>
 <ul>
-<li><b>要求自己驗收：</b>Dusk sim 要求截圖檢查再交件，HANAMI GP 要求完整跑完一場比賽才能說做好了。</li>
+<li><b>要求自己驗收：</b>Dusk sim 要求截圖檢查再交件，一張圖倒推繪畫過程要求最後一格和原圖相減，差異必須是零。</li>
 <li><b>先能動，再精修：</b>SHUTO EDENFALL 的第二則提示詞才換掉暫代品、提高質感。</li>
+<li><b>沒測過就說沒測過：</b>Room Studio 要求完成後列出測過和沒測的項目。</li>
 <li><b>寫具體的畫面規則：</b>Dusk sim 寫像素高度和各區顏色，夕陽林道行車寫鏡頭位置和太陽方向。</li>
 <li><b>說清楚做給誰看：</b>Little Wing 吉他課的原文只有一句，但交代了對象的程度和兩種同步畫面。</li>
 <li><b>範圍小，細節多：</b>巨浪衝浪只有一道浪，GILT TIDE 看到的就是一個任務。</li>
@@ -1808,7 +3826,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 </section>
 <section>
 <h2>常見問題</h2>
-<h3>這一頁收了什麼？</h3><p>收了 28 件在 X 上附影片的 AI 作品，GPT-6.3 Astra 13 件，Claude Opus 5.6 15 件。分類有遊戲 13 件、影片與動畫 5 件、3D 場景與模擬 4 件、網站與工具 3 件、教學與解說 3 件。每件都有縮圖、原貼文連結和一份可以複製的提示詞。</p><h3>這些提示詞是作者的原文嗎？</h3><p>不是。有 7 件的作者公開了提示詞（HANAMI GP、HALFLIGHT、Dusk sim、SHUTO EDENFALL、夕陽林道行車、Little Wing 吉他課、Paris Métro），這裡放的是照原結構改寫的版本，並附上原文連結。其餘 21 件是從影片和貼文推導的。</p><h3>直接貼上就能做出一樣的作品嗎？</h3><p>不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。</p><h3>Astra 6.3 和 Opus 5.6 哪個做得比較好？</h3><p>這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較兩個模型。</p><h3>作品日期是什麼日期？</h3><p>是作者在 X 發布那則貼文的日期，換算成台灣時間，不是作品開始製作的日期。</p><h3>影片在哪裡看？</h3><p>點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面。</p>
+<h3>這一頁收了什麼？</h3><p>收了 64 件在 X 上附影片的 AI 作品，使用的模型有 GPT-6.3 Astra（17 件）、Claude Opus 5.6（19 件）、Claude Fable 5.2（12 件）、Gemini 4（16 件）。分類有遊戲 20 件、影片與動畫 12 件、3D 場景與模擬 17 件、網站與工具 8 件、教學與解說 7 件。每件都有原貼文連結和一份可以複製的提示詞。</p><h3>這些提示詞是作者的原文嗎？</h3><p>不是。有 20 件的作者公開了提示詞，這裡放的是照原結構改寫的版本，並附上原文連結，用上方的「作者公開」可以只看這些。其餘 44 件是從影片和貼文推導的。每張卡片都有標示。</p><h3>直接貼上就能做出一樣的作品嗎？</h3><p>不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。</p><h3>哪個模型做得比較好？</h3><p>這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較模型。</p><h3>作品日期是什麼日期？</h3><p>是作者在 X 發布那則貼文的日期，換算成台灣時間，不是作品開始製作的日期。</p><h3>影片在哪裡看？</h3><p>點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面，有 2 件的畫面含有他人的圖片或掃描資料，所以不放縮圖。</p>
 </section>
 </div>
 <p class="end">最後更新：<time datetime="2026-12-25">2026 年 12 月 25 日</time>。作品、影片和縮圖的權利屬於各原作者。</p>
@@ -1819,15 +3837,17 @@ const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById
 const works=id('works'),box=id('view'),pick={m:'',c:'',s:''};
 const items=$('.case').map(card=>{
   const row=works.querySelector(`.row[data-id="${card.id}"]`);
-  return {id:card.id,card,row,d:card.dataset,t:+card.dataset.t,prompt:id('p-'+card.id).textContent,text:[card.dataset.m,card.dataset.c,...['h2','.by','pre'].map(s=>card.querySelector(s).textContent),row.querySelector('.c-how').textContent].join(' ').toLowerCase()};
+  return {id:card.id,card,row,d:card.dataset,t:+card.dataset.t,prompt:id('p-'+card.id).textContent,text:[...['.meta','h2','.by','pre'].map(s=>card.querySelector(s).textContent),row.querySelector('.c-how').textContent].join(' ').toLowerCase()};
 });
 let words=[],old=false,cur=null;
 // 有支援的瀏覽器用平滑換位，沒有支援或使用者要求減少動態時直接切換
+// 只替畫面附近的卡片做換位，作品多也不會卡
+const near=()=>{const r=items.map(i=>i.card.getBoundingClientRect());items.forEach((i,n)=>i.card.classList.toggle('near',r[n].width>0&&r[n].bottom>-300&&r[n].top<innerHeight+300))};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let turn=0;
 const move=(kind,fn,end=()=>{})=>{
   if(calm.matches||!document.startViewTransition){fn();end();return}
-  const mine=++turn;root.dataset.vt=kind;
-  const v=document.startViewTransition(fn);v.ready.catch(()=>{});
+  const mine=++turn;if(kind==='list')near();root.dataset.vt=kind;
+  const v=document.startViewTransition(()=>{fn();if(kind==='list')near()});v.ready.catch(()=>{});
   v.finished.catch(()=>{}).then(()=>{end();if(mine===turn)delete root.dataset.vt});
 };
 const fits=(i,skip)=>Object.keys(pick).every(k=>k===skip||!pick[k]||i.d[k]===pick[k])&&words.every(w=>i.text.includes(w));
@@ -1875,7 +3895,7 @@ for(const b of $('[data-copy]'))b.addEventListener('click',async()=>{
 const mark=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
 const fill=i=>{
   cur=i.id;const pic=i.card.querySelector('.thumb img'),url=i.card.querySelector('.by a').href,all=seen(),at=all.indexOf(i);
-  if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-link').hidden=!pic;
+  if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-img').hidden=!pic;id('v-nopic').hidden=!!pic;
   id('v-link').href=id('v-x').href=url;id('v-title').textContent=i.card.querySelector('h2').textContent;
   id('v-info').replaceChildren(...[['日期','date'],['模型','model'],['分類','cat'],['作者','by'],['製作過程','how'],['提示詞','src']].flatMap(([t,c])=>{
     const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;b.append(...i.row.querySelector('.c-'+c).cloneNode(true).childNodes);return [a,b]}));
