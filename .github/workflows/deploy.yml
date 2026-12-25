@@ -2,7 +2,7 @@
 name: 更新網站
 on:
   push:
-    branches: [main, auto-build]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
