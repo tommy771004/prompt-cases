@@ -23,7 +23,7 @@ if(!/^https:\/\/[a-z0-9.-]+\/([\w.-]+\/)*$/i.test(site.url??''))bad.push('site.u
 if(!Array.isArray(works)||!works.length)bad.push('works 裡沒有任何作品');
 else works.forEach((w,i)=>{
   const who=`第 ${i+1} 件「${w.title||w.id||'未命名'}」`,no=m=>bad.push(`${who}：${m}`);
-  for(const [k,n] of Object.entries({id:'代號 id',title:'名稱 title',category:'分類 category',model:'模型 model',author:'作者 author',url:'X 連結 url',process:'製作過程 process',prompt:'提示詞 prompt'}))if(!text(w[k]))no(`缺少 ${n}`);
+  for(const [k,n] of Object.entries({id:'代號 id',title:'名稱 title',category:'分類 category',model:'模型 model',author:'作者 author',url:'X 連結 url',prompt:'提示詞 prompt'}))if(!text(w[k]))no(`缺少 ${n}`);
   if(text(w.id)&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.id))no('id 只能用小寫英文、數字和連字號');
   if(text(w.author)&&!/^@\w+$/.test(w.author))no('author 要寫成 @帳號');
   if(w.maker!==undefined&&!/^@\w+$/.test(w.maker))no('maker 要寫成 @帳號');
@@ -89,7 +89,7 @@ const changed=t=>{
 
 // ---------- 整理 ----------
 const list=works.map(w=>({...w,date:posted(w),img:thumb(w.id)})).sort((a,b)=>b.date-a.date);
-for(const w of list){w.iso=taipei(w.date);w.day=`<time datetime="${w.iso}">${slash(w.iso)}</time>`;w.label=w.model+(w.variant?' '+w.variant:'')}
+for(const w of list){w.iso=taipei(w.date);w.day=`<time datetime="${w.iso}">${slash(w.iso)}</time>`;w.label=w.model+(w.variant?' '+w.variant:'');w.process||='貼文沒有說明'}
 const cats=Object.keys(categories).filter(c=>count('category',c)),used=Object.keys(models).filter(m=>count('model',m));
 const BADGE={rewritten:'作者公開，改寫版',derived:'推導，非作者原文'};
 const n=list.length,nr=count('prompt_source','rewritten'),nd=n-nr,off=works.filter(w=>w.no_thumb);
@@ -137,9 +137,9 @@ const faq=[
   ['直接貼上就能做出一樣的作品嗎？','不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。'],
   ['哪個模型做得比較好？','這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較模型。'],
   ['作品日期是什麼日期？','是作者在 X 發布那則貼文的日期，換算成台灣時間，不是作品開始製作的日期。'],
-  ['影片在哪裡看？','點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面'+(off.length?`，有 ${off.length} 件的畫面含有他人的圖片或掃描資料，所以不放縮圖。`:'。')],
+  ['影片在哪裡看？','點縮圖或作者名稱旁的連結，會開啟作者在 X 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面'+(off.length?`，有 ${off.length} 件的畫面含有他人的圖片、掃描資料或商標，所以不放縮圖。`:'。')],
 ];
-const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','和')+'的畫面含有他人的圖片或掃描資料，所以不放縮圖。':'';
+const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','和')+'的畫面含有他人的圖片、掃描資料或商標，所以不放縮圖。':'';
 
 // ---------- 結構化資料 ----------
 const person=a=>({'@type':organizations.includes(a)?'Organization':'Person',name:a});

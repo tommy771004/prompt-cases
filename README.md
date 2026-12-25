@@ -13,7 +13,8 @@
 | 欄位 | 內容 |
 | --- | --- |
 | `id` | 小寫英文、數字和連字號，不能重複 |
-| `title`、`process` | 作品名稱、作者說的製作過程 |
+| `title` | 作品名稱 |
+| `process` | 作者說的製作過程，貼文沒寫就不用填 |
 | `category` | 分類，要先列在 `categories` |
 | `model`、`variant` | 模型要先列在 `models`；`variant` 是版本名稱，可以不填 |
 | `author`、`maker` | X 帳號；貼文帳號不是製作者時才填 `maker` |
