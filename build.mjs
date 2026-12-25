@@ -18,6 +18,7 @@ const bad=[],note=[],seen={id:new Map,url:new Map,prompt:new Map};
 const EXT=['webp','jpg','png'],thumb=id=>EXT.map(x=>`${id}.${x}`).find(f=>existsSync(at('thumbs',f)));
 const text=v=>typeof v==='string'&&v.trim()!=='';
 const guide=w=>!!categories[w.category]?.guide;  // 教學類：只放文字整理，不放縮圖
+const STAT={views:'瀏覽',likes:'讚',replies:'留言',saves:'收藏'};  // 順序就是頁面上的順序
 // X 和 Threads 的貼文編號裡都有發布時間，所以不用另外填日期
 const POST={X:/^https:\/\/x\.com\/\w+\/(?:status|article)\/(\d{15,20})$/,Threads:/^https:\/\/www\.threads\.com\/@[\w.]+\/post\/([\w-]{11})$/};
 const siteOf=w=>Object.keys(POST).find(k=>POST[k].test(w.url??''));
@@ -53,6 +54,12 @@ else works.forEach((w,i)=>{
   if(!['video','image','text',undefined].includes(w.media))no('media 只能填 video、image 或 text，不填就是 video');
   if(w.media==='text'&&!guide(w)&&!text(w.cover))no('純文字貼文沒有縮圖，請在 cover 寫一句顯示在縮圖位置的介紹');
   if(w.media==='text'&&w.no_thumb)no('純文字貼文不用填 no_thumb');
+  // 貼文數據可以不填；貼文沒有顯示的數字就不要寫，不要填 0
+  if(w.stats!==undefined){
+    const {date,...v}=w.stats??{};
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date??''))no('stats.date 要寫讀取日期，例如 2026-12-26');
+    for(const k in v)if(!STAT[k])no(`stats 沒有「${k}」這一欄，只有 ${Object.keys(STAT).join('、')}`);else if(!(Number.isInteger(v[k])&&v[k]>=0)&&!/^\d+(\.\d)?K$/.test(v[k]))no(`stats.${k} 要是整數；貼文只顯示概數時照寫，例如 "1.1K"`);
+  }
   if(thumb(w.id)&&w.no_thumb)no('寫了 no_thumb 卻有縮圖，請留一個');
   for(const k of ['id','url','prompt'])if(text(w[k])){const v=w[k].trim().toLowerCase(),b=seen[k].get(v);if(b)no(`${{id:'id',url:'貼文連結',prompt:'提示詞'}[k]} 和「${b}」重複`);else seen[k].set(v,w.title||w.id)}
 });
@@ -121,12 +128,17 @@ const desc=`${n} 件 AI 案例，分類有${and(cats).replace(/ 和 (?=[^A-Z])/,
 
 // ---------- 卡片、列表、篩選 ----------
 const PLAY='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
+const GO='<svg class="go" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+// 一萬以上寫成「4.7 萬」，貼文只顯示 1.1K 的寫「1.1 千」；完整數字放在 title
+const comma=v=>v.toLocaleString('en-US'),short=v=>{if(typeof v==='string')return v.slice(0,-1)+' 千';if(v<1e4)return comma(v);const [d,u]=v<99995e3?[1e4,'萬']:[1e8,'億'];return (v/d<100?+(v/d).toFixed(1):Math.round(v/d))+' '+u};
+const stats=w=>{const own=Object.keys(STAT).filter(k=>w.stats?.[k]!==undefined);return own.length?`<p class="stats" data-read="${slash(w.stats.date)}">${own.map(k=>{const v=w.stats[k],full=typeof v==='string'?'約 '+comma(Math.round(parseFloat(v)*1000)):comma(v);
+  return `<span${short(v)===full?'':` title="${full}"`}><svg aria-hidden="true"><use href="#i-${k}"/></svg><span class="sr">${STAT[k]} </span><b>${short(v)}</b></span>`}).join('')}</p>`:''};
 const card=base=>(w,i)=>{
   const k=w.id,t=e(w.title),a=e(w.author),u=e(w.url),who=a+(w.maker?`，${w.maker} 製作`:'');
   let pic=w.cover?`<span class="nopic say"><span>${w.cover.split(/(?<=[，、])/).map(x=>`<i>${e(x)}</i>`).join('')}</span></span>`:'<span class="nopic">這件不放縮圖</span>';
   if(w.img){const [x,y]=size(at('thumbs',w.img));pic=`<img src="${base}thumbs/${w.img}" width="${x}" height="${y}" alt="${t} 的${w.still?'貼文圖片':'影片畫面'}，作者 ${a}"${i<3?'':' loading=lazy'} decoding="async">`}
   return `<article class="case" id="${k}" style="--n:c-${k}" data-m="${e(w.model)}" data-c="${e(w.category)}" data-s="${w.prompt_source}" data-t="${w.date.getTime()}">
-<a class="thumb" href="${u}" target="_blank" rel="noopener">${pic}<span class="play">${w.still?'':PLAY}在 ${w.site} 看${w.still?'貼文':'影片'}</span></a>
+<div class="pic"><a class="thumb" href="${u}" target="_blank" rel="noopener">${pic}<span class="play">${w.still?GO:PLAY}<span class="see"><span class="in">在 ${w.site} </span>看${w.still?'貼文':'影片'}</span></span></a>${stats(w)}</div>
 <div class="main">
 <p class="meta"><span>${e(w.label)}</span><span>${e(w.category)}</span>${w.day}</p>
 <h2><a class="open" href="#${k}" data-open="${k}" aria-haspopup="dialog">${t}</a></h2>
@@ -145,6 +157,7 @@ const lesson=w=>{
 <h4><a class="open" href="#${k}" data-open="${k}" aria-haspopup="dialog">${t}</a></h4>
 ${gist(w)}
 <dl class="more"><dt>教什麼</dt><dd>${e(w.teaches)}</dd><dt>步驟</dt><dd><ol>${w.steps.map(s=>`<li>${e(s)}</li>`).join('')}</ol></dd><dt>工具</dt><dd>${e(w.tools.join('、'))}</dd><dt>來源註記</dt><dd>${e(w.note)}。</dd><dt>關於貼文</dt><dd>${e(w.process)}</dd></dl>
+${stats(w)}
 <pre id="p-${k}">${e(w.prompt)}</pre>
 <div class="foot"><b class="badge ${w.prompt_source}">${BADGE[w.prompt_source]}</b><p class="by" title="${a}"><a href="${u}" target="_blank" rel="noopener">${a}</a></p><button class="btn copy" type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製提示詞</span></button></div>
 </div>
@@ -158,7 +171,7 @@ const row=base=>w=>{
     `<th role="rowheader" scope="row" class="c-title"><a href="#${k}" data-open="${k}" aria-haspopup="dialog">${pic}${t}</a></th>`+
     `<td role="cell" class="c-date">${w.day}</td><td role="cell" class="c-model">${e(w.label)}</td><td role="cell" class="c-cat">${e(w.category)}</td>`+
     `<td role="cell" class="c-how">${guide(w)?gist(w):e(w.process)}</td><td role="cell" class="c-src"><span>${BADGE[w.prompt_source]}</span>${orig}</td>`+
-    `<td role="cell" class="c-by"><a title="${e(w.author)}" href="${e(w.url)}" target="_blank" rel="noopener">${e(w.author)}</a></td>`+
+    `<td role="cell" class="c-by"><a title="${e(w.author)}" href="${e(w.url)}" target="_blank" rel="noopener">${e(w.author)}</a>${stats(w)}</td>`+
     `<td role="cell" class="do"><button type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製</span></button>`+
     `<button type="button" data-open="${k}" aria-label="看全文：${t} 的提示詞">看全文</button></td></tr>`;
 };
@@ -200,6 +213,12 @@ const faq=[
 ];
 const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','和')+'的畫面含有作者本人、他人的圖片或商標、看不清楚，或是沒有合適的畫面，所以不放縮圖。':'';
 
+// 貼文數據的說明
+const read=[...new Set(list.filter(w=>w.stats).map(w=>w.stats.date))].sort(),shown=(s,k)=>list.some(w=>w.site===s&&w.stats?.[k]!==undefined);
+const longDate=d=>{const [y,m,x]=d.split('-').map(Number);return `${y} 年 ${m} 月 ${x} 日`};
+const hides=Object.keys(POST).flatMap(s=>{const k=Object.keys(STAT).filter(k=>!shown(s,k)).map(k=>STAT[k]);return list.some(w=>w.site===s)&&k.length?[`${s} 的頁面沒有顯示${and(k).replace(' 和 ','和')}`]:[]});
+const statNote=read.length?`眼睛是瀏覽，也就是貼文被看到的次數，不是影片播放次數；愛心是讚，對話框是留言，書籤是收藏。數字是 ${longDate(read[0])}${read.length>1?`到 ${longDate(read.at(-1))}之間`:''}從公開的貼文頁面讀到的，之後不會自動更新。${hides.length?hides.join('，')+'；':''}沒有顯示的數字就不列。`:'';
+
 // ---------- 結構化資料 ----------
 const person=a=>({'@type':organizations.includes(a)?'Organization':'Person',name:a});
 const itemList=own=>({'@type':'ItemList',numberOfItems:own.length,itemListElement:own.map((w,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:w.title,genre:w.category,url:w.url,...(guide(w)?{abstract:w.teaches}:{}),
@@ -210,7 +229,6 @@ const ldjson=graph=>JSON.stringify({'@context':'https://schema.org','@graph':gra
 // ---------- 頁面 ----------
 const fillIn=(s,put)=>s.replace(/\{\{([A-Z0-9_]+)\}\}/g,(all,k)=>k in put?put[k]:stop([`版型裡的 ${all} 沒有對應的內容`]));
 const tpl=f=>readFileSync(at('src',f),'utf8'),shell=tpl('template.html'),homeAbout=tpl('home.html'),topicAbout=tpl('topic.html');
-const longDate=d=>{const [y,m,x]=d.split('-').map(Number);return `${y} 年 ${m} 月 ${x} 日`};
 const nav=(base,here)=>topics.length?'<nav class="topics" aria-label="主題"><h2>依主題看</h2>'+['模型','分類'].map(k=>topics.some(t=>t.kind===k)?`<div><span>${k==='模型'?'AI 工具':k}</span>${topics.filter(t=>t.kind===k).map(t=>`<a href="${base}${t.slug}/"${t===here?' aria-current="page"':''}>${e(t.label)}</a>`).join('')}</div>`:'').join('')+'</nav>':'';
 const render=({base='',url,own,skip,here,date,graph,...rest})=>fillIn(shell,{TITLE:e(site.title),HOME:site.url,URL:url,LD:ldjson(graph),FILTERS:filters(own,skip),CARDS:cards(base,own,here),ROWS:rows(base,own),
   N:own.length,TOPICS:nav(base,here),UPDATED:date,UPDATED_TW:longDate(date),CRUMB:'',LEAD:'',INK:'',...rest});
@@ -218,7 +236,7 @@ const pages=[];
 
 // 首頁
 pages.push({path:'',date:updated,html:render({INK:tpl('ink.html'),url:site.url,own:list,date:updated,H1:e(site.title),PAGETITLE:e(site.search_title||site.title),DESC:e(desc),
-  ABOUT:fillIn(homeAbout,{N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),GUIDES:guides.length?`<li>「${e(guides[0].category)}」的步驟是重點整理，不是全文。有些長文只讀了一部分，會寫在來源註記。</li>`:'',SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
+  ABOUT:fillIn(homeAbout,{STATS:statNote?`<li><b>貼文數據：</b>${e(statNote)}</li>`:'',N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),GUIDES:guides.length?`<li>「${e(guides[0].category)}」的步驟是重點整理，不是全文。有些長文只讀了一部分，會寫在來源註記。</li>`:'',SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
   graph:[{'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:named.map(m=>({'@type':'Thing',name:models[m].name})),mainEntity:itemList(list)},
     {'@type':'FAQPage',inLanguage:'zh-Hant-TW',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]})});
 
@@ -231,7 +249,7 @@ for(const t of topics){
   const about=t.start.map(([id])=>name(id)),say=`${plain(t.lead)}例如${about.map(x=>`「${x}」`).join('')}，都附原貼文連結。`;
   pages.push({path:t.slug+'/',date,html:render({base:'../',url,own,skip:t.field,here:t,date,H1:e(t.h1),PAGETITLE:e(`${t.h1}：${m} 件案例和做法`),DESC:e(say),
     CRUMB:`<nav class="crumb" aria-label="目前位置"><a href="../">${e(site.title)}</a><i aria-hidden="true">/</i><span aria-current="page">${e(t.label)}</span></nav>`,LEAD:`<p class="lead">${e(plain(t.lead))}</p>`,
-    ABOUT:fillIn(topicAbout,{BASE:'../',N:m,INTRO:rich(t.intro),SPREAD:e(spread),SOURCES:r?`其中 ${r} 件的提示詞由作者公開後改寫${m>r?`，${m-r} 件是推導的`:''}。`:'提示詞都是推導的。',
+    ABOUT:fillIn(topicAbout,{BASE:'../',STATS:own.some(w=>w.stats)?`<p>貼文數據：${e(statNote)}</p>`:'',N:m,INTRO:rich(t.intro),SPREAD:e(spread),SOURCES:r?`其中 ${r} 件的提示詞由作者公開後改寫${m>r?`，${m-r} 件是推導的`:''}。`:'提示詞都是推導的。',
       POINTS:t.points.map(([a,b])=>`<li><b>${e(a)}：</b>${rich(b)}</li>`).join('\n'),START:t.start.map(([id,why])=>`<li>${link(id)}：${rich(why)}</li>`).join('\n')}),
     graph:[{'@type':'CollectionPage',url,name:t.h1,description:say,inLanguage:'zh-Hant-TW',dateModified:date,isPartOf:{'@type':'CollectionPage',url:site.url,name:site.title},about:{'@type':'Thing',name:t.label},mainEntity:itemList(own)},
       {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:site.title,item:site.url},{'@type':'ListItem',position:2,name:t.label,item:url}]}]})});
