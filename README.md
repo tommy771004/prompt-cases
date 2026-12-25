@@ -17,8 +17,10 @@
 | `process` | 作者說的製作過程，貼文沒寫就不用填 |
 | `category` | 分類，要先列在 `categories` |
 | `model`、`variant` | 模型要先列在 `models`；`variant` 是版本名稱，可以不填 |
-| `author`、`maker` | X 帳號；貼文帳號不是製作者時才填 `maker` |
-| `url` | X 貼文連結，日期由它算出來 |
+| `author`、`maker` | X 或 Threads 帳號；貼文帳號不是製作者時才填 `maker` |
+| `url` | X 或 Threads 的貼文連結，日期由它算出來 |
+| `media` | 可以不填。貼文只有圖片、沒有影片時填 `image`，只有文字時填 `text` |
+| `cover` | 沒有縮圖時，顯示在縮圖位置的一句介紹；`text` 一定要填 |
 | `prompt_source` | `rewritten` 是作者公開後改寫，`derived` 是推導 |
 | `prompt_url` | 作者公開的提示詞原文連結，`rewritten` 一定要填 |
 | `no_thumb` | 不放縮圖時填原因 |

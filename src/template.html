@@ -73,6 +73,7 @@ main{padding-top:28px}
 .case:hover,.case:focus-within{border-color:light-dark(#cfcfc9,#454542);box-shadow:0 18px 40px -20px light-dark(#0000004d,#000)}
 .thumb{position:relative;display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:#111}
 .nopic{display:grid;place-items:center;aspect-ratio:16/9;padding-bottom:12px;background:light-dark(#ecece8,#242422);color:var(--soft);font-size:15px}
+.nopic.say{padding:0 28px 26px;color:var(--ink);font-size:19px;font-weight:600;line-height:1.5;text-align:center;text-wrap:balance}
 .c-title .nopic{flex:none;width:80px;height:45px;padding:0;border-radius:6px}
 .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform .6s var(--ease)}
 .play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:#111111d1;color:#fff;font-size:13px;line-height:30px;transition:background-color .2s}
@@ -174,7 +175,7 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 }
 @media(max-width:640px){
 .head{gap:20px}.tools{flex:1 0 100%;gap:10px}
-.filters{gap:8px;margin-top:20px}.group{width:100%}.group>span{width:46px;margin:0}
+.filters{gap:8px;margin-top:20px}.group{width:100%}.group>span{width:58px;margin:0}
 .group>div{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:3px 16px 3px 3px}
 .group button{padding:0 12px}
 .row{gap:0 10px}.row .c-src{font-size:13px}.row .c-src a,.row .do [data-open]{display:none}.row .do button:last-child,.row .do [data-copy]{padding:0 4px}
@@ -203,13 +204,13 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 window.syncTheme=()=>{const t=r.dataset.theme||(mq.matches?'dark':'light');for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',b.dataset.themeSet===t)};
 mq.addEventListener?.('change',syncTheme);syncTheme()}
 </script>
-<label class="find"><span class="sr">搜尋作品</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.6 3.6"/></svg><input id="q" type="search" placeholder="搜尋作品、作者或提示詞" autocomplete="off" enterkeyhint="search"></label></div>
+<label class="find"><span class="sr">搜尋案例</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.6 3.6"/></svg><input id="q" type="search" placeholder="搜尋作品、作者或提示詞" autocomplete="off" enterkeyhint="search"></label></div>
 </div>
 <div class="filters">{{FILTERS}}</div>
 </div>
 </header>
 <div class="bar"><div class="wrap">
-<p class="count" role="status"><b id="n">{{N}}</b> 件作品<span id="now"></span></p>
+<p class="count" role="status"><b id="n">{{N}}</b> 件案例<span id="now"></span></p>
 <button class="sort" id="sort" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.8 9.4 8 13.5l4.2-4.1"/></svg><span>新到舊</span><span class="sr">，按一下改變日期順序</span></button>
 <div class="switch" role="group" aria-label="顯示方式">
 <button type="button" data-view="grid" aria-pressed="true" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="1.8" y="9.3" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="9.3" width="4.9" height="4.9" rx=".8"/></svg>網格</button>
@@ -221,24 +222,24 @@ mq.addEventListener?.('change',syncTheme);syncTheme()}
 {{CARDS}}
 </div>
 <div class="v-list">
-<table role="table"><caption class="sr">全部作品對照表</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">作品</th><th role="columnheader" scope="col" id="th-date" aria-sort="descending"><button type="button" id="sort2">日期<span id="arrow" aria-hidden="true"> ↓</span></button></th><th role="columnheader" scope="col">模型</th><th role="columnheader" scope="col">分類</th><th role="columnheader" scope="col">作者說的製作過程</th><th role="columnheader" scope="col">提示詞來源</th><th role="columnheader" scope="col">X 貼文</th><th role="columnheader" scope="col">提示詞</th></tr></thead><tbody role="rowgroup">
+<table role="table"><caption class="sr">全部案例對照表</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">作品</th><th role="columnheader" scope="col" id="th-date" aria-sort="descending"><button type="button" id="sort2">日期<span id="arrow" aria-hidden="true"> ↓</span></button></th><th role="columnheader" scope="col">AI 工具</th><th role="columnheader" scope="col">分類</th><th role="columnheader" scope="col">作者說的製作過程</th><th role="columnheader" scope="col">提示詞來源</th><th role="columnheader" scope="col">原貼文</th><th role="columnheader" scope="col">提示詞</th></tr></thead><tbody role="rowgroup">
 {{ROWS}}
 </tbody></table>
 </div>
-<div class="none" id="none" hidden><p>沒有符合的作品。</p><button class="btn" type="button" id="reset">顯示全部</button></div>
+<div class="none" id="none" hidden><p>沒有符合的案例。</p><button class="btn" type="button" id="reset">顯示全部</button></div>
 </main>
 <dialog id="view" aria-labelledby="v-title"><div class="sheet">
-<div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="nopic" id="v-nopic" hidden>這件不放縮圖</span><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="nopic" id="v-nopic" hidden>這件不放縮圖</span><span class="play" id="v-play"></span></a>
 <h2 id="v-title"></h2><dl id="v-info"></dl></div>
 <div class="v-top"><p id="v-pos"></p>
 <button class="ico" id="v-prev" type="button" aria-label="上一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="ico" id="v-next" type="button" aria-label="下一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="ico" id="v-close" type="button" autofocus aria-label="關閉"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
 <div class="v-text"><pre id="v-pre" tabindex="0" role="region" aria-label="完整提示詞"></pre>
-<div class="v-act"><button class="btn big" id="v-copy" type="button" data-copy=""><span>複製提示詞</span></button><a class="btn" id="v-x" target="_blank" rel="noopener">看 X 貼文</a></div></div>
+<div class="v-act"><button class="btn big" id="v-copy" type="button" data-copy=""><span>複製提示詞</span></button><a class="btn" id="v-x" target="_blank" rel="noopener">看原貼文</a></div></div>
 </div></dialog>
 <p class="sr" id="say" role="status"></p>
 <footer id="about"><div class="wrap">
 {{TOPICS}}
-{{ABOUT}}<p class="end">最後更新：<time datetime="{{UPDATED}}">{{UPDATED_TW}}</time>。作品、影片和縮圖的權利屬於各原作者。模型名稱是各公司的商標，本站和這些公司沒有合作關係。</p>
+{{ABOUT}}<p class="end">最後更新：<time datetime="{{UPDATED}}">{{UPDATED_TW}}</time>。作品、影片和縮圖的權利屬於各原作者。模型和產品名稱是各公司的商標，本站和這些公司沒有合作關係。</p>
 </div></footer>
 <script>
 {
@@ -306,9 +307,9 @@ for(const b of $('[data-copy]'))b.addEventListener('click',async()=>{
 const mark=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
 const fill=i=>{
   cur=i.id;const pic=i.card.querySelector('.thumb img'),url=i.card.querySelector('.by a').href,all=seen(),at=all.indexOf(i);
-  if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-img').hidden=!pic;id('v-nopic').hidden=!!pic;
-  id('v-link').href=id('v-x').href=url;id('v-title').textContent=i.card.querySelector('h2').textContent;
-  id('v-info').replaceChildren(...[['日期','date'],['模型','model'],['分類','cat'],['作者','by'],['製作過程','how'],['提示詞','src']].flatMap(([t,c])=>{
+  if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-img').hidden=!pic;id('v-nopic').hidden=!!pic;if(!pic){const from=i.card.querySelector('.nopic'),to=id('v-nopic');to.className=from.className;to.replaceChildren(...from.cloneNode(true).childNodes)}
+  id('v-link').href=id('v-x').href=url;id('v-play').replaceChildren(...i.card.querySelector('.play').cloneNode(true).childNodes);id('v-title').textContent=i.card.querySelector('h2').textContent;
+  id('v-info').replaceChildren(...[['日期','date'],['AI 工具','model'],['分類','cat'],['作者','by'],['製作過程','how'],['提示詞','src']].flatMap(([t,c])=>{
     const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;b.append(...i.row.querySelector('.c-'+c).cloneNode(true).childNodes);return [a,b]}));
   id('v-pre').textContent=i.prompt;id('v-pre').scrollTop=0;box.querySelector('.sheet').scrollTop=0;
   id('v-pos').textContent=at<0?'':`第 ${at+1} 件，共 ${all.length} 件`;id('v-prev').hidden=id('v-next').hidden=at<0||all.length<2;
