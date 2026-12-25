@@ -62,7 +62,10 @@ addEventListener('load',()=>{
   const box=document.getElementById('ink'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)'),night=matchMedia('(prefers-color-scheme:dark)');
   if(window.IntersectionObserver)new IntersectionObserver(([e])=>root.classList.toggle('at-top',e.isIntersecting),{rootMargin:'20px 0px 0px'}).observe(document.querySelector('header'));
   if(navigator.connection?.saveData||getComputedStyle(box).display==='none')return;
-  const N=4,SPAN=3.2,TIME=3400;           // 每景約 3.2 個畫面高；一次水波 3.4 秒
+  const N=4,TIME=3400;                    // 一次水波 3.4 秒
+  let SPAN=3.2;                           // 每景最多 3.2 個畫面高。分頁後頁面變短，就照頁面長度縮短，最少 1.6
+  const fitSpan=()=>{SPAN=Math.min(3.2,Math.max(1.6,(root.scrollHeight/innerHeight-1)/(N-.6)))};fitSpan();
+  if(window.ResizeObserver)new ResizeObserver(fitSpan).observe(document.body);
   const DEEP=[.46,.58,.62,.56];           // 每景的濃度；第一景在標題後面，最淡
   const SIDE=[.82,0,1,1];                 // 手機只看得到一部分，決定看哪一邊
   const COLOR={light:[[47,113,128,1],[31,74,120,1]],dark:[[220,185,112,.88],[185,138,69,.88]]};

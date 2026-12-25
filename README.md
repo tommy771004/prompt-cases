@@ -63,3 +63,7 @@ node build.mjs
 ```
 
 結果在 `dist/`。資料缺漏、重複或連結格式不對時，程式會列出問題並停下來。
+
+## 分頁
+
+每頁 21 件，在 `src/template.html` 的 `SIZE` 改。分頁只在瀏覽器裡做，`index.html` 仍然有全部作品，沒有 JavaScript 的訪客和搜尋引擎都讀得到。改 `SIZE` 時，同一個檔案 CSS 裡的 `nth-child(n+22)` 也要一起改。

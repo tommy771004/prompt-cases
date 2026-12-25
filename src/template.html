@@ -69,7 +69,15 @@ h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;le
 .switch button:hover{color:var(--ink)}
 .switch button[aria-pressed=true]{background:light-dark(#1b1b19,#f3f1eb);color:light-dark(#fff,#1b1b19)}
 .switch.theme button{justify-content:center;width:40px;padding:0}
-main{padding-top:28px}
+main{padding-top:28px;scroll-margin-top:-18px}main:focus{outline:0}
+/* 分頁：程式接手前先只畫第一頁，免得整頁閃一下 */
+.js main:not([data-ready]) :is(.v-grid>.grid>.case,.v-list tbody:first-of-type>.row):nth-child(n+22),.js main:not([data-ready]) .grid+.guides{display:none}
+.pager{margin-top:44px;text-align:center}.pager p{margin:12px 0 0;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pager ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0;padding:0;list-style:none}
+.pager :is(a,span){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 10px;border-radius:999px;font-size:15px;font-variant-numeric:tabular-nums;text-decoration:none;white-space:nowrap}
+.pager a{border:1px solid var(--line);background:var(--card);transition:border-color .15s,color .15s}.pager a:hover{border-color:currentColor}
+.pager a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pager span{color:var(--soft)}.pager .to{padding:0 18px}.pager .to b{font-weight:400}.pager .gap{min-width:24px;padding:0}
 .js [data-view=grid] .v-list,.js [data-view=list] .v-grid{display:none}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .case{display:flex;flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .2s}
@@ -98,8 +106,8 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.8 var(--san
 .g-top{position:relative;z-index:4;display:flex;align-items:center;gap:16px}.guides h2{margin:0;font-size:28px;line-height:1.3;letter-spacing:-.01em}
 .grid:not([hidden])+.guides{margin-top:72px}
 .guides h3{display:flex;align-items:baseline;gap:8px;margin:36px 0 14px;font-size:19px;line-height:1.4}.guides h3 i{font-style:normal;font-size:14px;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
-.guides section[hidden]+section h3{margin-top:0}
-.g-top+section h3{margin-top:24px}
+.g-top+section h3,.g-top~section[hidden]+section:not([hidden]) h3{margin-top:24px}.g-top~section:not([hidden])~section:not([hidden]) h3{margin-top:36px}
+.part{font-size:14px;font-weight:400;color:var(--soft)}.sec .part{margin-left:10px}
 .jump{position:relative;flex:none;width:164px}
 .jump summary{position:relative;padding:7px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none;transition:border-color .15s}.jump summary::-webkit-details-marker{display:none}.jump summary:hover{border-color:currentColor}
 .j-name{display:block;color:var(--soft);font-size:12px;line-height:18px}.j-now{display:block;font-size:14px;line-height:21px;font-weight:600}
@@ -221,11 +229,12 @@ dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
 .case .foot{grid-area:4/1/5/3;padding-top:6px}
 .case .open::after{border-radius:16px}
 .case.guide{display:block}.guide .main{display:flex;padding:0}.guide .gist{margin-top:6px}.case.guide .open::after{border-radius:8px}
-.grid:not([hidden])+.guides{margin-top:44px}.guides h2{font-size:23px}.guides h3{margin:26px 0 10px;font-size:17px}.g-top{gap:12px}.jump{width:150px}.jump nav{left:auto;right:0;width:220px}
+.grid:not([hidden])+.guides{margin-top:44px}.guides h2{font-size:23px}.guides h3{margin:26px 0 10px;font-size:17px}.g-top{gap:12px}.g-top~section:not([hidden])~section:not([hidden]) h3{margin-top:26px}.jump{width:150px}.jump nav{left:auto;right:0;width:220px}
 .case .nopic{padding:0}.case .nopic.say{padding:0 6px;font-size:12px;line-height:1.4}.case .say i{display:inline}
 .case .play{right:5px;bottom:5px;justify-content:center;width:24px;height:24px;padding:0;gap:0;font-size:0}
 .case .play:not(:has(svg)),.case .nopic+.play{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cols{grid-template-columns:minmax(0,1fr)}
+.pager{margin-top:28px}.pager ul{gap:3px;flex-wrap:nowrap}.pager :is(a,span){min-width:40px;padding:0 6px}.pager .gap{min-width:14px;padding:0}.pager .to{min-width:44px;padding:0}.pager .to b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:400px){.bar .switch button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.case:hover,.thumb:hover img{transform:none}}
@@ -262,7 +271,7 @@ mq.addEventListener?.('change',syncTheme);syncTheme()}
 <button type="button" data-view="list" aria-pressed="false" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 3.2h13M1.5 8h13M1.5 12.8h13"/></svg>列表</button>
 </div>
 </div></div>
-<main id="works" class="wrap" data-view="grid">
+<main id="works" class="wrap" data-view="grid" tabindex="-1">
 <div class="v-grid">
 {{CARDS}}
 </div>
@@ -272,6 +281,7 @@ mq.addEventListener?.('change',syncTheme);syncTheme()}
 </table>
 </div>
 <div class="none" id="none" hidden><p>沒有符合的案例。</p><button class="btn" type="button" id="reset">顯示全部</button></div>
+<nav class="pager" id="pager" aria-label="分頁" hidden></nav>
 </main>
 <dialog id="view" aria-labelledby="v-title"><div class="sheet">
 <div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="nopic" id="v-nopic" hidden>這件不放縮圖</span><span class="play" id="v-play"></span></a>
@@ -291,12 +301,13 @@ mq.addEventListener?.('change',syncTheme);syncTheme()}
 const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),root=document.documentElement;
 const works=id('works'),box=id('view'),pick={m:'',c:'',s:''};
 const drops=$('.drop select').map(s=>({s,k:s.dataset.k,o:[...s.options].map((el,n)=>({el,name:$(`.group button[data-k=${s.dataset.k}]`)[n].firstChild.textContent}))}));
-const packs=$('[data-pack]',works).map(p=>({p,all:$('.case,.row',p),h:p.querySelector(':scope>h3')}));  // 整組都被篩掉時，連標題一起收起來
+const packs=$('[data-pack]',works).map(p=>({p,all:$('.case,.row',p),h:p.querySelector(':scope>h3'),th:p.querySelector(':scope>.sec>th')}));  // 這一頁沒有這一組的作品時，連標題一起收起來
 const items=$('.case').map(card=>{
   const row=works.querySelector(`.row[data-id="${card.id}"]`);
   return {id:card.id,card,row,d:card.dataset,t:+card.dataset.t,g:packs.findIndex(x=>x.p===card.closest('[data-pack]')),prompt:id('p-'+card.id).textContent,text:[...['.meta','.open','.by','pre','.more'].map(s=>card.querySelector(s)?.textContent),row.querySelector('.c-how').textContent,card.dataset.c].join(' ').toLowerCase()};
 });
-let words=[],old=false,cur=null;
+let words=[],old=false,cur=null,page=1,hits=items;
+const SIZE=21,NAME={m:'ai',c:'cat',s:'type'};  // 一頁幾件；NAME 是篩選在網址裡的名字
 // 有支援的瀏覽器用平滑換位，沒有支援或使用者要求減少動態時直接切換
 // 只替畫面附近的卡片做換位，作品多也不會卡
 const near=()=>{const r=items.map(i=>i.card.getBoundingClientRect());items.forEach((i,n)=>i.card.classList.toggle('near',r[n].width>0&&r[n].bottom>-300&&r[n].top<innerHeight+300))};
@@ -308,11 +319,53 @@ const move=(kind,fn,end=()=>{})=>{
   v.finished.catch(()=>{}).then(()=>{end();if(mine===turn)delete root.dataset.vt});
 };
 const fits=(i,skip)=>Object.keys(pick).every(k=>k===skip||!pick[k]||i.d[k]===pick[k])&&words.every(w=>i.text.includes(w));
-const seen=()=>items.filter(i=>!i.card.hidden);
+const pageOf=i=>Math.floor(hits.indexOf(i)/SIZE)+1;
+// 篩選、搜尋、排序和頁數都寫在網址裡，重新整理、上一頁和分享都會回到同一頁
+const url=(n=page,hash='')=>{
+  const p=new URLSearchParams(location.search),put=(k,v)=>v?p.set(k,v):p.delete(k);
+  for(const k in NAME)put(NAME[k],pick[k]);
+  put('q',words.join(' '));put('sort',old?'old':'');put('page',n>1?n:'');
+  return location.pathname+(p.size??[...p].length?'?'+p:'')+hash;
+};
+const save=push=>{try{const u=url();if(push&&u!==location.pathname+location.search+location.hash)history.pushState(null,'',u);else history.replaceState(null,'',u)}catch{}};
+const read=()=>{
+  const p=new URLSearchParams(location.search);
+  for(const k in NAME){const v=p.get(NAME[k])||'';pick[k]=$(`.group button[data-k=${k}]`).some(b=>b.dataset.v===v)?v:''}
+  const q=(p.get('q')||'').trim();words=q.toLowerCase().split(/\s+/).filter(Boolean);id('q').value=q;
+  page=Math.max(1,parseInt(p.get('page'),10)||1);
+  if(old!==(p.get('sort')==='old')){old=!old;order()}
+};
+// 頁碼：頭尾、目前這一頁和左右鄰居，中間用點點；手機少放一點
+const slim=matchMedia('(max-width:640px)');
+const pager=()=>{
+  const last=Math.ceil(hits.length/SIZE),nav=id('pager'),near=slim.matches?0:1;nav.hidden=last<2;if(last<2){nav.replaceChildren();return}
+  const show=[];for(let n=1;n<=last;n++)if(n===1||n===last||Math.abs(n-page)<=near)show.push(n);
+  const all=show.flatMap((n,k)=>{const d=k?n-show[k-1]:1;return d===2?[n-1,n]:d>2?[0,n]:[n]});
+  const ul=document.createElement('ul'),add=(n,text,label,cls)=>{
+    const li=document.createElement('li'),x=document.createElement(n?'a':'span');
+    if(n){x.href=url(n);x.dataset.page=n;if(label)x.setAttribute('aria-label',label)}else x.setAttribute('aria-hidden','true');
+    if(cls)x.className=cls;x.append(...text);if(n===page)x.setAttribute('aria-current','page');li.append(x);ul.append(li)};
+  const word=t=>{const b=document.createElement('b');b.textContent=t;return b};
+  add(page>1?page-1:0,['←',word('上一頁')],'上一頁','to');
+  for(const n of all)n?add(n,[String(n)],`第 ${n} 頁`):add(0,['…'],'','gap');
+  add(page<last?page+1:0,[word('下一頁'),'→'],'下一頁','to');
+  const p=document.createElement('p');p.textContent=`第 ${(page-1)*SIZE+1} 到 ${Math.min(page*SIZE,hits.length)} 件，共 ${hits.length} 件`;
+  nav.replaceChildren(ul,p);
+};
 const apply=()=>{
-  for(const i of items)i.card.hidden=i.row.hidden=!fits(i);
-  const n=seen().length;
-  for(const {p,all,h} of packs){const c=all.filter(x=>!x.hidden).length;p.hidden=!c;if(h){h.querySelector('i').textContent=c;const a=works.querySelector(`.jump a[href="#${h.id}"]`);if(a){a.hidden=!c;a.querySelector('i').textContent=c}}}
+  hits=items.filter(i=>fits(i));
+  const n=hits.length;page=Math.min(page,Math.max(1,Math.ceil(n/SIZE)));
+  const from=(page-1)*SIZE,here=new Set(hits.slice(from,from+SIZE));
+  for(const i of items)i.card.hidden=i.row.hidden=!here.has(i);
+  // 一組可能跨頁：標題在每一頁都出現，件數是整組的，再註明接上一頁或下一頁還有
+  packs.forEach(({p,all,h,th},g)=>{
+    p.hidden=all.every(x=>x.hidden);
+    const t=h||th;if(!t)return;
+    const own=hits.filter(i=>th?i.row.parentNode===p:i.g===g),at=own.length?hits.indexOf(own[0]):0,part=[at<from?'接上一頁':'',at+own.length>from+SIZE?'下一頁還有':''].filter(Boolean).join('，');
+    let x=t.querySelector('.part');if(!x){x=document.createElement('span');x.className='part';t.append(x)}x.textContent=p.hidden?'':part;
+    if(h){h.querySelector('i').textContent=own.length;const a=works.querySelector(`.jump a[href="#${h.id}"]`);if(a){a.hidden=!own.length;a.querySelector('i').textContent=own.length}}
+  });
+  pager();
   for(const b of $('.group button')){
     const {k,v}=b.dataset,c=items.filter(i=>fits(i,k)&&(!v||i.d[k]===v)).length;
     b.setAttribute('aria-pressed',pick[k]===v);b.classList.toggle('zero',!c);b.querySelector('i').textContent=c;
@@ -327,10 +380,16 @@ const apply=()=>{
   id('n').textContent=n;id('now').textContent=on.length?'：'+on.join('，'):'';
   id('none').hidden=n>0;works.querySelector('.v-list').hidden=!n;
 };
-for(const b of $('.group button'))b.addEventListener('click',()=>{pick[b.dataset.k]=b.dataset.v;move('list',apply)});
-for(const {s,k} of drops)s.addEventListener('change',()=>{pick[k]=s.value;move('list',apply)});
-id('q').addEventListener('input',e=>{words=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);apply()});
-id('reset').addEventListener('click',()=>{pick.m=pick.c=pick.s='';words=[];id('q').value='';move('list',apply)});
+const toTop=()=>{works.scrollIntoView({block:'start',behavior:'instant'});works.focus({preventScroll:true})};
+const turnTo=n=>{page=n;save(true);move('page',()=>{apply();toTop();id('say').textContent=`第 ${page} 頁，共 ${Math.ceil(hits.length/SIZE)} 頁`})};
+id('pager').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(+a.dataset.page!==page)turnTo(+a.dataset.page)});
+slim.addEventListener?.('change',pager);
+// 換了篩選或搜尋就回到第一頁
+const renew=push=>{page=1;save(push)};
+for(const b of $('.group button'))b.addEventListener('click',()=>{pick[b.dataset.k]=b.dataset.v;renew(true);move('list',apply)});
+for(const {s,k} of drops)s.addEventListener('change',()=>{pick[k]=s.value;renew(true);move('list',apply)});
+id('q').addEventListener('input',e=>{words=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);renew();apply()});
+id('reset').addEventListener('click',()=>{pick.m=pick.c=pick.s='';words=[];id('q').value='';renew(true);move('list',apply)});
 // 日期排序，網格和列表一起換
 const order=()=>{
   items.sort((a,b)=>a.g-b.g||(old?a.t-b.t:b.t-a.t));
@@ -338,7 +397,7 @@ const order=()=>{
   id('sort').classList.toggle('old',old);id('sort').querySelector('span').textContent=old?'舊到新':'新到舊';
   id('arrow').textContent=old?' ↑':' ↓';id('th-date').setAttribute('aria-sort',old?'ascending':'descending');
 };
-for(const b of [id('sort'),id('sort2')])b.addEventListener('click',()=>{old=!old;move('list',order)});
+for(const b of [id('sort'),id('sort2')])b.addEventListener('click',()=>{old=!old;renew(true);const deep=works.getBoundingClientRect().top<0;move('list',()=>{order();apply();if(deep)toTop()})});
 // 網格和列表是同一批作品的兩種顯示方式，篩選共用
 const show=v=>{works.dataset.view=v;for(const b of $('.switch [data-view]'))b.setAttribute('aria-pressed',b.dataset.view===v)};
 for(const b of $('.switch [data-view]'))b.addEventListener('click',()=>{move('view',()=>show(b.dataset.view));try{localStorage.setItem('case-view',b.dataset.view)}catch{}});
@@ -359,9 +418,9 @@ for(const b of $('[data-copy]'))b.addEventListener('click',async()=>{
   clearTimeout(b.t);b.t=setTimeout(()=>{label.textContent=b.label;id('say').textContent=''},2000);
 });
 // 看全文
-const mark=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
+const mark=h=>{try{history.replaceState(null,'',url(page,h))}catch{}};
 const fill=i=>{
-  cur=i.id;const pic=i.card.querySelector('.thumb img'),more=i.card.querySelector('.more'),url=i.card.querySelector('.by a').href,all=seen(),at=all.indexOf(i);
+  cur=i.id;const pic=i.card.querySelector('.thumb img'),more=i.card.querySelector('.more'),url=i.card.querySelector('.by a').href,all=hits,at=all.indexOf(i);
   if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-link').hidden=!!more;id('v-img').hidden=!pic;id('v-nopic').hidden=!!pic;if(!pic&&!more){const from=i.card.querySelector('.nopic'),to=id('v-nopic');to.className=from.className;to.replaceChildren(...from.cloneNode(true).childNodes)}
   id('v-link').href=id('v-x').href=url;if(!more)id('v-play').replaceChildren(...i.card.querySelector('.play').cloneNode(true).childNodes);id('v-title').textContent=i.card.querySelector('.open').textContent;
   id('v-info').replaceChildren(...(more?more.cloneNode(true).childNodes:[]),...(more?[['作者','by'],['日期','date'],['提示詞','src']]:[['日期','date'],['AI 工具','model'],['分類','cat'],['作者','by'],['製作過程','how'],['提示詞','src']]).flatMap(([t,c])=>{
@@ -379,10 +438,11 @@ const open=(k,still)=>{
   move('open',go);
 };
 const close=()=>{
-  const i=items.find(x=>x.id===cur);
-  move('open',()=>{box.close();if(works.dataset.view==='grid')shot(i,true)},()=>shot(i,false));
+  const i=items.find(x=>x.id===cur),to=pageOf(i);
+  // 在視窗裡翻到別頁的作品時，關掉後停在那一頁
+  move('open',()=>{if(to>0&&to!==page){page=to;apply()}box.close();if(works.dataset.view==='grid')shot(i,true)},()=>shot(i,false));
 };
-const step=n=>{const all=seen(),at=all.findIndex(i=>i.id===cur);if(at>=0)fill(all[(at+n+all.length)%all.length])};
+const step=n=>{const all=hits,at=all.findIndex(i=>i.id===cur);if(at>=0)fill(all[(at+n+all.length)%all.length])};
 for(const a of $('[data-open]'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(a.dataset.open)});
 id('v-prev').addEventListener('click',()=>step(-1));id('v-next').addEventListener('click',()=>step(1));id('v-close').addEventListener('click',close);
 box.addEventListener('cancel',e=>{e.preventDefault();close()});
@@ -392,11 +452,16 @@ box.addEventListener('close',()=>{
   mark('');const i=items.find(x=>x.id===cur),a=(works.dataset.view==='grid'?i.card:i.row).querySelector('[data-open]');
   if(document.activeElement?.dataset?.open!==cur)a.focus();
 });
-const link=()=>{const k=location.hash.slice(1);if(k&&items.some(i=>i.id===k))open(k,true)};
-addEventListener('hashchange',link);link();
+// 網址指到某一件或某個教學主題時，先翻到它在的那一頁；被篩掉了就先取消篩選
+const find=f=>{if(!hits.some(f)){pick.m=pick.c=pick.s='';words=[];id('q').value='';apply()}const i=hits.find(f);if(i&&pageOf(i)!==page){page=pageOf(i);apply()}return i};
+const jump=k=>{const g=packs.findIndex(x=>x.h?.id===k);const i=g<0?null:find(i=>i.g===g);if(!i)return;const h=works.dataset.view==='grid'?packs[g].h:i.row.parentNode.querySelector('.sec th');h.tabIndex=-1;h.scrollIntoView({block:'start',behavior:'instant'});h.focus({preventScroll:true})};
+const link=()=>{const k=location.hash.slice(1);if(!k)return;if(items.some(i=>i.id===k)){find(i=>i.id===k);open(k,true)}else jump(k)};
+addEventListener('hashchange',link);
+addEventListener('popstate',()=>{if(box.open&&location.hash.slice(1)!==cur)box.close();read();apply()});
+read();const want=page;apply();works.dataset.ready='';if(want!==page&&!location.hash)save();link();
 // 教學主題選單：選好、點旁邊或按 Esc 就收起來
 for(const m of $('.jump')){
-  m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});
+  m.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();m.open=false;const y=location.href;try{history.pushState(null,'',y)}catch{}jump(a.hash.slice(1));save()});
   m.addEventListener('focusout',e=>{if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false});
   addEventListener('pointerdown',e=>{if(!m.contains(e.target))m.open=false});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
