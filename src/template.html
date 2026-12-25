@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="{{TITLE}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="google-site-verification" content="3UrjhFKhQcjI4t_WU3beAoJeUyrbCGFlBVxriLJl0xU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1b19'/%3E%3Cpath d='m9 10 6 6-6 6M17 22h7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>{const r=document.documentElement;r.classList.add('js');try{const t=localStorage.getItem('case-theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#0f0f0f);--card:light-dark(#fff,#191918);--ink:light-dark(#151514,#f2f2f0);--soft:light-dark(#5f5f5b,#a8a8a3);--line:light-dark(#e3e3df,#2d2d2b);--panel:light-dark(#f1f1ee,#242422);--hot:light-dark(#c8321a,#ff7a61);--ease:cubic-bezier(.2,.8,.2,1);--sans:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:color .15s}a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tools{display:flex;align-items:center;gap:12px;flex:0 1 392px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-top:clamp(28px,6vw,80px)}
+h1{margin:0;font-size:clamp(30px,3.9vw,52px);line-height:1.15;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
+.find{position:relative;display:block;flex:1}
+.find svg{position:absolute;left:16px;top:15px;color:var(--soft);pointer-events:none}
+.find input{display:block;width:100%;height:46px;padding:0 16px 0 42px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:16px;transition:border-color .15s}
+.find input:hover{border-color:var(--soft)}
+.find input::placeholder{color:var(--soft);opacity:1}
+.filters{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
+.group{display:flex;align-items:center}
+.group>span{flex:none;color:var(--soft);font-size:14px;margin-right:10px}
+.group>div{display:flex;flex-wrap:wrap;gap:4px}
+.group button{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:15px;white-space:nowrap;transition:background-color .18s,color .18s}
+.group button i{font-style:normal;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;transition:color .18s}
+.group button:hover{background:light-dark(#e9e9e5,#262624)}
+.group button.zero:not([aria-pressed=true]){color:var(--soft)}
+.group button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.group button[aria-pressed=true] i{color:inherit}
+.bar{position:sticky;top:0;z-index:5;margin-top:20px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.count{flex:1;margin:0;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.sort{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:15px;white-space:nowrap}
+.sort:hover{background:light-dark(#e9e9e5,#262624)}
+.sort svg{transition:transform .3s var(--ease)}.sort.old svg{transform:rotate(180deg)}
+.switch{display:flex;flex:none;padding:3px;border-radius:999px;background:light-dark(#e3e0d9,#2d2b28)}
+.switch button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:light-dark(#3a3935,#d6d3cc);font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed=true]{background:light-dark(#1b1b19,#f3f1eb);color:light-dark(#fff,#1b1b19)}
+.switch.theme button{justify-content:center;width:40px;padding:0}
+main{padding-top:28px}
+.js [data-view=grid] .v-list,.js [data-view=list] .v-grid{display:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.case{display:flex;flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .2s}
+.case:hover,.case:focus-within{border-color:light-dark(#cfcfc9,#454542);box-shadow:0 18px 40px -20px light-dark(#0000004d,#000)}
+.thumb{position:relative;display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:#111}
+.nopic{display:grid;place-items:center;aspect-ratio:16/9;padding-bottom:12px;background:light-dark(#ecece8,#242422);color:var(--soft);font-size:15px}
+.c-title .nopic{flex:none;width:80px;height:45px;padding:0;border-radius:6px}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform .6s var(--ease)}
+.play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:#111111d1;color:#fff;font-size:13px;line-height:30px;transition:background-color .2s}
+.thumb:hover .play,.thumb:focus-visible .play{background:light-dark(#c8321a,#c8321a)}
+.main{position:relative;display:flex;flex:1;flex-direction:column;padding:14px 8px 4px}
+.meta{display:flex;flex-wrap:wrap;gap:0 12px;margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
+.meta time{margin-left:auto;font-variant-numeric:tabular-nums}
+.case h2{margin:6px 0 0;font-size:20px;line-height:1.35;font-weight:700}
+.case h2 a{text-decoration:none}
+.case .open::after{content:"";position:absolute;inset:0;border-radius:10px}
+.case .open:focus-visible{outline:0}.case .open:focus-visible::after{outline:3px solid var(--hot)}
+.main:hover .open{color:var(--hot)}
+.by{flex:1;margin:0 -4px;padding:8px 4px;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.by a,.case .copy{position:relative;z-index:1}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.8 var(--sans)}
+.case pre{margin-top:10px;font-size:15px;line-height:1.65;color:var(--soft)}
+.js .case pre{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;white-space:normal}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px}
+.badge{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--soft)}
+.badge.rewritten{color:var(--hot);font-weight:650}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:hover,.btn.big{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.big:hover{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#151514)}
+.btn:active{transform:scale(.97)}
+.none{padding:56px 0;text-align:center}.none p{margin:0 0 16px}
+.v-list{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+th,td{text-align:left;vertical-align:middle;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+tr>:first-child{padding-left:16px}
+tbody tr:last-child>*{border-bottom:0}
+thead th{font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+thead button{padding:6px 0;border:0;background:none;color:var(--ink)}thead button:hover{color:var(--hot)}
+.row{transition:background-color .15s}.row:hover,.row:focus-within{background:light-dark(#fafaf8,#1f1f1e)}
+.c-title a{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none}
+.c-title img{flex:none;width:80px;height:45px;object-fit:cover;border-radius:6px;background:#111}
+.c-date,.c-model,.c-cat{white-space:nowrap;font-variant-numeric:tabular-nums}
+.do{white-space:nowrap}
+.do button{min-height:44px;padding:0 10px;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.do button:first-child{padding-left:0}.do button:hover{color:var(--hot)}
+dialog{width:min(1120px,calc(100vw - 48px));max-width:none;height:min(760px,calc(100dvh - 48px));max-height:none;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px #0009}
+dialog::backdrop{background:light-dark(#15151499,#000000b3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,5fr) minmax(0,6fr);height:100%}
+.v-side{grid-area:1/1/3/2;overflow:auto;padding:16px 24px 24px 16px;border-right:1px solid var(--line)}
+.v-side h2{margin:20px 0 14px;padding-left:8px;font-size:28px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+.v-side dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0;padding-left:8px;font-size:15px}
+.v-side dt{color:var(--soft)}.v-side dd{margin:0}
+.v-top{grid-area:1/2;display:flex;align-items:center;gap:4px;padding:12px 12px 12px 28px;border-bottom:1px solid var(--line)}
+.v-top p{flex:1;margin:0;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;transition:background-color .15s}.ico:hover{background:var(--panel)}
+.v-text{grid-area:2/2;display:flex;flex-direction:column}
+.v-text pre{flex:1;overflow:auto;padding:22px 28px;overscroll-behavior:contain}
+.v-text pre:focus-visible{outline-offset:-3px}
+.v-act{display:flex;flex-wrap:wrap;gap:10px;padding:14px 28px;border-top:1px solid var(--line)}.v-act .btn{min-height:46px;padding:0 22px}
+footer{margin-top:96px;border-top:1px solid var(--line);background:var(--card);font-size:15px}
+footer>div{padding-block:56px 72px}
+footer h2{margin:0 0 10px;font-size:22px;line-height:1.35}
+footer h3{margin:18px 0 0;font-size:16px}
+footer p{margin:0 0 12px;max-width:44em}footer h3+p{margin-bottom:0}
+footer ul{margin:0;padding-left:1.2em}footer li{margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-bottom:52px}
+.end{margin:28px 0 0;color:var(--soft);font-size:14px}
+html:not(.js) :is(.tools,.filters,.bar,.copy,.do,thead th:last-child),[hidden]{display:none!important}
+html[data-vt=list] .case.near{view-transition-name:var(--n)}
+html[data-vt=list] .bar{view-transition-name:bar}
+html[data-vt=open] #v-img{view-transition-name:shot}
+::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(hover:hover){.case:hover{transform:translateY(-3px)}.thumb:hover img{transform:scale(1.035)}}
+@media(pointer:coarse){.switch.theme button{width:44px;min-height:44px}.group button,.case .btn{min-height:44px}}
+@media(max-width:1080px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+thead{display:none}
+table,tbody{display:block}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding:14px 16px 6px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row>*,tr>:first-child{display:block;padding:0;border:0}
+.row .c-title{flex:0 0 100%;margin-bottom:8px}
+.row .c-date,.row .c-model,.row .c-cat,.row .c-src,.row .c-how{color:var(--soft);font-size:14px}
+.row .c-src,.row .c-how{flex:0 0 100%}
+.row .c-by{order:1;flex:1 1 0;padding:10px 4px;margin:0 -4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .do{order:1;flex:none}
+}
+@media(max-width:820px){
+dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
+.sheet{display:flex;flex-direction:column;overflow:auto}
+.v-top{order:-1;position:sticky;top:0;z-index:2;flex:none;padding:6px 8px 6px 20px;background:var(--card)}
+.v-side{flex:none;overflow:visible;padding:16px 16px 4px;border:0}.v-side h2{padding-left:4px;font-size:24px}.v-side dl{padding-left:4px}
+.v-text{flex:1 0 auto;margin-top:16px;border-top:1px solid var(--line)}.v-text pre{overflow:visible;padding:18px 20px}
+.v-act{position:sticky;bottom:0;padding:12px 16px;background:var(--card)}.v-act .btn{flex:1}
+}
+@media(max-width:640px){
+.head{gap:20px}.tools{flex:1 0 100%;gap:10px}
+.filters{gap:8px;margin-top:20px}.group{width:100%}.group>span{width:46px;margin:0}
+.group>div{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:3px 16px 3px 3px}
+.group button{padding:0 12px}
+#now{display:none}.bar .wrap{gap:4px}.sort{padding:0 8px}.switch button{padding:0 13px;gap:6px}
+.grid{grid-template-columns:minmax(0,1fr)}
+.cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.case:hover,.thumb:hover img{transform:none}}
+</style>
+<script type="application/ld+json">
+{{LD}}
+</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="head">
+<h1>{{TITLE}}</h1>
+<div class="tools"><div class="switch theme" role="group" aria-label="配色">
+<button type="button" data-theme-set="light" aria-pressed="false" aria-label="淺色" title="淺色"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.6v1.2M8 13.2v1.2M1.6 8h1.2M13.2 8h1.2M3.5 3.5l.8.8M11.7 11.7l.8.8M12.5 3.5l-.8.8M4.3 11.7l-.8.8"/></svg></button>
+<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="深色" title="深色"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 9.9A5.9 5.9 0 0 1 6.1 2.6a5.9 5.9 0 1 0 7.3 7.3z"/></svg></button>
+</div>
+<script>
+// 沒選過時跟著系統，選過就記住；這段放在按鈕旁邊，畫面一出來就標對
+{const r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+window.syncTheme=()=>{const t=r.dataset.theme||(mq.matches?'dark':'light');for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',b.dataset.themeSet===t)};
+mq.addEventListener?.('change',syncTheme);syncTheme()}
+</script>
+<label class="find"><span class="sr">搜尋作品</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.6 3.6"/></svg><input id="q" type="search" placeholder="搜尋作品、作者或提示詞" autocomplete="off" enterkeyhint="search"></label></div>
+</div>
+<div class="filters">{{FILTERS}}</div>
+</div>
+</header>
+<div class="bar"><div class="wrap">
+<p class="count" role="status"><b id="n">{{N}}</b> 件作品<span id="now"></span></p>
+<button class="sort" id="sort" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.8 9.4 8 13.5l4.2-4.1"/></svg><span>新到舊</span><span class="sr">，按一下改變日期順序</span></button>
+<div class="switch" role="group" aria-label="顯示方式">
+<button type="button" data-view="grid" aria-pressed="true" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.8" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="1.8" width="4.9" height="4.9" rx=".8"/><rect x="1.8" y="9.3" width="4.9" height="4.9" rx=".8"/><rect x="9.3" y="9.3" width="4.9" height="4.9" rx=".8"/></svg>網格</button>
+<button type="button" data-view="list" aria-pressed="false" aria-controls="works"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 3.2h13M1.5 8h13M1.5 12.8h13"/></svg>列表</button>
+</div>
+</div></div>
+<main id="works" class="wrap" data-view="grid">
+<div class="v-grid grid">
+{{CARDS}}
+</div>
+<div class="v-list">
+<table role="table"><caption class="sr">全部作品對照表</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">作品</th><th role="columnheader" scope="col" id="th-date" aria-sort="descending"><button type="button" id="sort2">日期<span id="arrow" aria-hidden="true"> ↓</span></button></th><th role="columnheader" scope="col">模型</th><th role="columnheader" scope="col">分類</th><th role="columnheader" scope="col">X 貼文</th><th role="columnheader" scope="col">作者說的製作過程</th><th role="columnheader" scope="col">提示詞來源</th><th role="columnheader" scope="col">提示詞</th></tr></thead><tbody role="rowgroup">
+{{ROWS}}
+</tbody></table>
+</div>
+<div class="none" id="none" hidden><p>沒有符合的作品。</p><button class="btn" type="button" id="reset">顯示全部</button></div>
+</main>
+<dialog id="view" aria-labelledby="v-title"><div class="sheet">
+<div class="v-side"><a class="thumb" id="v-link" target="_blank" rel="noopener"><img id="v-img" width="1280" height="720" alt=""><span class="nopic" id="v-nopic" hidden>這件不放縮圖</span><span class="play"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>在 X 看影片</span></a>
+<h2 id="v-title"></h2><dl id="v-info"></dl></div>
+<div class="v-top"><p id="v-pos"></p>
+<button class="ico" id="v-prev" type="button" aria-label="上一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="ico" id="v-next" type="button" aria-label="下一件"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="ico" id="v-close" type="button" autofocus aria-label="關閉"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="v-text"><pre id="v-pre" tabindex="0" role="region" aria-label="完整提示詞"></pre>
+<div class="v-act"><button class="btn big" id="v-copy" type="button" data-copy=""><span>複製提示詞</span></button><a class="btn" id="v-x" target="_blank" rel="noopener">看 X 貼文</a></div></div>
+</div></dialog>
+<p class="sr" id="say" role="status"></p>
+<footer id="about"><div class="wrap">
+<div class="cols">
+<section>
+<h2>關於這一頁</h2>
+<p>這裡整理了大家在 X 上分享、用 {{MODELNAMES}} 做出來的作品。你可以點縮圖到原貼文看影片，再複製提示詞，自己試著做一個。</p>
+<p>目前有 {{N}} 件，使用的模型有 {{MODELLINE}}。分類有{{CATLINE}}。</p>
+<h3>怎麼用</h3>
+<p>先用上方的按鈕選模型、分類或提示詞來源，或直接搜尋。卡片上的提示詞只顯示兩行，點作品名稱會打開全文，左右方向鍵可以換下一件。按「複製」，再貼到你使用的模型。日期可以切換新舊順序，「網格」和「列表」可以切換顯示方式。</p>
+</section>
+<section>
+<h2>資料怎麼來</h2>
+<ul>
+<li><b>作者公開，改寫版：</b>作者公開過提示詞，這裡放的是照原結構重寫的版本，附原文連結。共 {{NR}} 件。</li>
+<li><b>推導，非作者原文：</b>作者沒有公開完整的提示詞，內容是從影片和貼文推測的。共 {{ND}} 件。</li>
+<li>每則貼文都打開看過。影片只看了幾個片段，沒有從頭看完，也沒有實際試用或試玩。</li>
+<li>日期是 X 貼文發布的日期，以台灣時間為準。</li>
+<li>縮圖是各則貼文影片裡的一個畫面，有些裁過邊，點了會回到作者的貼文。{{NOTHUMB}}</li>
+<li>提示詞都還沒有實際跑過。製作時間、費用和檔案大小是作者自己的說法。</li>
+</ul>
+</section>
+<section>
+<h2>好提示詞的共通點</h2>
+<ul>
+<li><b>要求自己驗收：</b>Dusk sim 要求截圖檢查再交件，一張圖倒推繪畫過程要求最後一格和原圖相減，差異必須是零。</li>
+<li><b>先能動，再精修：</b>SHUTO EDENFALL 的第二則提示詞才換掉暫代品、提高質感。</li>
+<li><b>沒測過就說沒測過：</b>Room Studio 要求完成後列出測過和沒測的項目。</li>
+<li><b>寫具體的畫面規則：</b>Dusk sim 寫像素高度和各區顏色，夕陽林道行車寫鏡頭位置和太陽方向。</li>
+<li><b>說清楚做給誰看：</b>Little Wing 吉他課的原文只有一句，但交代了對象的程度和兩種同步畫面。</li>
+<li><b>範圍小，細節多：</b>巨浪衝浪只有一道浪，GILT TIDE 看到的就是一個任務。</li>
+</ul>
+</section>
+<section>
+<h2>常見問題</h2>
+{{FAQ}}
+</section>
+</div>
+<p class="end">最後更新：<time datetime="{{UPDATED}}">{{UPDATED_TW}}</time>。作品、影片和縮圖的權利屬於各原作者。</p>
+</div></footer>
+<script>
+{
+const $=(s,r=document)=>[...r.querySelectorAll(s)],id=s=>document.getElementById(s),root=document.documentElement;
+const works=id('works'),box=id('view'),pick={m:'',c:'',s:''};
+const items=$('.case').map(card=>{
+  const row=works.querySelector(`.row[data-id="${card.id}"]`);
+  return {id:card.id,card,row,d:card.dataset,t:+card.dataset.t,prompt:id('p-'+card.id).textContent,text:[...['.meta','h2','.by','pre'].map(s=>card.querySelector(s).textContent),row.querySelector('.c-how').textContent].join(' ').toLowerCase()};
+});
+let words=[],old=false,cur=null;
+// 有支援的瀏覽器用平滑換位，沒有支援或使用者要求減少動態時直接切換
+// 只替畫面附近的卡片做換位，作品多也不會卡
+const near=()=>{const r=items.map(i=>i.card.getBoundingClientRect());items.forEach((i,n)=>i.card.classList.toggle('near',r[n].width>0&&r[n].bottom>-300&&r[n].top<innerHeight+300))};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let turn=0;
+const move=(kind,fn,end=()=>{})=>{
+  if(calm.matches||!document.startViewTransition){fn();end();return}
+  const mine=++turn;if(kind==='list')near();root.dataset.vt=kind;
+  const v=document.startViewTransition(()=>{fn();if(kind==='list')near()});v.ready.catch(()=>{});
+  v.finished.catch(()=>{}).then(()=>{end();if(mine===turn)delete root.dataset.vt});
+};
+const fits=(i,skip)=>Object.keys(pick).every(k=>k===skip||!pick[k]||i.d[k]===pick[k])&&words.every(w=>i.text.includes(w));
+const seen=()=>items.filter(i=>!i.card.hidden);
+const apply=()=>{
+  for(const i of items)i.card.hidden=i.row.hidden=!fits(i);
+  const n=seen().length;
+  for(const b of $('.group button')){
+    const {k,v}=b.dataset,c=items.filter(i=>fits(i,k)&&(!v||i.d[k]===v)).length;
+    b.setAttribute('aria-pressed',pick[k]===v);b.classList.toggle('zero',!c);b.querySelector('i').textContent=c;
+  }
+  const on=$('.group button[aria-pressed=true]').filter(b=>b.dataset.v).map(b=>b.firstChild.textContent);
+  id('n').textContent=n;id('now').textContent=on.length?'：'+on.join('，'):'';
+  id('none').hidden=n>0;works.querySelector('.v-list').hidden=!n;
+};
+for(const b of $('.group button'))b.addEventListener('click',()=>{pick[b.dataset.k]=b.dataset.v;move('list',apply)});
+id('q').addEventListener('input',e=>{words=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);apply()});
+id('reset').addEventListener('click',()=>{pick.m=pick.c=pick.s='';words=[];id('q').value='';move('list',apply)});
+// 日期排序，網格和列表一起換
+const order=()=>{
+  items.sort((a,b)=>old?a.t-b.t:b.t-a.t);
+  for(const i of items){i.card.parentNode.append(i.card);i.row.parentNode.append(i.row)}
+  id('sort').classList.toggle('old',old);id('sort').querySelector('span').textContent=old?'舊到新':'新到舊';
+  id('arrow').textContent=old?' ↑':' ↓';id('th-date').setAttribute('aria-sort',old?'ascending':'descending');
+};
+for(const b of [id('sort'),id('sort2')])b.addEventListener('click',()=>{old=!old;move('list',order)});
+// 網格和列表是同一批作品的兩種顯示方式，篩選共用
+const show=v=>{works.dataset.view=v;for(const b of $('.switch [data-view]'))b.setAttribute('aria-pressed',b.dataset.view===v)};
+for(const b of $('.switch [data-view]'))b.addEventListener('click',()=>{move('view',()=>show(b.dataset.view));try{localStorage.setItem('case-view',b.dataset.view)}catch{}});
+try{if(localStorage.getItem('case-view')==='list')show('list')}catch{}
+// 淺色和深色
+for(const b of $('[data-theme-set]'))b.addEventListener('click',()=>{const t=b.dataset.themeSet;try{localStorage.setItem('case-theme',t)}catch{}move('theme',()=>{root.dataset.theme=t;syncTheme()})});
+// 複製
+const copy=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch{}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';
+  (box.open?box:document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
+};
+for(const b of $('[data-copy]'))b.addEventListener('click',async()=>{
+  const i=items.find(x=>x.id===(b.dataset.copy||cur)),label=b.querySelector('span'),ok=await copy(i.prompt);
+  b.label??=label.textContent;
+  if(!ok){if(!box.open)open(i.id);getSelection().selectAllChildren(id('v-pre'))}
+  label.textContent=ok?'已複製':'請自行複製';id('say').textContent=ok?'已複製 '+i.card.querySelector('h2').textContent+' 的提示詞':'內容已選取，請自行複製';
+  clearTimeout(b.t);b.t=setTimeout(()=>{label.textContent=b.label;id('say').textContent=''},2000);
+});
+// 看全文
+const mark=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch{}};
+const fill=i=>{
+  cur=i.id;const pic=i.card.querySelector('.thumb img'),url=i.card.querySelector('.by a').href,all=seen(),at=all.indexOf(i);
+  if(pic){id('v-img').src=pic.src;id('v-img').alt=pic.alt}id('v-img').hidden=!pic;id('v-nopic').hidden=!!pic;
+  id('v-link').href=id('v-x').href=url;id('v-title').textContent=i.card.querySelector('h2').textContent;
+  id('v-info').replaceChildren(...[['日期','date'],['模型','model'],['分類','cat'],['作者','by'],['製作過程','how'],['提示詞','src']].flatMap(([t,c])=>{
+    const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;b.append(...i.row.querySelector('.c-'+c).cloneNode(true).childNodes);return [a,b]}));
+  id('v-pre').textContent=i.prompt;id('v-pre').scrollTop=0;box.querySelector('.sheet').scrollTop=0;
+  id('v-pos').textContent=at<0?'':`第 ${at+1} 件，共 ${all.length} 件`;id('v-prev').hidden=id('v-next').hidden=at<0||all.length<2;
+  mark('#'+i.id);
+};
+const shot=(i,on)=>{const p=i.card.querySelector('.thumb img');if(p)p.style.viewTransitionName=on?'shot':''};
+const open=(k,still)=>{
+  const i=items.find(x=>x.id===k);if(!i)return;
+  const go=()=>{shot(i,false);fill(i);if(!box.open)box.showModal()};
+  if(still||box.open)return go();
+  if(works.dataset.view==='grid')shot(i,true);
+  move('open',go);
+};
+const close=()=>{
+  const i=items.find(x=>x.id===cur);
+  move('open',()=>{box.close();if(works.dataset.view==='grid')shot(i,true)},()=>shot(i,false));
+};
+const step=n=>{const all=seen(),at=all.findIndex(i=>i.id===cur);if(at>=0)fill(all[(at+n+all.length)%all.length])};
+for(const a of $('[data-open]'))a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(a.dataset.open)});
+id('v-prev').addEventListener('click',()=>step(-1));id('v-next').addEventListener('click',()=>step(1));id('v-close').addEventListener('click',close);
+box.addEventListener('cancel',e=>{e.preventDefault();close()});
+box.addEventListener('click',e=>{if(e.target===box)close()});
+document.addEventListener('keydown',e=>{if(!box.open||e.altKey||e.ctrlKey||e.metaKey)return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();step(n)}});
+box.addEventListener('close',()=>{
+  mark('');const i=items.find(x=>x.id===cur),a=(works.dataset.view==='grid'?i.card:i.row).querySelector('[data-open]');
+  if(document.activeElement?.dataset?.open!==cur)a.focus();
+});
+const link=()=>{const k=location.hash.slice(1);if(k&&items.some(i=>i.id===k))open(k,true)};
+addEventListener('hashchange',link);link();
+}
+</script>
+</body>
+</html>
