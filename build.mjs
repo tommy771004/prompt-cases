@@ -165,11 +165,11 @@ const tpl=f=>readFileSync(at('src',f),'utf8'),shell=tpl('template.html'),homeAbo
 const longDate=d=>{const [y,m,x]=d.split('-').map(Number);return `${y} 年 ${m} 月 ${x} 日`};
 const nav=(base,here)=>topics.length?'<nav class="topics" aria-label="主題"><h2>依主題看</h2>'+['模型','分類'].map(k=>topics.some(t=>t.kind===k)?`<div><span>${k==='模型'?'AI 工具':k}</span>${topics.filter(t=>t.kind===k).map(t=>`<a href="${base}${t.slug}/"${t===here?' aria-current="page"':''}>${e(t.label)}</a>`).join('')}</div>`:'').join('')+'</nav>':'';
 const render=({base='',url,own,skip,here,date,graph,...rest})=>fillIn(shell,{TITLE:e(site.title),HOME:site.url,URL:url,LD:ldjson(graph),FILTERS:filters(own,skip),CARDS:own.map(card(base)).join('\n'),ROWS:own.map(row(base)).join('\n'),
-  N:own.length,TOPICS:nav(base,here),UPDATED:date,UPDATED_TW:longDate(date),CRUMB:'',LEAD:'',...rest});
+  N:own.length,TOPICS:nav(base,here),UPDATED:date,UPDATED_TW:longDate(date),CRUMB:'',LEAD:'',INK:'',...rest});
 const pages=[];
 
 // 首頁
-pages.push({path:'',date:updated,html:render({url:site.url,own:list,date:updated,H1:e(site.title),PAGETITLE:e(site.search_title||site.title),DESC:e(desc),
+pages.push({path:'',date:updated,html:render({INK:tpl('ink.html'),url:site.url,own:list,date:updated,H1:e(site.title),PAGETITLE:e(site.search_title||site.title),DESC:e(desc),
   ABOUT:fillIn(homeAbout,{N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
   graph:[{'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:used.map(m=>({'@type':'Thing',name:models[m].name})),mainEntity:itemList(list)},
     {'@type':'FAQPage',inLanguage:'zh-Hant-TW',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]})});
@@ -194,6 +194,7 @@ const out=at('dist');rmSync(out,{recursive:true,force:true});mkdirSync(join(out,
 for(const p of pages){mkdirSync(join(out,p.path),{recursive:true});writeFileSync(join(out,p.path,'index.html'),p.html)}
 writeFileSync(join(out,'.nojekyll'),'');
 cpSync(at('src/og.png'),join(out,'og.png'));
+cpSync(at('src/ink'),join(out,'ink'),{recursive:true});  // 首頁的水墨背景
 writeFileSync(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p=>`<url><loc>${site.url}${p.path}</loc><lastmod>${p.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out,'llms.txt'),`# ${site.title}\n\n> ${desc}\n\n提示詞分成兩種：作者公開後改寫的 ${nr} 件，從影片和貼文推導的 ${nd} 件。都還沒有實際跑過。最後更新：${updated}。\n\n`+
   (topics.length?'## 主題頁\n\n'+topics.map(t=>`- [${t.h1}](${site.url}${t.slug}/): ${t.lead.replaceAll('{n}',count(t.field,t.key))}`).join('\n')+'\n\n':'')+

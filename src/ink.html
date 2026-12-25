@@ -1,0 +1,47 @@
+<style>
+/* 水墨背景。淺色用黛青，深色用泥金，切換配色時跟著換 */
+.ink{position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;overflow:hidden;contain:strict;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.ink.on{opacity:1}
+.ink i{position:absolute;top:-6%;left:0;width:100%;height:112%;opacity:0;visibility:hidden;background:linear-gradient(light-dark(#2f7180,#dcb970e0),light-dark(#1f4a78,#b98a45e0) 75%);-webkit-mask:var(--x,50%) 50%/cover no-repeat;mask:var(--x,50%) 50%/cover no-repeat}
+/* 標題區的淡字會壓在墨上，調深一階，維持原本的清楚程度 */
+header{--soft:light-dark(#42423e,#cfcfca)}
+.find input{--soft:light-dark(#5f5f5b,#a8a8a3)}
+@media print,(prefers-contrast:more),(forced-colors:active){.ink{display:none}}
+</style>
+<div class="ink" id="ink" aria-hidden="true"></div>
+<script>
+// 四景隨捲動輪流淡入淡出，每景慢慢往上移。只改 transform 和 opacity，捲動停了就不再計算
+addEventListener('load',()=>{
+  const box=document.getElementById('ink'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  if(navigator.connection?.saveData||getComputedStyle(box).display==='none')return;
+  const N=4,SPAN=3.2,FADE=.3;             // 每景約 3.2 個畫面高，最後三成換景
+  const DEEP=[.46,.58,.62,.56];            // 每景的濃度；第一景在標題後面，最淡
+  const SIDE=['82%','0%','100%','100%'];  // 手機只看得到一部分，決定看哪一邊
+  const pics=SIDE.map(x=>{const i=document.createElement('i');i.style.setProperty('--x',x);box.append(i);return i}),got={};
+  const load=k=>got[k%=N]??=(async()=>{const m=new Image,u=`ink/${k+1}.webp`;m.src=u;await m.decode().catch(()=>{});pics[k].style.webkitMaskImage=pics[k].style.maskImage=`url(${u})`})();
+  let at=0,frame=0;
+  const goal=()=>calm.matches?0:Math.max(0,scrollY)/(innerHeight*SPAN);
+  const paint=()=>{
+    const now=Math.floor(at),f=at-now,mix=Math.max(0,(f-1+FADE)/FADE);
+    load(now);if(at>.2)load(now+1);
+    pics.forEach((p,k)=>{
+      const cur=k===now%N,next=mix>0&&k===(now+1)%N,o=cur?1-mix:next?mix:0;
+      p.style.visibility=o?'visible':'hidden';
+      if(!o)return;
+      const life=(cur?f+FADE:f-1+FADE)/(1+FADE);  // 這一景從淡入到淡出走了多少
+      p.style.opacity=(o*DEEP[k]).toFixed(4);p.style.transform=`translate3d(0,${(5-10*life).toFixed(3)}%,0)`;
+    });
+  };
+  const tick=()=>{
+    const d=goal()-at;frame=0;
+    if(Math.abs(d)>1.5||Math.abs(d)<.0004)at+=d;else{at+=d*.14;frame=requestAnimationFrame(tick)}
+    paint();
+  };
+  const wake=()=>{frame||=requestAnimationFrame(tick)};
+  at=goal();
+  (window.requestIdleCallback||setTimeout)(async()=>{
+    await load(Math.floor(at));paint();box.classList.add('on');
+    addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);calm.addEventListener?.('change',wake);
+  });
+});
+</script>
