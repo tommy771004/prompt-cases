@@ -221,10 +221,12 @@ const rough=Object.keys(POST).filter(s=>list.some(w=>w.site===s&&Object.values(w
 const statNote=read.length?`眼睛是瀏覽，也就是貼文被看到的次數，不是影片播放次數；愛心是讚，對話框是留言，書籤是收藏。數字是 ${longDate(read[0])}${read.length>1?`到 ${longDate(read.at(-1))}之間`:''}從公開的貼文頁面讀到的，之後不會自動更新。${rough.length?`${and(rough)} 上千的數字只有概數。`:''}${hides.length?hides.join('，')+'；':''}沒有顯示的數字就不列。`:'';
 
 // ---------- 結構化資料 ----------
-const person=a=>({'@type':organizations.includes(a)?'Organization':'Person',name:a});
+// 發布時間要有時分秒和時區，作者要有個人頁網址，少了 Search Console 會提醒
+const stamp=d=>new Date(d.getTime()+8*36e5).toISOString().slice(0,19)+'+08:00';  // 台灣時間，日期和頁面上的一樣
+const poster=w=>({'@type':organizations.includes(w.author)?'Organization':'Person',name:w.author,url:w.site==='X'?'https://x.com/'+w.author.slice(1):'https://www.threads.com/'+w.author});
 const itemList=own=>({'@type':'ItemList',numberOfItems:own.length,itemListElement:own.map((w,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:w.title,genre:w.category,url:w.url,...(guide(w)?{abstract:w.teaches}:{}),
-  subjectOf:{'@type':'SocialMediaPosting',url:w.url,datePublished:w.iso,author:person(w.author)},
-  creator:w.maker?{'@type':'Person',name:w.maker}:{...person(w.author),url:w.site==='X'?'https://x.com/'+w.author.slice(1):'https://www.threads.com/'+w.author}}}))});
+  subjectOf:{'@type':'SocialMediaPosting',url:w.url,datePublished:stamp(w.date),author:poster(w)},
+  creator:w.maker?{'@type':'Person',name:w.maker}:poster(w)}}))});
 const ldjson=graph=>JSON.stringify({'@context':'https://schema.org','@graph':graph},null,1).replace(/</g,'\\u003c');
 
 // ---------- 頁面 ----------
