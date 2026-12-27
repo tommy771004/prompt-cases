@@ -17,7 +17,9 @@ const {site={},models={},categories={},organizations=[],works=[]}=data;
 const bad=[],note=[],seen={id:new Map,url:new Map,prompt:new Map};
 const EXT=['webp','jpg','png'],thumb=id=>EXT.map(x=>`${id}.${x}`).find(f=>existsSync(at('thumbs',f)));
 const text=v=>typeof v==='string'&&v.trim()!=='';
-const guide=w=>!!categories[w.category]?.guide;  // 教學類：只放文字整理，不放縮圖
+// 教學只放文字整理，不放縮圖。整個分類都是教學的寫 guide；其他分類也可以放教學，有填 teaches 的就是
+const home=Object.keys(categories).find(c=>categories[c]?.guide),groups=categories[home]?.groups??[];
+const guide=w=>!!categories[w.category]?.guide||w.teaches!==undefined;
 const STAT={views:'瀏覽',likes:'讚',replies:'留言',saves:'收藏'};  // 順序就是頁面上的順序
 // X 和 Threads 的貼文編號裡都有發布時間，所以不用另外填日期
 const POST={X:/^https:\/\/x\.com\/\w+\/(?:status|article)\/(\d{15,20})$/,Threads:/^https:\/\/www\.threads\.com\/@[\w.]+\/post\/([\w-]{11})$/};
@@ -47,7 +49,7 @@ else works.forEach((w,i)=>{
   if(guide(w)){
     for(const [k,n] of [['teaches','教什麼 teaches'],['process','關於貼文 process'],['note','來源註記 note']])if(!text(w[k]))no(`教學缺少 ${n}`);
     for(const [k,n] of [['steps','步驟 steps'],['tools','工具 tools']])if(!Array.isArray(w[k])||!w[k].length||!w[k].every(text))no(`教學的 ${n} 要寫成清單`);
-    if(!categories[w.category].groups?.includes(w.group))no(`主題 group「${w.group??''}」不在這個分類的 groups 清單`);
+    if(!groups.includes(w.group))no(`主題 group「${w.group??''}」不在「${home??''}」的 groups 清單`);
     if(thumb(w.id)||w.no_thumb||w.cover)no('教學不放縮圖，請拿掉縮圖、no_thumb 和 cover');
   }
   if(text(w.id)&&!guide(w)&&w.media!=='text'&&!thumb(w.id)&&!text(w.no_thumb))no(`找不到縮圖 thumbs/${w.id}.webp（也可以用 jpg、png）；真的不放圖就填 no_thumb 寫原因`);
@@ -113,7 +115,7 @@ const changed=t=>{
 // ---------- 整理 ----------
 const list=works.map(w=>({...w,date:posted(w),site:siteOf(w),still:['image','text'].includes(w.media),img:thumb(w.id)})).sort((a,b)=>b.date-a.date);
 // 教學自成一區，排在作品後面，依主題分組，每組裡面照日期
-const rank=w=>guide(w)?1+categories[w.category].groups.indexOf(w.group):0;
+const rank=w=>guide(w)?1+groups.indexOf(w.group):0;
 list.sort((a,b)=>rank(a)-rank(b));
 for(const w of list){w.iso=taipei(w.date);w.day=`<time datetime="${w.iso}">${slash(w.iso)}</time>`;w.label=w.model+(w.variant?' '+w.variant:'');w.process||='貼文沒有說明'}
 const cats=Object.keys(categories).filter(c=>count('category',c)),used=Object.keys(models).filter(m=>count('model',m));
@@ -122,7 +124,7 @@ const n=list.length,nr=count('prompt_source','rewritten'),nd=n-nr,off=works.filt
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join('、')+' 和 '+a.at(-1);
 const named=used.filter(m=>!models[m].generic);  // generic：沒寫版本或同時用好幾種工具，不算一種 AI
 const modelNames=and(named.map(m=>models[m].name)),modelLine=used.map(m=>`${models[m].name}（${count('model',m)} 件）`).join('、'),catLine=cats.map(c=>`${c} ${count('category',c)} 件`).join('、');
-const sites=and(Object.keys(POST).filter(s=>list.some(w=>w.site===s))),stills=list.some(w=>w.media==='image'&&!guide(w)),texts=list.filter(w=>w.media==='text'&&!guide(w)).length,guides=list.filter(guide);
+const sites=and(Object.keys(POST).filter(s=>list.some(w=>w.site===s))),stills=list.some(w=>w.media==='image'&&!guide(w)),texts=list.filter(w=>w.media==='text'&&!guide(w)).length,guides=list.filter(guide),guideCats=cats.filter(c=>guides.some(w=>w.category===c));
 const lead=named.filter(m=>count('model',m)>7).map(m=>models[m].name);
 const desc=`${n} 件 AI 案例，分類有${and(cats).replace(/ 和 (?=[^A-Z])/,"和")}，用到 ${lead.join('、')} 等 ${named.length} 種 AI。每件附原貼文連結和可以複製的繁體中文提示詞。`;
 
@@ -175,12 +177,14 @@ const row=base=>w=>{
     `<td role="cell" class="do"><button type="button" data-copy="${k}" aria-label="複製 ${t} 的提示詞"><span>複製</span></button>`+
     `<button type="button" data-open="${k}" aria-label="看全文：${t} 的提示詞">看全文</button></td></tr>`;
 };
+// 這一頁的教學全在教學類就用它的名稱，有放在其他分類的就寫「教學」
+const guideName=own=>own.filter(guide).every(w=>w.category===home)?home:'教學';
 // 作品一格一格排在前面，教學依主題分組放在後面；網格和列表都照這個順序
-const packs=own=>{const m=new Map;for(const w of own.filter(guide)){const k=w.category+'|'+w.group;m.has(k)?m.get(k).push(w):m.set(k,[w])}return [...m.values()]};
+const packs=own=>{const m=new Map;for(const w of own.filter(guide)){m.has(w.group)?m.get(w.group).push(w):m.set(w.group,[w])}return [...m.values()]};
 const cards=(base,own,here)=>{
-  const main=own.filter(w=>!guide(w)),g=packs(own),i=w=>categories[w.category].groups.indexOf(w.group)+1;
+  const main=own.filter(w=>!guide(w)),g=packs(own),i=w=>groups.indexOf(w.group)+1;
   return (main.length?`<div class="grid" data-pack>\n${main.map(card(base)).join('\n')}\n</div>\n`:'')+(g.length?`<section class="guides" data-pack aria-labelledby="g-0">
-<div class="g-top"><h2 id="g-0">${e(g[0][0].category)}</h2>${g.length>3?`<details class="jump"><summary><span class="j-name">主題</span><span class="j-now">選擇主題</span></summary><nav aria-label="教學主題">${g.map(ws=>`<a href="#g-${i(ws[0])}">${e(ws[0].group)}<i>${ws.length}</i></a>`).join('')}</nav></details>`:''}</div>
+<div class="g-top"><h2 id="g-0">${e(guideName(own))}</h2>${g.length>3?`<details class="jump"><summary><span class="j-name">主題</span><span class="j-now">選擇主題</span></summary><nav aria-label="教學主題">${g.map(ws=>`<a href="#g-${i(ws[0])}">${e(ws[0].group)}<i>${ws.length}</i></a>`).join('')}</nav></details>`:''}</div>
 ${g.map(ws=>`<section data-pack aria-labelledby="g-${i(ws[0])}">
 <h3 id="g-${i(ws[0])}">${e(ws[0].group)}<i>${ws.length}</i></h3>
 <div class="grid">
@@ -190,7 +194,7 @@ ${ws.map(lesson).join('\n')}
 </section>`:'');
 };
 const rows=(base,own)=>{const main=own.filter(w=>!guide(w));return (main.length?`<tbody role="rowgroup" data-pack>\n${main.map(row(base)).join('\n')}\n</tbody>`:'')+
-  packs(own).map(ws=>`<tbody role="rowgroup" data-pack>\n<tr class="sec" role="row"><th role="rowheader" scope="rowgroup" colspan="8">${e(ws[0].category)}：${e(ws[0].group)}</th></tr>\n${ws.map(row(base)).join('\n')}\n</tbody>`).join('')};
+  packs(own).map(ws=>`<tbody role="rowgroup" data-pack>\n<tr class="sec" role="row"><th role="rowheader" scope="rowgroup" colspan="8">${e(guideName(own))}：${e(ws[0].group)}</th></tr>\n${ws.map(row(base)).join('\n')}\n</tbody>`).join('')};
 const FIELD={m:'model',c:'category',s:'prompt_source'};
 const filters=(own,skip)=>[['分類','c',cats.map(c=>[c,c])],['AI 工具','m',used.map(m=>[m,m])],['提示詞','s',[['rewritten','作者公開'],['derived','推導']]]].filter(([,k])=>FIELD[k]!==skip).map(([label,key,opts])=>
   {
@@ -208,7 +212,7 @@ const faq=[
   ['直接貼上就能得到一樣的結果嗎？','不保證。這裡的提示詞都還沒有實際跑過，適合當成起點，再依自己的需求修改。'],
   ['哪個 AI 做得比較好？','這一頁沒有評比。每件作品的題目、提示詞和製作時間都不同，不能直接拿來比較。'],
   ['作品日期是什麼日期？','是作者發布那則貼文的日期，換算成台灣時間，不是開始製作或使用的日期。'],
-  ...(guides.length?[[`「${guides[0].category}」和其他分類有什麼不同？`,`這一類收的是教做法的貼文，共 ${guides.length} 件，依主題分組，整理出教什麼、步驟、工具和提示詞。只有文字，不放縮圖。其他分類收的是作品和應用案例。`]]:[]),
+  ...(guides.length?[['教學和作品有什麼不同？',`教學收的是教做法的貼文，共 ${guides.length} 件，依主題分組，整理出教什麼、步驟、工具和提示詞。只有文字，不放縮圖。${guideCats.map(c=>`「${c}」有 ${guides.filter(w=>w.category===c).length} 件`).join('，')}。其他的是作品和應用案例。`]]:[]),
   ['影片在哪裡看？',`點縮圖或作者名稱，會開啟作者在 ${sites} 的原貼文，影片在那裡播放。縮圖是貼文影片裡的一個畫面${stills?'，沒有影片的則用貼文裡的圖片':''}${texts?`。有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹`:''}`+(off.length?`。另外有 ${off.length} 件的畫面含有作者本人、他人的圖片或商標、看不清楚，或是沒有合適的畫面，所以不放縮圖。`:'。')],
 ];
 const noThumb=off.length?and(off.map(w=>`「${w.title}」`)).replace(' 和 ','和')+'的畫面含有作者本人、他人的圖片或商標、看不清楚，或是沒有合適的畫面，所以不放縮圖。':'';
@@ -239,7 +243,7 @@ const pages=[];
 
 // 首頁
 pages.push({path:'',date:updated,html:render({INK:tpl('ink.html'),url:site.url,own:list,date:updated,H1:e(site.title),PAGETITLE:e(site.search_title||site.title),DESC:e(desc),
-  ABOUT:fillIn(homeAbout,{STATS:statNote?`<li><b>貼文數據：</b>${e(statNote)}</li>`:'',N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),GUIDES:guides.length?`<li>「${e(guides[0].category)}」的步驟是重點整理，不是全文。有些長文只讀了一部分，會寫在來源註記。</li>`:'',SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
+  ABOUT:fillIn(homeAbout,{STATS:statNote?`<li><b>貼文數據：</b>${e(statNote)}</li>`:'',N:n,NR:nr,ND:nd,NOTHUMB:e(noThumb),MODELNAMES:e(modelNames),GUIDES:guides.length?`<li>教學的步驟是重點整理，不是全文。有些長文只讀了一部分，會寫在來源註記。</li>`:'',SITES:sites,TEXTS:texts?`有 ${texts} 件是純文字貼文，縮圖的位置改放一句介紹。`:'',MODELLINE:e(modelLine),CATLINE:e(catLine),FAQ:faq.map(([q,a])=>`<h3>${e(q)}</h3><p>${e(a)}</p>`).join('')}),
   graph:[{'@type':'CollectionPage',url:site.url,name:site.title,description:desc,inLanguage:'zh-Hant-TW',dateModified:updated,about:named.map(m=>({'@type':'Thing',name:models[m].name})),mainEntity:itemList(list)},
     {'@type':'FAQPage',inLanguage:'zh-Hant-TW',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]})});
 
